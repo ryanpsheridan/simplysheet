@@ -1,0 +1,21 @@
+{
+ "slug": "pin-50-30-20-video-sky",
+ "layout": "calc",
+ "headline": "Split one paycheck three ways",
+ "lede": "Needs, wants and savings, based on your monthly pay.",
+ "card_title": "50/30/20 budget calculator",
+ "fields": [
+  {"label": "Monthly take-home pay", "value": "$5,200"}
+ ],
+ "result": {
+  "label": "Needs (50%)",
+  "value": "$2,600",
+  "rows": [
+   {"label": "Wants (30%)", "value": "$1,560"},
+   {"label": "Savings and debt (20%)", "value": "$1,040"}
+  ]
+ },
+ "caption": "Try your own number in the free calculator.",
+ "video_seconds": 8,
+ "theme": "sky"
+}
