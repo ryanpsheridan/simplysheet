@@ -23,7 +23,9 @@ import photoCredits from '../data/article-photos.json';
 // used to be a hand-typed string, and three of them had gone stale.
 
 const tokensCss = readFileSync(path.resolve('src/styles/tokens.css'), 'utf8');
-const rootBlock = tokensCss.slice(0, tokensCss.indexOf('@media'));
+// Comments are stripped first: one names --color-bg-emphasis in prose, and
+// the lookup matched there, so the swatch printed the comment as its value.
+const rootBlock = tokensCss.slice(0, tokensCss.indexOf('@media')).replace(/\/\*[\s\S]*?\*\//g, '');
 const tokenValue = (name: string) =>
 	rootBlock.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1].trim().replace(/\s+/g, ' ') ?? '';
 

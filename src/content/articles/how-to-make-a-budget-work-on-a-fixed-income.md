@@ -1,6 +1,6 @@
 ---
 title: "How to Make a Budget Work on a Fixed Income"
-description: "Budgeting on a fixed income isn't about finding extra money that isn't there. It's about understanding where your money already goes and what's actually flexible."
+description: "Budgeting on a fixed income starts with where your money already goes and which costs can actually flex, so every dollar has a job before the month begins."
 pubDate: 'Jun 28 2026'
 image: '/images/article-how-to-make-a-budget-work-on-a-fixed-income.jpg'
 cardImage: '/images/article-how-to-make-a-budget-work-on-a-fixed-income.jpg'
@@ -64,7 +64,7 @@ Smaller, steadier changes tend to last longer. Trimming restaurant spending by a
 
 None of these changes will transform a budget by themselves. Together, they create breathing room, and that room is often what makes the next unexpected expense feel manageable instead of stressful.
 
-The goal isn't a perfect budget. It's a slightly easier month than the last one.
+Aim for a month that's slightly easier than the last one. That counts as progress.
 
 ## Should a fixed income change how you budget?
 
@@ -82,6 +82,6 @@ Start by tracking where your money goes for one month, without trying to change 
 
 Once you can see that, you'll know which expenses are genuinely fixed, which ones have some flexibility, and where small adjustments are likely to make the biggest difference.
 
-Budgeting on a fixed income isn't about finding money that doesn't exist. It's about giving every dollar a clear purpose, so fewer surprises catch you off guard.
+Budgeting on a fixed income comes down to giving every dollar a clear purpose, so fewer surprises catch you off guard.
 
 If that fixed amount arrives every two weeks rather than once a month, [budgeting by paycheck instead of by the calendar month](/articles/budget-biweekly-paycheck/) covers how to line bills up with your actual pay dates.

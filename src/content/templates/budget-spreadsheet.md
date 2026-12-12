@@ -118,7 +118,7 @@ reviews:
 
 This is a manual budget, and that is the whole design. You type in what you spent, and the sheet does the arithmetic. Nothing connects to your bank, nothing categorizes transactions for you, and nothing happens unless you sit down and enter it.
 
-That trade is the point rather than a limitation. Apps that sync automatically are better at record keeping and worse at changing behaviour, because the entering is what makes you notice. If what you want is a tidy history of money that already left, an app will beat this. If you want to spend differently next month, the friction is doing the work. That distinction is worth understanding before you buy, and [awareness versus automation](/articles/awareness-vs-automation/) covers it properly.
+That trade is the point. Apps that sync automatically are better at record keeping and worse at changing behavior, because the entering is what makes you notice. If what you want is a tidy history of money that already left, an app will beat this. If you want to spend differently next month, the friction is doing the work. That distinction is worth understanding before you buy, and [awareness versus automation](/articles/awareness-vs-automation/) covers it properly.
 
 It suits one person with a reasonably regular income. Two people sharing money will outgrow it quickly, since there is nowhere to record who spent what, and the [couples budget spreadsheet](/spreadsheets/couples-budget-spreadsheet/) exists for that.
 
@@ -142,9 +142,9 @@ Make your own copy before you enter anything, whichever you choose. Working in t
 
 The five sections are Income, Bills, Expenses, Debt, and Savings. Bills and Debt are close to fixed. Income is usually knowable. Expenses is the section that decides whether the budget holds.
 
-Groceries, dining, and the general miscellaneous category are where estimates drift, because they are the ones made of many small decisions rather than one monthly commitment. Set them slightly higher than feels right on the first month. A category you breach in the second week stops being a target and becomes a thing you avoid looking at.
+Groceries, dining, and the general miscellaneous category are where estimates drift, because each one is made of many small decisions, not one monthly commitment. Set them slightly higher than feels right on the first month. A category you breach in the second week stops being a target and becomes a thing you avoid looking at.
 
-If you want a starting framework rather than a blank sheet, the 50/30/20 split is a reasonable default to build from: half to needs, thirty percent to wants, twenty to savings and debt. The [50/30/20 calculator](/tools/50-30-20-budget-calculator/) turns your income into those three numbers, and [the rule explained](/articles/50-30-20-budget-rule/) covers where it holds up and where it does not. Treat it as a first draft. Rent above about a third of take-home breaks the maths, and pretending otherwise just moves the problem into another category.
+If you want a starting framework rather than a blank sheet, the 50/30/20 split is a reasonable default to build from: half to needs, thirty percent to wants, twenty to savings and debt. The [50/30/20 calculator](/tools/50-30-20-budget-calculator/) turns your income into those three numbers, and [the rule explained](/articles/50-30-20-budget-rule/) covers where it holds up and where it does not. Treat it as a first draft. Rent above about a third of take-home breaks the math, and pretending otherwise just moves the problem into another category.
 
 ## Logging expenses without giving up
 
@@ -158,6 +158,6 @@ You will miss days. Missing days is fine and normal, and [tracking without burni
 
 A budget shows you the gap. It does not close it, and it is worth being clear about which one you have.
 
-If you overspend the same category every month by roughly the same amount, that is not a discipline failure, it is an expected amount set wrong. Change the number. If the total is short no matter how you distribute it, no arrangement of categories fixes that, and the work is upstream of the sheet: [where the money is actually going](/articles/where-is-my-money-going/) is the first place to look, and [why most budgets fail](/articles/why-most-budgets-fail/) covers the more common reasons a sheet like this gets abandoned in month two.
+If you overspend the same category every month by roughly the same amount, the expected amount is set wrong. Change the number. If the total is short no matter how you distribute it, no arrangement of categories fixes that, and the work is upstream of the sheet: [where the money is actually going](/articles/where-is-my-money-going/) is the first place to look, and [why most budgets fail](/articles/why-most-budgets-fail/) covers the more common reasons a sheet like this gets abandoned in month two.
 
 Two things pair naturally with this one. If a chunk of your income goes to balances, the [debt payoff tracker](/spreadsheets/debt-payoff-tracker/) handles the payoff order and projected dates that a budget's Debt section deliberately does not. If your savings line is really several goals stacked together, the [savings goals tracker](/spreadsheets/savings-goals-tracker/) splits them apart so the holiday fund and the emergency fund stop competing for one number. And if you are not sure a detailed monthly sheet suits how you think about money at all, the [budgeting style quiz](/quiz/budgeting-style/) is five minutes and may point you somewhere simpler.

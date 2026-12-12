@@ -149,7 +149,7 @@ const websiteSchema = {
 				linkLabel="All articles"
 				cta="index_latest_view_all"
 			/>
-			<div class="card-grid">
+			<div class="card-grid phone-trim">
 				<ArticleCard article={featured} cta="index_featured_article" />
 				{latest.map((article) => (
 					<ArticleCard article={article} cta={`index_latest_article_card:${article.id}`} />
@@ -206,7 +206,7 @@ const websiteSchema = {
 			<SectionHead
 				id="spreadsheets-heading"
 				title="Spreadsheets built for one job each"
-				desc="A budget, a debt tracker, a savings tracker, and more. Each one does its job well rather than trying to do everything."
+				desc="A budget, a debt tracker, a savings tracker, and more: six templates, each built for one money job."
 				href="/spreadsheets/"
 				linkLabel="All spreadsheets"
 				cta="index_spreadsheets_view_all"
@@ -222,7 +222,7 @@ const websiteSchema = {
 				id="steps-heading"
 				align="center"
 				title="Set up in an afternoon. Keep it for years."
-				desc="No bank logins, no app to learn. A spreadsheet you own, doing the math for you."
+				desc="You don't link a bank or learn an app. You get a spreadsheet you own that does the math for you."
 			/>
 			<ol class="steps">
 				{steps.map((step, i) => (
@@ -242,12 +242,12 @@ const websiteSchema = {
 			<SectionHead
 				id="tools-heading"
 				title="The math you keep putting off, done in a minute"
-				desc="Calculators and quick assessments that run in your browser. No email, no sign-up."
+				desc="Free calculators and quick assessments that run in your browser."
 				href="/tools/"
 				linkLabel={`All ${TOOLS.length} tools`}
 				cta="index_tools_view_all"
 			/>
-			<div class="card-grid">
+			<div class="card-grid phone-trim">
 				{tools.map((tool) => (
 					<ToolCard tool={tool} cta={tool === featuredTool ? `index_tools_featured:${toolId(tool)}` : `index_tools_item:${toolId(tool)}`} />
 				))}
@@ -261,7 +261,7 @@ const websiteSchema = {
 			<div class="quiz-copy">
 				<p class="kicker">Budgeting style quiz</p>
 				<h2 id="quiz-heading" class="quiz-title">Not sure where to start?</h2>
-				<p class="quiz-desc">Seven questions about how you already handle money, and a budgeting style that suits it. No email, no sign-up.</p>
+				<p class="quiz-desc">Seven questions about how you already handle money, and a budgeting style that suits it. Free, and about a minute.</p>
 				<a href="/quiz/budgeting-style/" class="btn btn-primary btn-lg btn-arrow" data-cta="index_quiz_banner_cta">Take the 60-second quiz</a>
 			</div>
 			<div class="quiz-card" aria-hidden="true">
@@ -706,6 +706,12 @@ const websiteSchema = {
 			margin-top: -0.125rem;
 		}
 		.quiz-card-opts li:nth-child(n + 3) {
+			display: none;
+		}
+		/* On a phone the six-card article and tool grids are one column, so
+		   together they ran to about a third of the page. Three of each, then
+		   the section's own "All" link, keeps the homepage moving. */
+		.phone-trim > :global(:nth-child(n + 4)) {
 			display: none;
 		}
 	}

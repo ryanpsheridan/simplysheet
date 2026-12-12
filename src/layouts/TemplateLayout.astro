@@ -1058,6 +1058,12 @@ function featureIcon(text: string): string {
 			pointer-events: auto;
 			transition: none;
 		}
+		/* A phone shows the reviews as a plain list, so cap it at three:
+		   the full set ran to a quarter of the page and buried the FAQ.
+		   The "See all Etsy reviews" button below carries the rest. */
+		.product-reviews.is-multi .review-entry:nth-child(n + 4) {
+			display: none;
+		}
 		.reviews-entry-name {
 			display: block;
 			font-size: var(--text-small);

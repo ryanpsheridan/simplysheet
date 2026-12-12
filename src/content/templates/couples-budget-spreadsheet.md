@@ -106,11 +106,11 @@ Whatever you pick, write it down in the sheet and revisit it when either income 
 
 ## Logging who spent what
 
-The expense tracker adds a Partner field to the usual four. Each entry is tagged to one of you or marked Joint, and names are colour coded so a month's spending is scannable rather than something you have to read.
+The expense tracker adds a Partner field to the usual four. Each entry is tagged to one of you or marked Joint, and names are color coded so you can scan a month's spending at a glance.
 
 The purpose of that field is proportion, not surveillance. Seeing that one person covered most of the groceries in a month is useful, because it says the agreed split is not what actually happened. Using it to audit each other's personal spending is how a shared budget becomes a source of arguments, and personal categories exist precisely so that money does not need justifying.
 
-Agree on one rule up front: who logs a joint purchase. The usual failure is not a missed expense, it is the same grocery shop entered twice because you each assumed the other had forgotten.
+Agree on one rule up front: who logs a joint purchase. The most common mistake is the same grocery run entered twice, because you each assumed the other had forgotten.
 
 ## Keeping it going
 
@@ -118,6 +118,6 @@ Once a month, together, for fifteen minutes. Not more.
 
 Look at three things: whether the expected amounts matched reality, whether the split still fits both incomes, and whether the savings line moved. That is the whole review. Line-by-line examination of every transaction turns a maintenance task into an interrogation and is the reason most couples abandon a shared sheet by the third month.
 
-Expect the first two months to be wrong. Estimates are wrong for one person and wronger for two, since you are each guessing about spending you do not fully see. Adjust the expected amounts rather than concluding the budget failed.
+Expect the first two months to be wrong. Estimates are wrong for one person and wronger for two, since you are each guessing about spending you do not fully see. Adjust the expected amounts instead of concluding the budget failed.
 
 For the pieces this deliberately does not cover: joint savings targets with their own deadlines belong in the [savings goals tracker](/spreadsheets/savings-goals-tracker/), where the house deposit and the holiday fund stop sharing one row. Shared debt with a real payoff order belongs in the [debt payoff tracker](/spreadsheets/debt-payoff-tracker/). And if the two of you approach money differently enough that the budget itself keeps causing friction, the [budgeting style quiz](/quiz/budgeting-style/) taken separately is a surprisingly useful thing to compare.

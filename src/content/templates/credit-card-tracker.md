@@ -83,7 +83,7 @@ Copy the file before entering anything. Card data is tedious to re-enter, and ov
 
 ## Understanding the utilization threshold
 
-The dropdown at the top sets when a card gets flagged, and it defaults to 30%. That number is a widely used benchmark rather than a cliff. Credit scoring treats utilization as a continuous input, so 31% does not trigger anything and 29% does not unlock anything. Lower is better, more or less smoothly, and the effect is strongest as you approach the limit.
+The dropdown at the top sets when a card gets flagged, and it defaults to 30%. That number is a widely used benchmark, not a cliff. Credit scoring treats utilization as a continuous input, so 31% does not trigger anything and 29% does not unlock anything. Lower is better, more or less smoothly, and the effect is strongest as you approach the limit.
 
 Two details are worth knowing because they change how you use the sheet. Utilization is generally reported at the statement date, not the due date, so a card paid in full every month can still report high if the statement cuts while the balance is up. And both per-card and overall utilization matter, which is why the Dashboard shows each card individually as well as your total. One maxed card among several empty ones is not the same as an even spread, even when the totals match.
 
@@ -101,6 +101,6 @@ Log the payment when you make it. A tracker updated once a month tells you where
 
 A tracker measures. It does not change the balance, and the honest reading of a full dashboard is usually that the money going onto the cards each month is the actual problem.
 
-If balances hold steady while you make payments, spending is replacing what you pay off, and no amount of monitoring closes that loop. That is budget work rather than tracker work, and a [budget spreadsheet](/spreadsheets/budget-spreadsheet/) is the thing that frees up the money the cards are waiting for. [Where is my money going](/articles/where-is-my-money-going/) is the faster diagnostic if you have never broken your spending down.
+If balances hold steady while you make payments, spending is replacing what you pay off, and no amount of monitoring closes that loop. That is a job for your budget, not the tracker, and a [budget spreadsheet](/spreadsheets/budget-spreadsheet/) is the thing that frees up the money the cards are waiting for. [Where is my money going](/articles/where-is-my-money-going/) is the faster diagnostic if you have never broken your spending down.
 
 If the balances are real and you are ready to attack them, the order matters. [How to pay off debt](/articles/how-to-pay-off-debt/) covers the choice between clearing balances and building a cushion first, [snowball versus avalanche](/articles/debt-snowball-vs-avalanche/) covers the two payoff orders, and the [debt free date calculator](/tools/debt-free-date-calculator/) shows how much sooner you finish for each extra hundred a month. Those decisions live outside this sheet, which is deliberately about the state of your cards rather than the plan for them.

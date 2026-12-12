@@ -252,6 +252,17 @@ const promoUrl = withEtsyTracking(budgetSpreadsheet!.data.darkListing);
 		.footer-col ul {
 			gap: 0;
 		}
+		/* The legal row (Privacy, Terms, Cookie settings) gets the same 44px
+		   targets: at 20px tall they were the last small tap targets left. */
+		.footer-legal {
+			row-gap: 0;
+		}
+		.footer-legal a,
+		.footer-cookie-btn {
+			display: inline-flex;
+			align-items: center;
+			min-height: 2.75rem;
+		}
 	}
 
 	@media (max-width: 480px) {

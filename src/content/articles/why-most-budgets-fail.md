@@ -32,7 +32,7 @@ This shows up in a few common ways: tracking every single penny instead of the c
 
 It's tempting to read a story like Sarah's and conclude she just didn't stick with it. That's the wrong lesson. Consistency tends to matter far more than motivation, and most people blame themselves for a system that was never realistic to maintain in the first place.
 
-A budget that requires daily logging of every transaction across eighteen categories isn't a discipline problem waiting to happen, it's a maintenance problem built in from the start. The people who keep budgeting long term usually aren't more disciplined than everyone else. They just ended up with a system that asked less of them.
+A budget that requires daily logging of every transaction across eighteen categories has a maintenance problem built in from the start. The people who keep budgeting long term usually aren't more disciplined than everyone else. They just ended up with a system that asked less of them.
 
 ## What makes a budget actually stick?
 

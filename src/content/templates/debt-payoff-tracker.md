@@ -105,8 +105,8 @@ For a projection separate from the tracker, the [debt free date calculator](/too
 
 ## Keeping the tracker current
 
-Log payments as they happen in the Payment Log tab rather than reconstructing a month at the end. Date, which debt, amount, optional note. The Dashboard recalculates from there, so the progress bars and percentages are only ever as honest as the log behind them.
+Log payments as they happen in the Payment Log tab instead of reconstructing a month at the end. Date, which debt, amount, optional note. The Dashboard recalculates from there, so the progress bars and percentages are only ever as honest as the log behind them.
 
-Once a month is enough for a real look. Check that balances match your statements, note what moved, and leave it alone the rest of the time. A tracker you open daily becomes a source of anxiety rather than information, and the numbers do not change fast enough to reward the attention.
+Once a month is enough for a real look. Check that balances match your statements, note what moved, and leave it alone the rest of the time. A tracker you open daily becomes a source of anxiety instead of information, and the numbers do not change fast enough to reward the attention.
 
 Most people run this alongside a monthly budget, since the tracker tells you what you owe and a [budget spreadsheet](/spreadsheets/budget-spreadsheet/) is what frees up the money to pay it. If the bulk of your debt sits on revolving credit, the [credit card tracker](/spreadsheets/credit-card-tracker/) covers utilization and due dates in a way built specifically for cards. And if you are still deciding how aggressively to attack this at all, [how to pay off debt](/articles/how-to-pay-off-debt/) walks through the choice between clearing balances and building a cushion first.

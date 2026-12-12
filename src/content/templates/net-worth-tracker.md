@@ -74,7 +74,7 @@ Every account, both sides. Assets are current accounts, savings, brokerage, reti
 
 Collecting them the first time takes an hour or so, and it is the hardest part. After that it is a quarterly update of numbers you already know where to find. Write down where each figure comes from as you go, because the annoying part of the second snapshot is remembering which of three retirement accounts you pulled which number from.
 
-Two valuations need a rule rather than a lookup. Property is worth setting once from a recent estimate and revisiting yearly, not monthly, since a home value that jumps around on estimates makes your net worth chart mostly noise. Vehicles depreciate steadily, so either update them yearly or leave them out entirely. Leaving them out is defensible and produces a more stable number.
+Two valuations need a rule, not a lookup. Property is worth setting once from a recent estimate and revisiting yearly, not monthly, since a home value that jumps around on estimates makes your net worth chart mostly noise. Vehicles depreciate steadily, so either update them yearly or leave them out entirely. Leaving them out is defensible and produces a more stable number.
 
 ## Using it in Google Sheets or Excel
 
@@ -84,7 +84,7 @@ Copy before you enter anything, and back it up somewhere. This sheet accumulates
 
 ## Filling in both sides
 
-Assets on the left, liabilities on the right, each row a name, a value, a category, and a colour. The sheet works out what percentage each item represents and totals them by category.
+Assets on the left, liabilities on the right, each row a name, a value, a category, and a color. The sheet works out what percentage each item represents and totals them by category.
 
 Those percentages are the part worth reading. A net worth that is almost entirely one asset is a different financial position from the same number spread across several, even though the total is identical. Property-heavy net worth is real but not spendable, and someone with a large number and no accessible cash is one boiler failure away from a credit card balance. That is a reason to keep an [emergency fund](/articles/emergency-fund-sizing/) whatever the total says.
 
