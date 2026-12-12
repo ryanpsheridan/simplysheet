@@ -11,8 +11,23 @@ import Faq from '../components/organisms/Faq.astro';
 import CtaBanner from '../components/organisms/CtaBanner.astro';
 import EmergencyFundCalculator from '../components/EmergencyFundCalculator.astro';
 import TagPills from '../components/molecules/TagPills.astro';
+import ReviewCard from '../components/molecules/ReviewCard.astro';
+import StepItem from '../components/molecules/StepItem.astro';
+import FactRow from '../components/molecules/FactRow.astro';
+import StatTile from '../components/molecules/StatTile.astro';
+import Button from '../components/atoms/Button.astro';
+import IconButton from '../components/atoms/IconButton.astro';
+import Icon from '../components/atoms/Icon.astro';
+import TextLink from '../components/atoms/TextLink.astro';
+import Badge from '../components/atoms/Badge.astro';
+import Tag from '../components/atoms/Tag.astro';
+import Label from '../components/atoms/Label.astro';
+import Input from '../components/atoms/Input.astro';
+import Select from '../components/atoms/Select.astro';
+import PillToggle from '../components/atoms/PillToggle.astro';
+import Divider from '../components/atoms/Divider.astro';
 import { getCollection } from 'astro:content';
-import { SITE_TITLE, TAG_MAP } from '../consts';
+import { SITE_TITLE, TAG_MAP, templateName } from '../consts';
 import { TOOLS, toolId } from '../data/tools';
 import { getSortedArticles, toArticleCard } from '../utils/articles';
 import photoCredits from '../data/article-photos.json';
@@ -43,56 +58,140 @@ const tokenValue = (name: string): string => {
 	return value;
 };
 
-const colorTokens = [
-	['--color-text', 'Text'],
-	['--color-text-secondary', 'Text secondary'],
-	['--color-text-muted', 'Text muted'],
-	['--color-link', 'Link'],
-	['--color-btn', 'Button'],
-	['--color-btn-hover', 'Button hover'],
-	['--color-bg', 'Page'],
-	['--color-bg-surface', 'Surface'],
-	['--color-bg-panel', 'Panel'],
-	['--color-bg-emphasis', 'Emphasis'],
-	['--color-bg-inverse', 'Inverse'],
-	['--color-border-hairline', 'Border hairline'],
-	['--color-border', 'Border'],
-	['--color-border-strong', 'Border strong'],
-	['--tint-sky', 'Brand sky'],
-	['--tint-lavender', 'Brand lavender'],
-].map(([token, label]) => ({ token, label, value: tokenValue(token) }));
+// WCAG contrast from the resolved hex values, so a ratio under a swatch is
+// always the one the site paints (3- or 6-digit hex; anything else shows none).
+const toRgb = (hex: string): number[] | null => {
+	const m = hex.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+	if (!m) return null;
+	const h = m[1].length === 3 ? m[1].split('').map((c) => c + c).join('') : m[1];
+	const n = parseInt(h, 16);
+	return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+const luminance = (rgb: number[]) => {
+	const [r, g, b] = rgb.map((v) => {
+		const c = v / 255;
+		return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+	});
+	return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a: string, b: string) => {
+	const x = toRgb(a);
+	const y = toRgb(b);
+	if (!x || !y) return '';
+	const [hi, lo] = [luminance(x), luminance(y)].sort((p, q) => q - p);
+	return `${((hi + 0.05) / (lo + 0.05)).toFixed(2)}:1`;
+};
 
-const gradientTokens = [
-	['--gradient-glow', 'Glow', 'The homepage showcase stage.'],
-	['--gradient-media', 'Media', 'Behind every product mockup.'],
-	['--gradient-brand', 'Brand', 'CtaBanner. Ink text only.'],
-	['--gradient-ink', 'Ink', 'Tool illustration stages.'],
+type Swatch = { token: string; label: string; value: string; ratio: string; against: string };
+const swatch = (token: string, label: string, againstToken?: string, against = ''): Swatch => {
+	const value = tokenValue(token);
+	return { token, label, value, ratio: againstToken ? contrast(value, tokenValue(againstToken)) : '', against };
+};
+
+const colorGroups: { name: string; note: string; items: Swatch[] }[] = [
+	{
+		name: 'Text',
+		note: 'Measured on the page. Every text role also clears 4.5:1 on the sunken and emphasis surfaces. Headings are navy, body copy near-black.',
+		items: [
+			swatch('--color-text', 'Text', '--color-bg', 'on page'),
+			swatch('--color-text-heading', 'Heading', '--color-bg', 'on page'),
+			swatch('--color-text-secondary', 'Secondary', '--color-bg', 'on page'),
+			swatch('--color-text-muted', 'Muted', '--color-bg', 'on page'),
+			swatch('--color-link', 'Link', '--color-bg', 'on page'),
+		],
+	},
+	{
+		name: 'Surfaces',
+		note: 'Depth, not taste: the page and cards are white, a recessed band or tool is sunken, chips sit on emphasis, a page hero opens on the cream wash. Each ratio is the faintest text role that sits on it.',
+		items: [
+			swatch('--color-bg', 'Page', '--color-text-muted', 'muted text'),
+			swatch('--color-bg-sunken', 'Sunken', '--color-text-muted', 'muted text'),
+			swatch('--color-bg-emphasis', 'Emphasis', '--color-text-muted', 'muted text'),
+			swatch('--color-bg-wash', 'Wash', '--color-text-muted', 'muted text'),
+			swatch('--color-bg-inverse', 'Inverse', '--color-on-inverse-muted', 'muted text'),
+			swatch('--color-forest', 'Forest', '--color-on-forest-secondary', 'secondary text'),
+		],
+	},
+	{
+		name: 'Action and edges',
+		note: 'The action color fills primary buttons and selected toggles. A control border and the focus ring need 3:1 against the page; hairlines are decoration and need none.',
+		items: [
+			swatch('--color-action', 'Action', '--color-on-action', 'white label'),
+			swatch('--color-action-hover', 'Action hover', '--color-on-action', 'white label'),
+			swatch('--color-focus', 'Focus ring', '--color-bg', 'on page'),
+			swatch('--color-border-control', 'Control border', '--color-bg', 'on page'),
+			swatch('--color-border-hairline', 'Hairline'),
+			swatch('--color-border', 'Border'),
+			swatch('--color-border-strong', 'Border strong'),
+		],
+	},
+	{
+		name: 'Showcase fields',
+		note: 'One bold panel and one light tint per product (PRODUCT_FIELDS in consts.ts): the panel behind its carousel slide and product hero, the tint behind every card of it. The mockups are a dark laptop, so the panels stay light or mid-tone.',
+		items: [
+			swatch('--field-honey', 'Honey'),
+			swatch('--field-honey-tint', 'Honey tint'),
+			swatch('--field-indigo', 'Indigo'),
+			swatch('--field-indigo-tint', 'Indigo tint'),
+			swatch('--field-clay', 'Clay'),
+			swatch('--field-oxblood-tint', 'Clay tint'),
+			swatch('--field-chartreuse', 'Chartreuse'),
+			swatch('--field-chartreuse-tint', 'Chartreuse tint'),
+			swatch('--field-sky', 'Sky'),
+			swatch('--field-sky-tint', 'Sky tint'),
+			swatch('--field-forest', 'Forest'),
+			swatch('--field-forest-tint', 'Forest tint'),
+		],
+	},
+	{
+		name: 'Signals',
+		note: 'Calculator bars, icons and status only, never decoration, and never to rank two equally valid choices. Fills and icons need 3:1.',
+		items: [
+			swatch('--color-accent-positive', 'Positive', '--color-bg', 'on page'),
+			swatch('--color-accent-caution', 'Caution', '--color-bg', 'on page'),
+			swatch('--color-accent-critical', 'Critical', '--color-bg', 'on page'),
+			swatch('--color-accent-info', 'Info', '--color-bg', 'on page'),
+		],
+	},
 ];
 
-const typeScale = [
-	['--text-hero', 'Hero', 'A simpler way to budget'],
-	['--text-display', 'Display', 'Page hero title'],
-	['--text-section', 'Section', 'Band heading'],
-	['--text-h1', 'H1', 'Page heading'],
-	['--text-h2', 'H2', 'Content block heading'],
-	['--text-h3', 'H3', 'Subsection heading'],
-	['--text-h4', 'H4', 'Card title'],
-	['--text-body-lg', 'Body lg', 'Standfirst under a hero headline.'],
-	['--text-read', 'Read', 'Reading copy. 16px, 18px on a phone.'],
-	['--text-body', 'Body', 'UI text: buttons, nav, labels.'],
-	['--text-small', 'Small', 'Card descriptions and captions'],
-	['--text-xs', 'XS', 'Meta, read time, fine print'],
+const typeScale: { token: string; label: string; sample: string; heading?: boolean; mono?: boolean; cls?: string }[] = [
+	{ token: '--text-hero', label: 'Hero', sample: 'Budget spreadsheets that get used', heading: true },
+	{ token: '--text-display', label: 'Display', sample: 'Page hero title', heading: true },
+	{ token: '--text-section', label: 'Section', sample: 'The heading that opens a band', heading: true },
+	{ token: '--text-h1', label: 'H1', sample: 'Article and tool page title', heading: true },
+	{ token: '--text-h2', label: 'H2', sample: 'Content block heading', heading: true },
+	{ token: '--text-h3', label: 'H3', sample: 'Subsection, card and FAQ title', heading: true },
+	{ token: '--text-h4', label: 'H4', sample: 'Small heading', heading: true },
+	{ token: '--text-lead', label: 'Lead', sample: 'The standfirst under a hero or section title.' },
+	{ token: '--text-read', label: 'Read', sample: 'Reading copy in paragraphs: 17px, 18px on a phone.' },
+	{ token: '--text-body', label: 'Body', sample: 'UI text that also has to fit a box: buttons, nav, fields.' },
+	{ token: '--text-small', label: 'Small', sample: 'Card descriptions and captions.' },
+	{ token: '--text-xs', label: 'XS', sample: 'Meta, read time, fine print.' },
+	{ token: '--text-label', label: 'Label', sample: 'On this page', cls: 'label' },
+	{ token: '--text-h2', label: 'Figure (mono)', sample: '$1,284.50', mono: true },
 ];
 
-const spacingScale = ['--space-2xs', '--space-xs', '--space-sm', '--space-md', '--space-lg', '--space-xl', '--space-2xl'];
+const spacingScale = ['--space-2xs', '--space-xs', '--space-sm', '--space-md', '--space-lg', '--space-xl', '--space-2xl', '--space-3xl'];
 
 const radii = [
-	['--radius-sm', 'Code, skip link'],
-	['--radius-md', 'Prose images'],
-	['--radius-card', 'Every card and card media'],
-	['--radius-inset', 'Inner corner inside a rimmed frame (.tool-frame)'],
-	['--radius-xl', 'Stages and banners'],
-	['--radius-full', 'Buttons, badges, pills'],
+	['--radius-input', 'Inputs, chips, code'],
+	['--radius-button', 'Buttons, answer tiles'],
+	['--radius-card', 'Cards, card media, result cards'],
+	['--radius-panel', 'Panels: tool frames, showcase slides, the closing call to action'],
+	['--radius-full', 'Icon buttons, badges, the Toc dot'],
+];
+
+const shadows = [
+	['--shadow-rest', 'Every card at rest, the tool result card'],
+	['--shadow-hover', 'A card under the pointer, lifted 4px'],
+	['--shadow-overlay', 'The mobile menu and the cookie banner'],
+];
+
+const motion = [
+	['--duration-fast', '--ease-in', 'Buttons and fields: color, border, a press'],
+	['--duration-base', '--ease-out', 'Card lift, accordion, carousel'],
+	['--duration-slow', '--ease-out', 'Reveal on scroll, review crossfade'],
 ];
 
 const articles = (await getSortedArticles()).map(toArticleCard);
@@ -100,6 +199,8 @@ const gridSamples = articles.slice(0, 3);
 const compactSamples = articles.slice(3, 6);
 
 const templates = (await getCollection('templates')).sort((a, b) => a.data.order - b.data.order);
+// A real buyer review for the ReviewCard demo, never invented copy.
+const sampleReview = templates.flatMap((t) => (t.data.reviews ?? []).map((r: { name: string; text: string }) => ({ ...r, product: t })))[1];
 
 const faqSplitSample = [
 	{ question: 'What does the stack layout look like?', answer: 'Heading over the list, for a narrow reading column. Articles, calculators, and template pages use it.' },
@@ -172,57 +273,56 @@ const toolThumbnails = [
 		<header class="band guide-header">
 			<div class="band-inner">
 				<h1>Style guide</h1>
-				<p class="guide-lede">The design system as it actually renders. Everything below is the real component or the real token, so this page cannot drift from the site. Pages are assembled from bands, section heads, and cards; a new page should need no new card or grid CSS of its own.</p>
+				<p class="guide-lede">The design system as it renders, layer by layer: tokens, then the atoms built from them, the molecules built from atoms, and the organisms pages are assembled from. Everything below is the real component or the real token, so this page cannot drift from the site.</p>
 				<nav class="guide-toc" aria-label="Style guide sections">
-					<a href="#foundations">Foundations</a>
-					<a href="#components">Components</a>
+					<a href="#tokens">Tokens</a>
+					<a href="#atoms">Atoms</a>
+					<a href="#molecules">Molecules</a>
+					<a href="#organisms">Organisms</a>
+					<a href="#templates">Templates</a>
 					<a href="#article-cards">Article thumbnails</a>
 					<a href="#archive">Archive</a>
 				</nav>
 			</div>
 		</header>
 
-		<!-- ================= FOUNDATIONS ================= -->
-		<section class="band band--surface" id="foundations">
+		<!-- ================= TOKENS ================= -->
+		<section class="band band--sunken" id="tokens">
 			<div class="band-inner">
-				<SectionHead title="Foundations" desc="Tokens from src/styles/tokens.css. Use a token, never a literal, in any component." />
+				<SectionHead align="start" title="Tokens" desc="Three tiers in src/styles/tokens/: primitives (the raw palette and scales), semantic roles that say what a value is for, and component tokens. Components read semantic and component tokens only, never a primitive or a literal." />
 
 				<h3 class="guide-label">Color</h3>
-				<div class="swatches">
-					{colorTokens.map((c) => (
-						<div class="swatch">
-							<div class="swatch-chip" style={`background: var(${c.token})`}></div>
-							<span class="swatch-name">{c.label}</span>
-							<code>{c.token}</code>
-							<span class="swatch-value">{c.value}</span>
+				{colorGroups.map((group) => (
+					<div class="guide-group">
+						<p class="guide-group-name">{group.name}</p>
+						<p class="guide-note">{group.note}</p>
+						<div class="swatches">
+							{group.items.map((c) => (
+								<div class="swatch">
+									<div class="swatch-chip" style={`background: var(${c.token})`}></div>
+									<span class="swatch-name">{c.label}</span>
+									<code>{c.token}</code>
+									<span class="swatch-value">{c.value}</span>
+									{c.ratio && <span class="swatch-value">{c.ratio} {c.against}</span>}
+								</div>
+							))}
 						</div>
-					))}
-				</div>
-
-				<h3 class="guide-label">Gradients</h3>
-				<div class="swatches swatches--wide">
-					{gradientTokens.map(([token, label, use]) => (
-						<div class="swatch">
-							<div class="swatch-chip swatch-chip--tall" style={`background: var(${token})`}></div>
-							<span class="swatch-name">{label}</span>
-							<code>{token}</code>
-							<span class="swatch-value">{use}</span>
-						</div>
-					))}
-				</div>
+					</div>
+				))}
 
 				<h3 class="guide-label">Type</h3>
-				<p class="guide-note">Inter for everything (its <code>opsz</code> axis switches to the tighter display cut at large sizes on its own). Every heading is regular weight from the shared rule; hierarchy comes from size, tracking, and leading. Small titles (cards, list rows, FAQ questions) step up to medium.</p>
+				<p class="guide-note">Geist for everything, self-hosted and variable. Headings are medium (500), never heavier: hierarchy comes from size, tracking and leading. Geist Mono appears in one place, a tool's result figures. The wordmark alone keeps Aspekta.</p>
 				<div class="type-list">
-					{typeScale.map(([token, label, sample]) => (
+					{typeScale.map((t) => (
 						<div class="type-row">
-							<div class="type-meta"><span>{label}</span><code>{token}</code></div>
-							<div class:list={['type-sample', { 'type-sample--heading': !['--text-body-lg', '--text-read', '--text-body', '--text-small', '--text-xs'].includes(token) }]} style={`font-size: var(${token})`}>{sample}</div>
+							<div class="type-meta"><span>{t.label}</span><code>{t.token}</code><span>{tokenValue(t.token)}</span></div>
+							<div class:list={['type-sample', t.cls, { 'type-sample--heading': t.heading, 'type-sample--mono': t.mono }]} style={t.cls ? undefined : `font-size: var(${t.token})`}>{t.sample}</div>
 						</div>
 					))}
 				</div>
 
 				<h3 class="guide-label">Spacing</h3>
+				<p class="guide-note">A 4px base. Bands use the fluid section padding; a page's side gutter is fluid too.</p>
 				<div class="spacing-list">
 					{spacingScale.map((token) => (
 						<div class="spacing-row">
@@ -232,9 +332,9 @@ const toolThumbnails = [
 						</div>
 					))}
 					<div class="spacing-row">
-						<code>--space-band</code>
-						<span class="spacing-bar" style="width: var(--space-band)"></span>
-						<span class="swatch-value">{tokenValue('--space-band')}, a band's vertical padding</span>
+						<code>--space-section</code>
+						<span class="spacing-bar" style="width: var(--space-section)"></span>
+						<span class="swatch-value">{tokenValue('--space-section')}, a band's vertical padding</span>
 					</div>
 				</div>
 
@@ -243,61 +343,127 @@ const toolThumbnails = [
 					{radii.map(([token, use]) => (
 						<div class="radius" style={`border-radius: var(${token})`}>
 							<code>{token}</code>
+							<span>{tokenValue(token)}</span>
 							<span>{use}</span>
 						</div>
 					))}
 				</div>
+
+				<h3 class="guide-label">Shadow</h3>
+				<p class="guide-note">Three steps, all tinted with the navy, never pure black.</p>
+				<div class="radii">
+					{shadows.map(([token, use]) => (
+						<div class="shadow-tile" style={`box-shadow: var(${token})`}>
+							<code>{token}</code>
+							<span>{use}</span>
+						</div>
+					))}
+				</div>
+
+				<h3 class="guide-label">Motion</h3>
+				<p class="guide-note">Three durations and their curves. Reduced motion turns all of it off, including these demos.</p>
+				<div class="motion-demo" data-motion-demo>
+					{motion.map(([duration, ease, use]) => (
+						<div class="motion-row">
+							<div class="type-meta"><code>{duration}</code><code>{ease}</code><span>{tokenValue(duration)}</span></div>
+							<div class="motion-track"><span class="motion-dot" style={`transition-duration: var(${duration}); transition-timing-function: var(${ease})`}></span></div>
+							<span class="swatch-value">{use}</span>
+						</div>
+					))}
+					<Button variant="secondary" size="sm" cta="style_guide" data-motion-replay>Replay</Button>
+				</div>
 			</div>
 		</section>
 
-		<!-- ================= COMPONENTS ================= -->
-		<section class="band" id="components">
+		<!-- ================= ATOMS ================= -->
+		<section class="band" id="atoms">
 			<div class="band-inner">
-				<SectionHead title="Components" desc="Every reusable piece, rendered live. Each lives in src/components; the card anatomy and layout primitives live in global.css." />
+				<SectionHead align="start" title="Atoms" desc="The smallest pieces, in src/components/atoms/ with their look in src/styles/atoms.css. A page can use the class or the component; both render the same thing." />
 
-				<h3 class="guide-label">Bands</h3>
-				<p class="guide-note">A page is a stack of full-bleed <code>.band</code> sections, each with a <code>.band-inner</code> held to <code>--max-width-content</code>. Bands alternate the page ground with <code>.band--surface</code>; that alternation, not rules, separates chapters. <code>.band--flush-top</code> continues the band above it (a grid under a <code>PageHero</code>). The <code>main</code> element that holds bands takes <code>.band-main</code>.</p>
-
-				<h3 class="guide-label">PageHero</h3>
-				<p class="guide-note">The centered opener on every top-level page, over the faint rings: <code>size="hero"</code> on the homepage, <code>size="page"</code> everywhere else. Breadcrumbs center inside it; with breadcrumbs, the whole hero left-aligns below 600px. Slots: <code>before</code> (badge, glyph), default (buttons, filter tabs), <code>after</code> (the homepage stage). See the top of any hub page.</p>
-
-				<h3 class="guide-label">SectionHead</h3>
-				<div class="demo">
-					<SectionHead title="Split: title left, the rest right" desc="The default. Collapses to one column at 960px." href="#components" linkLabel="Text link" />
-				</div>
-				<div class="demo">
-					<SectionHead align="center" title="Centered" desc="For a band that introduces a single centered block, like the homepage steps." />
-				</div>
-
-				<h3 class="guide-label">Buttons</h3>
+				<h3 class="guide-label">Button</h3>
+				<p class="guide-note">Primary is navy, secondary a navy outline, ghost text only; inverse and inverse outline sit on dark bands. Small 36px, medium 44, large 52. Every button hugs its label at every width. An arrow only where it tells you something: a trailing arrow to another page on the site, the up-right glyph for a link that leaves for Etsy, none for a button that acts in place.</p>
 				<div class="demo demo--row">
-					<a href="#components" class="btn btn-primary">Primary</a>
-					<a href="#components" class="btn btn-brand">Brand</a>
-					<a href="#components" class="btn btn-secondary">Secondary</a>
-					<a href="#components" class="btn btn-ghost">Ghost</a>
+					<Button href="#atoms" cta="style_guide">Primary</Button>
+					<Button href="#atoms" variant="secondary" cta="style_guide">Secondary</Button>
+					<Button href="#atoms" variant="ghost" cta="style_guide">Ghost</Button>
+					<Button href="#atoms" variant="brand" cta="style_guide">Brand</Button>
+				</div>
+				<div class="demo demo--row demo--inverse">
+					<Button href="#atoms" variant="inverse" cta="style_guide">Inverse</Button>
+					<Button href="#atoms" variant="inverse-outline" cta="style_guide">Inverse outline</Button>
 				</div>
 				<div class="demo demo--row">
-					<a href="#components" class="btn btn-primary btn-arrow">To another page</a>
-					<a href="#components" class="btn btn-secondary btn-arrow">To another page</a>
-					<a href="#components" class="btn btn-secondary">Leaves for Etsy <svg class="arrow external-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></a>
-					<a href="#components" class="btn btn-primary btn-sm">Small</a>
-					<a href="#components" class="btn btn-primary btn-lg">Large</a>
+					<Button href="#atoms" size="sm" cta="style_guide">Small</Button>
+					<Button href="#atoms" cta="style_guide">Medium</Button>
+					<Button href="#atoms" size="lg" cta="style_guide">Large</Button>
+					<Button href="#atoms" arrow="internal" cta="style_guide">To another page</Button>
+					<Button href="#atoms" variant="secondary" arrow="external" cta="style_guide">Leaves for Etsy</Button>
 				</div>
-				<p class="guide-note">Buttons always hug their label, at every width; none stretches to fill a phone. Arrows only where they tell you something: <code>.btn-arrow</code> adds a plain trailing arrow (in the button's own text colour, no container) to a button that takes you to another page on the site; a link that leaves for Etsy carries the up-right external glyph; a button that acts in place or goes back has no arrow. For a quiet "view all" link in a heading or under a list, use <code>.text-link</code> instead: <a href="#components" class="text-link">All articles <span class="arrow">&rarr;</span></a></p>
 
-				<h3 class="guide-label">Badges and eyebrows</h3>
+				<h3 class="guide-label">IconButton and Icon</h3>
+				<p class="guide-note">44px, a ring drawn as an inset shadow rather than a border, so the glyph stays centered. An icon-only button always carries an <code>aria-label</code>.</p>
 				<div class="demo demo--row">
-					<span class="badge">Best Seller</span>
-					<span class="badge">Google Sheets</span>
+					<IconButton icon="chevron-left" label="Previous example" cta="style_guide" />
+					<IconButton icon="chevron-right" label="Next example" cta="style_guide" />
+					<IconButton icon="plus" label="Add example" cta="style_guide" />
+					<Icon name="check" /> <Icon name="search" /> <Icon name="star" fill /> <Icon name="external" />
+				</div>
+
+				<h3 class="guide-label">TextLink</h3>
+				<div class="demo demo--row">
+					<TextLink href="#atoms" cta="style_guide">All articles</TextLink>
+				</div>
+
+				<h3 class="guide-label">Badge, Tag, eyebrow and Label</h3>
+				<p class="guide-note">A badge states a fact about the item; an eyebrow (the same chip, on its own line) says why the thing below is here. A label is the small heading voice: 14px, semibold, sentence case, never capitals.</p>
+				<div class="demo demo--row">
+					<Badge>Best Seller</Badge>
+					<Badge>Google Sheets</Badge>
+					<Tag>Debt Payoff</Tag>
 					<TagPills tags={['expense-tracking', 'savings-goals']} tagMap={TAG_MAP} />
+					<span class="overlay-demo" data-showcase="honey-tint"><Badge overlay>Overlay badge</Badge></span>
 				</div>
 				<div class="demo">
 					<p class="eyebrow eyebrow-badge">Recommended template</p>
-					<p class="guide-note">An eyebrow looks like a badge but owns its own line and editorializes; a badge states a fact. Four eyebrows sitewide, never on a band heading.</p>
+					<Label as="p">On this page</Label>
+				</div>
+
+				<h3 class="guide-label">Input, Select, PillToggle and Divider</h3>
+				<p class="guide-note">White fields with the control border, 8px corners, 44px tall (48 on a phone), a navy edge on focus. Toggles turn navy when on.</p>
+				<div class="demo demo--fields">
+					<div>
+						<Label for="sg-input">Monthly take-home pay</Label>
+						<Input id="sg-input" type="text" inputmode="decimal" placeholder="0" />
+					</div>
+					<div>
+						<Label for="sg-select">Months of coverage</Label>
+						<Select id="sg-select"><option>3 months</option><option selected>6 months</option><option>12 months</option></Select>
+					</div>
+				</div>
+				<div class="demo demo--row">
+					<PillToggle pressed>Monthly</PillToggle>
+					<PillToggle>Every 2 weeks</PillToggle>
+					<PillToggle>Weekly</PillToggle>
+				</div>
+				<Divider />
+			</div>
+		</section>
+
+		<!-- ================= MOLECULES ================= -->
+		<section class="band band--sunken" id="molecules">
+			<div class="band-inner">
+				<SectionHead align="start" title="Molecules" desc="Atoms combined into one job each, in src/components/molecules/ with their look in src/styles/molecules.css. Card text rules are written as .card .card-x so they beat the prose styles a card can sit inside." />
+
+				<h3 class="guide-label">SectionHead</h3>
+				<div class="demo demo--white">
+					<SectionHead title="Centered, the default on marketing bands" desc="The description under the title, and an optional text link." href="#molecules" linkLabel="Text link" />
+				</div>
+				<div class="demo demo--white">
+					<SectionHead align="start" title="Start-aligned" desc="For a head that opens a grid in a reading context." />
 				</div>
 
 				<h3 class="guide-label">ArticleCard</h3>
-				<p class="guide-note"><code>grid</code> for listings (the homepage's pinned article is just the first grid card), <code>compact</code> for "Related articles" in a reading column. Build the data with <code>toArticleCard()</code>.</p>
+				<p class="guide-note">A white card with a hairline and the rest shadow; on hover it lifts 4px and its photo scales to 1.03. <code>grid</code> for listings, <code>compact</code> for "Related articles". Build the data with <code>toArticleCard()</code>.</p>
 				<div class="demo card-grid">
 					{gridSamples.map((a) => <ArticleCard article={a} cta="style_guide" />)}
 				</div>
@@ -305,23 +471,59 @@ const toolThumbnails = [
 					{compactSamples.map((a) => <ArticleCard article={a} variant="compact" cta="style_guide" />)}
 				</div>
 
-				<h3 class="guide-label">ProductCard and ProductGrid</h3>
-				<p class="guide-note">No container: the image, then the content below it. Always the uncropped <code>midImage</code> centered on <code>--gradient-media</code>. <code>ProductGrid</code> lays cards out in equal columns (<code>columns</code> 2, 3, or 4); every card in a row is the same width. A single card can be built from overrides, as the template page's bundles are.</p>
-				<div class="demo">
-					<ProductGrid templates={templates} columns={2} ctaPrefix="style_guide" />
-				</div>
-				<div class="demo card-grid card-grid--2">
-					<ProductCard template={templates[0]} cta="style_guide" />
-					<ProductCard href="#components" image={templates[1].data.midImageLight} name="Override example" desc={false} linkLabel="View on Etsy" cta="style_guide" />
+				<h3 class="guide-label">ProductCard</h3>
+				<p class="guide-note">The uncropped <code>midImage</code>, centered on the product's own tint. The <code>showcase</code> variant (the homepage carousel) puts it on the bold panel. Any field can be overridden, as the template page's bundle cards do.</p>
+				<div class="demo card-grid">
+					{templates.slice(0, 3).map((t) => <ProductCard template={t} cta="style_guide" />)}
 				</div>
 
 				<h3 class="guide-label">ToolCard</h3>
-				<p class="guide-note"><code>card</code> puts the tool's line art on the ink stage; <code>row</code> is a list row with its kind badge (homepage, "More free tools").</p>
+				<p class="guide-note"><code>card</code> puts the tool's line art on deep navy; <code>row</code> is a list row with its kind badge.</p>
 				<div class="demo card-grid">
 					{TOOLS.slice(0, 3).map((t) => <ToolCard tool={t} cta="style_guide" />)}
 				</div>
 				<div class="demo demo--narrow tool-rows">
 					{TOOLS.slice(3, 6).map((t) => <ToolCard tool={t} variant="row" cta={`style_guide:${toolId(t)}`} />)}
+				</div>
+
+				<h3 class="guide-label">ReviewCard, StepItem, FactRow and StatTile</h3>
+				<p class="guide-note">The homepage's proof and steps, as pieces. A review is always a real Etsy review from the templates collection.</p>
+				<div class="demo card-grid">
+					{sampleReview && <ReviewCard text={sampleReview.text} name={sampleReview.name} product={templateName(sampleReview.product.data.title)} href={`/spreadsheets/${sampleReview.product.id}/`} cta="style_guide" />}
+					<StepItem label="Step 1" title="Pick a spreadsheet" desc="One file for Google Sheets and Excel." field="sky" />
+					<div class="demo-stack">
+						<ul class="fact-list">
+							<FactRow><Icon name="check" slot="icon" />Works in Google Sheets and Excel</FactRow>
+							<FactRow><Icon name="check" slot="icon" />Pay once, keep it</FactRow>
+						</ul>
+						<StatTile value="$14.99" label="One-time price" />
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= ORGANISMS ================= -->
+		<section class="band" id="organisms">
+			<div class="band-inner">
+				<SectionHead align="start" title="Organisms" desc="Whole sections, in src/components/organisms/ with the layout primitives in src/styles/organisms.css. A new page or section should need no new card, grid or section CSS of its own." />
+
+				<h3 class="guide-label">Section</h3>
+				<p class="guide-note">A page is a stack of full-bleed <code>.band</code> sections, each with a <code>.band-inner</code> held to the content width. Plain and sunken bands alternate; the wash opens a page; inverse (navy) and forest carry the statement bands. <code>.band--flush-top</code> continues the band above it.</p>
+				<div class="band-samples">
+					<div class="band-sample">Plain</div>
+					<div class="band-sample band--sunken">Sunken</div>
+					<div class="band-sample band--wash">Wash</div>
+					<div class="band-sample band--inverse">Inverse</div>
+					<div class="band-sample band--forest">Forest</div>
+				</div>
+
+				<h3 class="guide-label">PageHero</h3>
+				<p class="guide-note">The centered opener on every top-level page. <code>tone="wash"</code> (the default) runs the cream wash up under the transparent header; <code>tone="plain"</code> sits on white. <code>size="hero"</code> on the homepage, <code>size="page"</code> elsewhere. With breadcrumbs, the hero left-aligns below 600px. The top of this page is one, minus the wash.</p>
+
+				<h3 class="guide-label">ShowcaseCarousel</h3>
+				<p class="guide-note">Built from the old CardRail: the active slide centered, its neighbors at 0.92 scale, each product on its bold panel. Native scroll with snap, so swipe, trackpad and keyboard all work; round previous and next buttons disable at either end.</p>
+				<div class="demo demo--bleed">
+					<ProductGrid templates={templates} layout="rail" ctaPrefix="style_guide" label="example spreadsheets" railCta="style_guide" />
 				</div>
 
 				<h3 class="guide-label">Faq</h3>
@@ -333,23 +535,41 @@ const toolThumbnails = [
 					<Faq items={faqStackSample} title="Stack layout" schema={false} id="faq-demo-stack" />
 				</div>
 
-				<h3 class="guide-label">Tool frame</h3>
-				<p class="guide-note">Every calculator and assessment carries <code>.tool-frame</code> on its own root, so it is contained the same way in an article and on its tool page: a border, a thin panel rim drawn with an inset shadow, and the tool on a white sheet inside. The product link below it stays outside the frame. The live Emergency Fund Calculator:</p>
+				<h3 class="guide-label">ToolFrame</h3>
+				<p class="guide-note">Every calculator, assessment and poll carries <code>.tool-frame</code> on its own root: a sunken 24px panel with white bordered fields, a shadowed white result card, and the result figure in Geist Mono. The product link below it stays outside the frame. The live Emergency Fund Calculator:</p>
 				<div class="demo demo--narrow">
 					<EmergencyFundCalculator />
 				</div>
 
 				<h3 class="guide-label">CtaBanner</h3>
 				<div class="demo">
-					<CtaBanner title="The closing call to action" desc="One heading, one line, one button, on the brand gradient." href="#components" label="Primary action" cta="style_guide" />
+					<CtaBanner title="The closing call to action" desc="A navy panel: one heading, one line, one button." href="#organisms" label="Primary action" cta="style_guide" />
 				</div>
+
+				<h3 class="guide-label">Header, Footer, Toc and CookieConsent</h3>
+				<p class="guide-note">The header is a sticky bar, transparent over the wash and white once the page scrolls: logo left, links centered, the primary CTA right; below 860px, the logo and a ringed menu button. The footer is deep navy. The Toc marks the current section in navy with a dot. The cookie banner is a white overlay panel. Each appears on this page in its real place.</p>
+			</div>
+		</section>
+
+		<!-- ================= TEMPLATES ================= -->
+		<section class="band band--sunken" id="templates">
+			<div class="band-inner">
+				<SectionHead align="start" title="Templates" desc="The layouts in src/layouts/ that pages fill in. A page passes ids and copy; the layout owns the structure, the JSON-LD and the funnel." />
+				<dl class="template-list">
+					<div><dt><code>BaseLayout</code></dt><dd>Head, header, footer, cookie banner. Every page.</dd></div>
+					<div><dt><code>ArticleLayout</code></dt><dd>Article, then related articles, FAQ and two product recommendations, beside the Toc.</dd></div>
+					<div><dt><code>CalculatorLayout</code></dt><dd>A tool in its frame, its guide sections, FAQ, more free tools and related articles, beside the Toc.</dd></div>
+					<div><dt><code>TemplateLayout</code></dt><dd>A product: the hero flush right on its showcase panel, details, bundles, reviews, FAQ, more spreadsheets.</dd></div>
+					<div><dt><code>HubLayout</code></dt><dd>A topic guide: PageHero, tools, the guide, articles, spreadsheets, FAQ.</dd></div>
+					<div><dt><code>LegalLayout</code></dt><dd>Privacy and terms, in the reading column.</dd></div>
+				</dl>
 			</div>
 		</section>
 
 		<!-- ================= ARTICLE THUMBNAILS ================= -->
 		<section class="band band--surface" id="article-cards">
 			<div class="band-inner">
-				<SectionHead title="Article thumbnails" desc="The current set: one Unsplash photograph per article, warm home scenes and quiet abstract textures, cropped to 16:9 and self-hosted as public/images/article-{slug}.jpg. scripts/generate-article-photos.mjs fetches them from src/data/article-photos.json, which also holds each photographer's credit." />
+				<SectionHead align="start" title="Article thumbnails" desc="The current set: one Unsplash photograph per article, warm home scenes and quiet abstract textures, cropped to 16:9 and self-hosted as public/images/article-{slug}.jpg. scripts/generate-article-photos.mjs fetches them from src/data/article-photos.json, which also holds each photographer's credit." />
 				<div class="thumbs">
 					{articlePhotos.map((c) => (
 						<figure class="thumb">
@@ -364,7 +584,7 @@ const toolThumbnails = [
 		<!-- ================= ARCHIVE ================= -->
 		<section class="band" id="archive">
 			<div class="band-inner">
-				<SectionHead title="Archive" desc="Retired styles kept for reference and possible reuse. Nothing on the live site links to these." />
+				<SectionHead align="start" title="Archive" desc="Retired styles kept for reference and possible reuse. Nothing on the live site links to these." />
 
 				<h3 class="guide-label">Article thumbnails: print collage (v4)</h3>
 				<p class="guide-note">The generated cards used before the photographs. Each came from <code>scripts/generate-article-cards.mjs</code> and the article's wireframe in <code>scripts/article-cards/wireframes/</code>: a paper ground, two colour blocks in the first tag's hue family in one of three collage layouts, a halftone, film grain, and the wireframe in ink on an app window. The files and wireframes stay as a fallback; the generator reads <code>cardImage</code>, so it only runs while an article still points at a <code>card-v4-*.svg</code>.</p>
@@ -431,6 +651,13 @@ const toolThumbnails = [
 			</div>
 		</section>
 	</main>
+	<script>
+		// Replays the motion demo: the dots slide out on one press, back on the next.
+		const demo = document.querySelector<HTMLElement>('[data-motion-demo]');
+		demo?.querySelector('[data-motion-replay]')?.addEventListener('click', () => {
+			demo.classList.toggle('is-playing');
+		});
+	</script>
 </BaseLayout>
 
 <style>
@@ -442,12 +669,12 @@ const toolThumbnails = [
 	}
 	.guide-header h1 {
 		font-size: var(--text-display);
-		letter-spacing: var(--tracking-tight);
+		letter-spacing: var(--tracking-display);
 		margin-bottom: var(--space-sm);
 	}
 	.guide-lede {
-		font-size: var(--text-body-lg);
-		line-height: var(--leading-normal);
+		font-size: var(--text-lead);
+		line-height: var(--leading-body);
 		color: var(--color-text-secondary);
 		max-width: 44rem;
 		margin: 0 0 var(--space-md);
@@ -458,25 +685,39 @@ const toolThumbnails = [
 		gap: var(--space-xs);
 	}
 	.guide-toc a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--btn-height-sm);
 		font-family: var(--font-sans);
 		font-size: var(--text-small);
-		color: var(--color-text);
+		font-weight: var(--weight-medium);
+		color: var(--color-text-heading);
 		text-decoration: none;
-		padding: 0.4rem 0.9rem;
-		border-radius: var(--radius-full);
+		padding: 0 var(--space-sm);
+		border-radius: var(--radius-chip);
 		box-shadow: inset 0 0 0 1px var(--color-border);
 	}
 	.guide-toc a:hover {
-		background: var(--color-bg-panel);
+		background: var(--color-bg-sunken);
 	}
 
 	.guide-label {
 		font-size: var(--text-h3);
 		margin: var(--space-xl) 0 var(--space-sm);
 	}
+	.guide-group {
+		margin-bottom: var(--space-lg);
+	}
+	.guide-group-name {
+		font-size: var(--text-label);
+		font-weight: var(--weight-semibold);
+		letter-spacing: var(--tracking-label);
+		color: var(--color-text-heading);
+		margin: 0 0 var(--space-2xs);
+	}
 	.guide-note {
 		font-size: var(--text-small);
-		line-height: var(--leading-normal);
+		line-height: var(--leading-body);
 		color: var(--color-text-secondary);
 		max-width: 46rem;
 		margin: 0 0 var(--space-md);
@@ -485,11 +726,14 @@ const toolThumbnails = [
 	.swatch code,
 	.type-meta code,
 	.spacing-row code,
-	.radius code {
+	.radius code,
+	.shadow-tile code,
+	.template-list code {
+		font-family: var(--font-mono);
 		font-size: 0.8125rem;
 		padding: 1px 5px;
-		background: var(--color-bg-panel);
-		border-radius: var(--radius-sm);
+		background: var(--color-bg-emphasis);
+		border-radius: var(--radius-input);
 	}
 
 	.demo {
@@ -504,6 +748,46 @@ const toolThumbnails = [
 	.demo--narrow {
 		max-width: var(--max-width-narrow);
 	}
+	.demo--white {
+		padding: var(--space-lg);
+		background: var(--color-bg-surface);
+		border-radius: var(--radius-panel);
+	}
+	.demo--inverse {
+		padding: var(--space-md);
+		background: var(--color-bg-inverse);
+		border-radius: var(--radius-panel);
+	}
+	.demo--fields {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(14rem, 18rem));
+		gap: var(--space-md);
+	}
+	.demo--fields :global(.label) {
+		display: block;
+		margin-bottom: var(--space-xs);
+	}
+	.demo--bleed {
+		overflow: hidden;
+	}
+	.demo-stack {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-md);
+	}
+	.fact-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.overlay-demo {
+		position: relative;
+		display: block;
+		width: 12rem;
+		height: 4.5rem;
+		background: var(--showcase-bg);
+		border-radius: var(--radius-card);
+	}
 	.tool-rows {
 		border-top: 1px solid var(--color-border);
 	}
@@ -514,9 +798,6 @@ const toolThumbnails = [
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
 		gap: var(--space-md);
-	}
-	.swatches--wide {
-		grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
 	}
 	.swatch {
 		display: flex;
@@ -530,27 +811,25 @@ const toolThumbnails = [
 		box-shadow: inset 0 0 0 1px rgba(var(--shadow-rgb), 0.08);
 		margin-bottom: var(--space-2xs);
 	}
-	.swatch-chip--tall {
-		height: 7rem;
-	}
 	.swatch-name {
 		font-family: var(--font-sans);
 		font-weight: var(--weight-medium);
-		color: var(--color-text);
+		color: var(--color-text-heading);
 	}
 	.swatch-value {
 		color: var(--color-text-muted);
 		font-size: var(--text-xs);
+		font-variant-numeric: tabular-nums;
 	}
 
-	/* ——— Type, spacing, radius ——— */
+	/* ——— Type, spacing, radius, shadow, motion ——— */
 
 	.type-list {
 		border-top: 1px solid var(--color-border);
 	}
 	.type-row {
 		display: grid;
-		grid-template-columns: 11rem 1fr;
+		grid-template-columns: 13rem 1fr;
 		gap: var(--space-md);
 		align-items: baseline;
 		padding: var(--space-sm) 0;
@@ -563,6 +842,8 @@ const toolThumbnails = [
 		font-family: var(--font-sans);
 		font-size: var(--text-xs);
 		color: var(--color-text-muted);
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 	.type-sample {
 		line-height: var(--leading-snug);
@@ -571,9 +852,17 @@ const toolThumbnails = [
 	}
 	.type-sample--heading {
 		font-family: var(--font-heading);
-		font-weight: var(--weight-normal);
-		letter-spacing: var(--tracking-tight);
+		font-weight: var(--weight-medium);
+		letter-spacing: var(--tracking-section);
 		line-height: var(--leading-tight);
+		color: var(--color-text-heading);
+		text-wrap: balance;
+	}
+	.type-sample--mono {
+		font-family: var(--font-mono);
+		font-weight: var(--weight-medium);
+		letter-spacing: -0.02em;
+		color: var(--color-text-heading);
 	}
 
 	.spacing-list {
@@ -591,23 +880,110 @@ const toolThumbnails = [
 		display: block;
 		height: 0.75rem;
 		border-radius: var(--radius-full);
-		background: var(--tint-sky);
+		background: var(--field-sky);
 	}
 
 	.radii {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
 		gap: var(--space-md);
+		margin-bottom: var(--space-md);
 	}
-	.radius {
+	.radius,
+	.shadow-tile {
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-2xs);
 		padding: var(--space-md);
-		min-height: 6rem;
-		background: var(--color-bg-panel);
+		min-height: 7rem;
+		background: var(--color-bg-surface);
 		box-shadow: inset 0 0 0 1px var(--color-border);
 		font-size: var(--text-xs);
+		color: var(--color-text-secondary);
+	}
+	.shadow-tile {
+		border-radius: var(--radius-card);
+	}
+
+	.motion-demo {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--space-sm);
+	}
+	.motion-row {
+		display: grid;
+		grid-template-columns: 13rem minmax(8rem, 20rem) 1fr;
+		gap: var(--space-md);
+		align-items: center;
+		width: 100%;
+	}
+	.motion-track {
+		position: relative;
+		height: 1.5rem;
+		border-radius: var(--radius-full);
+		background: var(--color-bg-emphasis);
+	}
+	.motion-dot {
+		position: absolute;
+		top: 0.25rem;
+		left: 0.25rem;
+		width: 1rem;
+		height: 1rem;
+		border-radius: var(--radius-full);
+		background: var(--color-action);
+		transition-property: transform;
+	}
+	.motion-demo.is-playing .motion-dot {
+		transform: translateX(calc(min(20rem, 100%) - 1.5rem));
+	}
+	@media (max-width: 600px) {
+		.motion-row {
+			grid-template-columns: 1fr;
+			gap: var(--space-2xs);
+		}
+	}
+
+	/* ——— Band samples and template list ——— */
+
+	.band-samples {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+		gap: var(--space-sm);
+		margin-bottom: var(--space-lg);
+	}
+	.band-sample {
+		display: flex;
+		align-items: flex-end;
+		min-height: 6rem;
+		padding: var(--space-sm);
+		border-radius: var(--radius-card);
+		box-shadow: inset 0 0 0 1px var(--color-border);
+		font-size: var(--text-small);
+		font-weight: var(--weight-medium);
+		color: var(--color-text-heading);
+	}
+	.band-sample.band--inverse,
+	.band-sample.band--forest {
+		color: var(--color-on-inverse);
+		box-shadow: none;
+	}
+	.template-list {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+		gap: var(--space-md);
+		margin: 0;
+	}
+	.template-list > div {
+		padding: var(--space-md);
+		background: var(--color-bg-surface);
+		border: 1px solid var(--card-border);
+		border-radius: var(--radius-card);
+	}
+	.template-list dd {
+		margin: var(--space-xs) 0 0;
+		font-size: var(--text-small);
+		line-height: var(--leading-body);
 		color: var(--color-text-secondary);
 	}
 
@@ -664,7 +1040,7 @@ const toolThumbnails = [
 		margin: var(--space-md);
 		padding: var(--space-md);
 		background: var(--color-bg-surface);
-		border-radius: var(--radius-md);
+		border-radius: var(--radius-button);
 	}
 	.gradient-card-title {
 		font-size: var(--text-h3);
