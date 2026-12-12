@@ -161,9 +161,13 @@ const firstQuestionCategories = [
     line-height: var(--leading-snug);
     letter-spacing: var(--tracking-tight);
     color: var(--color-text);
-    margin-bottom: var(--space-xs);
+    margin-bottom: var(--space-lg);
   }
+  /* The hint is hidden on questions without one, so the title carries the
+     full gap to the options (matching the quiz) and a shown hint pulls up
+     under it. */
   .sfc-q-hint {
+    margin-top: calc(var(--space-sm) - var(--space-lg));
     font-size: var(--text-small);
     color: var(--color-text-secondary);
     line-height: var(--leading-normal);

@@ -10,7 +10,7 @@ import ProductCard from '../components/molecules/ProductCard.astro';
 import ProductGrid from '../components/organisms/ProductGrid.astro';
 import Faq from '../components/organisms/Faq.astro';
 import { toArticleCard } from '../utils/articles';
-import { SITE_TITLE, ETSY_SHOP_URL, withEtsyTracking, pageTitle as buildTitle } from '../consts';
+import { SITE_TITLE, ETSY_SHOP_URL, PRODUCT_FIELDS, withEtsyTracking, pageTitle as buildTitle } from '../consts';
 import { intrinsicSize } from '../../scripts/image-size.mjs';
 
 type Props = CollectionEntry<'templates'>['data'] & {
@@ -201,7 +201,7 @@ function featureIcon(text: string): string {
 			<Breadcrumbs crumbs={[{ label: 'Spreadsheets', href: '/spreadsheets/' }, { label: title }]} />
 
 			<section class="product-hero">
-				<div class="product-image">
+				<div class="product-image" data-showcase={PRODUCT_FIELDS[id]?.panel}>
 					<img src={heroImage} alt={`${title} preview`} width="960" height="640" id={`hero-img-${templateId}`} fetchpriority="high" />
 				</div>
 				<div class="product-info">
@@ -555,12 +555,13 @@ function featureIcon(text: string): string {
 	.product-image {
 		position: relative;
 		aspect-ratio: 10 / 9;
-		/* Card radius and the same tint field as every other product media
-		   box, so the hero reads as the big version of the cards that link
-		   here. The right-pinned crop rule below is unchanged. */
-		border-radius: var(--radius-card);
+		/* The product's own showcase panel (PRODUCT_FIELDS in consts.ts), the
+		   same field it has on the homepage carousel, so the hero reads as the
+		   big version of the slide that links here. The right-pinned crop rule
+		   is unchanged: no right padding. */
+		border-radius: var(--radius-panel);
 		overflow: hidden;
-		background: var(--gradient-media);
+		background: var(--showcase-bg, var(--color-bg-sunken));
 		padding: 1.5rem 0 1.5rem 1.5rem;
 	}
 
@@ -585,10 +586,10 @@ function featureIcon(text: string): string {
 	}
 
 	.product-title {
-		font-size: clamp(1.5rem, 2.5vw + 0.5rem, 2.25rem);
-		line-height: var(--leading-tight);
-		letter-spacing: var(--tracking-tight);
-		margin-bottom: var(--space-xs);
+		font-size: var(--text-h1);
+		line-height: var(--leading-display);
+		letter-spacing: var(--tracking-display);
+		margin-bottom: var(--space-sm);
 	}
 
 	.product-desc {
@@ -604,7 +605,8 @@ function featureIcon(text: string): string {
 		display: inline-flex;
 		gap: 0;
 		border: 1px solid var(--color-border);
-		border-radius: var(--radius-full);
+		border-radius: var(--radius-button);
+		background: var(--color-bg-surface);
 		padding: 0.1875rem;
 		margin-bottom: var(--space-md);
 	}
@@ -621,23 +623,23 @@ function featureIcon(text: string): string {
 		min-height: 2.75rem;
 		font-family: var(--font-sans);
 		font-size: var(--text-small);
-		font-weight: var(--weight-normal);
-		color: var(--color-text-muted);
+		font-weight: var(--weight-medium);
+		color: var(--color-text-secondary);
 		background: none;
 		border: none;
-		border-radius: var(--radius-full);
+		border-radius: var(--radius-input);
 		padding: 0.375rem 1rem;
 		cursor: pointer;
-		transition: color 0.15s, background 0.15s;
+		transition: var(--btn-transition);
 	}
 
 	.theme-btn:hover {
-		color: var(--color-text);
+		color: var(--color-text-heading);
 	}
 
 	.theme-btn.active {
-		color: var(--color-bg-surface);
-		background: var(--color-btn);
+		color: var(--color-on-action);
+		background: var(--color-action);
 	}
 
 	/* ——— Price ——— */
@@ -647,9 +649,11 @@ function featureIcon(text: string): string {
 	   groups them by being closer to each other than to anything else. */
 	.product-price {
 		margin: 0 0 var(--space-sm);
-		font-size: var(--text-h3);
+		font-size: var(--text-h2);
+		font-weight: var(--weight-medium);
 		letter-spacing: var(--tracking-snug);
-		color: var(--color-text);
+		font-variant-numeric: tabular-nums;
+		color: var(--color-text-heading);
 	}
 
 	/* ——— CTA ——— */
@@ -932,6 +936,11 @@ function featureIcon(text: string): string {
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-md);
+		padding: clamp(1.5rem, 4vw, 3rem);
+		background: var(--card-bg);
+		border: 1px solid var(--card-border);
+		border-radius: var(--radius-panel);
+		box-shadow: var(--card-shadow);
 	}
 	.review-stars {
 		display: flex;
@@ -953,7 +962,7 @@ function featureIcon(text: string): string {
 		right: 0;
 		opacity: 0;
 		pointer-events: none;
-		transition: opacity 0.6s ease;
+		transition: opacity var(--duration-slow) var(--ease-in-out);
 	}
 	.product-reviews.is-multi .review-entry.is-active {
 		opacity: 1;
@@ -962,10 +971,11 @@ function featureIcon(text: string): string {
 	.reviews-quote {
 		font-size: clamp(1.375rem, 1.8vw + 0.6rem, 1.75rem);
 		font-weight: var(--weight-normal);
-		line-height: 1.5;
-		letter-spacing: var(--tracking-tight);
-		color: var(--color-text);
+		line-height: 1.45;
+		letter-spacing: var(--tracking-section);
+		color: var(--color-text-heading);
 		margin: 0;
+		text-wrap: pretty;
 	}
 	.reviews-entry-name {
 		display: block;
@@ -984,7 +994,7 @@ function featureIcon(text: string): string {
 		display: block;
 		width: 10rem;
 		height: 4px;
-		background: var(--color-border);
+		background: var(--color-bg-emphasis);
 		border-radius: 2px;
 		overflow: hidden;
 	}
@@ -992,7 +1002,7 @@ function featureIcon(text: string): string {
 		display: block;
 		height: 100%;
 		width: 0%;
-		background: var(--color-text);
+		background: var(--color-action);
 		transition: width linear;
 	}
 	.reviews-nav {
@@ -1017,15 +1027,17 @@ function featureIcon(text: string): string {
 		width: 2.75rem;
 		height: 2.75rem;
 		border-radius: 50%;
-		border: 1px solid var(--color-border);
-		background: transparent;
-		color: var(--color-text);
+		border: 0;
+		box-shadow: var(--icon-btn-ring);
+		background: var(--color-bg-surface);
+		color: var(--color-text-heading);
 		cursor: pointer;
-		transition: border-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+		transition: var(--btn-transition);
 		padding: 0;
 	}
 	.reviews-nav-btn:hover {
-		border-color: var(--color-text);
+		background: var(--color-bg-emphasis);
+		box-shadow: var(--icon-btn-ring-hover);
 	}
 	.reviews-nav-btn:active {
 		transform: scale(0.95);
@@ -1036,6 +1048,13 @@ function featureIcon(text: string): string {
 	@media (max-width: 720px) {
 		.product-reviews {
 			grid-template-columns: 1fr;
+			gap: 0;
+		}
+		/* The bar times the desktop autoplay, which a phone never runs (its
+		   reviews are a list), so it would only sit there empty. The script
+		   sets an inline display, hence the !important. */
+		.reviews-progress-track {
+			display: none !important;
 		}
 		.product-reviews.is-multi {
 			grid-template-areas: "quote" "cta";

@@ -248,10 +248,92 @@
 	border-radius: var(--tool-radius);
 }
 
-/* Result figures set in Geist Mono with even digits, so a total that
-   updates as you type never shifts its neighbours. */
+/* Supporting numbers keep even digits, so a total that updates as you type
+   never shifts its neighbours. */
 .tool-frame :is(output, [class*='result-value'], [class*='-total-num'], [class*='highlight-value'], [class*='-amount']) {
 	font-variant-numeric: tabular-nums;
+}
+
+/* ——— The shared tool vocabulary ———
+   Every calculator, assessment and poll keeps its own scoped styles for
+   layout. What makes them one family lives here: the field, the toggle, the
+   result card, and the figure. Each tool's scoped rule is a class plus its
+   data-astro-cid attribute (0,2,0), so these lead with `html` to land one
+   type selector above it. Only the look is set here; widths, grids and
+   spacing stay with the component. */
+
+/* Fields: white, 8px, the control border, 44px tall (48 on a phone). The
+   wrappers (.calc-field and kin) hold a borderless input, so they carry the
+   edge and the focus ring; the standalone inputs carry their own. */
+html .tool-frame :is(.calc-field, .gsc-field, .sfc-money-field, .calc-select, .calc-date, .calc-custom-input, .debt-input, .sfc-month-input) {
+	min-height: var(--input-height);
+	background: var(--input-bg);
+	border: 1px solid var(--input-border);
+	border-radius: var(--input-radius);
+	transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+html .tool-frame :is(.calc-field, .gsc-field, .sfc-money-field, .calc-select, .calc-date, .calc-custom-input, .debt-input, .sfc-month-input):hover {
+	border-color: var(--input-border-hover);
+}
+html .tool-frame :is(.calc-field, .gsc-field, .sfc-money-field):focus-within,
+html .tool-frame :is(.calc-select, .calc-date, .calc-custom-input, .debt-input, .sfc-month-input):focus {
+	border-color: var(--input-border-focus);
+	box-shadow: 0 0 0 1px var(--input-border-focus);
+}
+
+/* Toggles: the pill-toggle atom's look on every tool's own toggle class. */
+html .tool-frame :is(.calc-split-btn, .tp-pill, .gsc-tip-btn) {
+	min-height: var(--btn-height-sm);
+	font-weight: var(--weight-medium);
+	color: var(--color-text);
+	background: var(--input-bg);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-chip);
+	transition: var(--btn-transition);
+}
+html .tool-frame :is(.calc-split-btn, .tp-pill, .gsc-tip-btn):hover {
+	border-color: var(--color-border-strong);
+}
+html .tool-frame :is(.calc-split-btn, .tp-pill, .gsc-tip-btn):is(.active, .is-active, [aria-pressed='true'], [aria-checked='true']) {
+	color: var(--color-on-action);
+	background: var(--color-action);
+	border-color: var(--color-action);
+}
+
+/* The hero result: a white card that lifts off the sunken field. */
+html .tool-frame :is(.calc-highlight, .quiz-result-tip) {
+	background: var(--tool-result-bg);
+	border: 1px solid var(--card-border);
+	border-radius: var(--radius-card);
+	box-shadow: var(--tool-result-shadow);
+}
+
+/* Result figures: Geist Mono, medium, navy. The one place mono appears in a
+   tool, so a figure reads as an answer rather than as copy. Two highlight
+   values are words, not figures (the debt-free date's month and year, the
+   three-paycheck months' names), so they keep the sans and take only the
+   weight and colour. */
+html .tool-frame :is(.calc-result-value, .calc-highlight-value, .slider-amount, .gsc-stat-value--primary, .sfc-highlight-value) {
+	font-weight: var(--weight-medium);
+	color: var(--color-text-heading);
+}
+html .tool-frame :is(.calc-result-value, .calc-highlight-value, .slider-amount, .gsc-stat-value--primary, .sfc-highlight-value):not([data-role='date'], [data-role='value']) {
+	font-family: var(--font-mono);
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Question and result titles in quizzes and assessments: heading colour,
+   balanced so a two-line question never leaves one word on its own. */
+html .tool-frame :is(.quiz-question-text, .sfc-q-text, .quiz-result-title, .sfc-rec-title) {
+	color: var(--color-text-heading);
+	text-wrap: balance;
+}
+
+/* Answer tiles in quizzes, assessments and polls: white on the field, the
+   hairline edge, 12px corners, ink once chosen. */
+html .tool-frame :is(.quiz-option, .assess-option, .sfc-opt, .poll-option) {
+	border-radius: var(--radius-button);
 }
 
 @media (max-width: 600px) {
