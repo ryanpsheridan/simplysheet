@@ -1,0 +1,405 @@
+{
+  "/tools/50-30-20-budget-calculator/": [
+    {
+      "text": "Monthly take-home income$50/30/2060/20/2055/25/20CustomNeeds %Wants %Savings %Total: 100%Needs50%$2,100Wants30%$1,260Savings & Debt20%$840",
+      "hidden": 1,
+      "values": [
+        "4,200",
+        "50",
+        "30",
+        "20"
+      ],
+      "active": 1
+    },
+    {
+      "text": "Monthly take-home income$50/30/2060/20/2055/25/20CustomNeeds %Wants %Savings %Total: 100%Needs60%$3,900Wants20%$1,300Savings & Debt20%$1,300",
+      "hidden": 1,
+      "values": [
+        "6,500",
+        "50",
+        "30",
+        "20"
+      ],
+      "active": 1
+    },
+    {
+      "text": "Monthly take-home income$50/30/2060/20/2055/25/20CustomNeeds %Wants %Savings %Total: 100%Needs55%$1,540Wants25%$700Savings & Debt20%$560",
+      "hidden": 1,
+      "values": [
+        "2,800",
+        "50",
+        "30",
+        "20"
+      ],
+      "active": 1
+    }
+  ],
+  "/tools/bill-split-calculator/": [
+    {
+      "text": "MonthlyEvery 2 weeksWeeklyYour take-home per month$Partner's take-home per month$Total shared bills per month$Rent, utilities, groceries, and anything else you cover together. Leave out personal spending. Use the same pay period for all three numbers (every two weeks is the same as fortnightly).Each person50/50ProportionalYou100% of income$125$249Partner0% of income$125$1\"Proportional\" splits the same bills in proportion to what each person earns, so both cover the same share of their own paycheck.",
+      "hidden": 0,
+      "values": [
+        "4,200",
+        "18.5",
+        "250"
+      ],
+      "active": 1
+    },
+    {
+      "text": "MonthlyEvery 2 weeksWeeklyYour take-home every two weeks$Partner's take-home every two weeks$Total shared bills every two weeks$Rent, utilities, groceries, and anything else you cover together. Leave out personal spending. Use the same pay period for all three numbers (every two weeks is the same as fortnightly).Each person50/50ProportionalYou100% of income$450$899Partner0% of income$450$1\"Proportional\" splits the same bills in proportion to what each person earns, so both cover the same share of their own paycheck.",
+      "hidden": 0,
+      "values": [
+        "6,500",
+        "7",
+        "900"
+      ],
+      "active": 1
+    },
+    {
+      "text": "MonthlyEvery 2 weeksWeeklyYour take-home per week$Partner's take-home per week$Total shared bills per week$Rent, utilities, groceries, and anything else you cover together. Leave out personal spending. Use the same pay period for all three numbers (every two weeks is the same as fortnightly).Each person50/50ProportionalYou99% of income$38$74Partner1% of income$38$1\"Proportional\" splits the same bills in proportion to what each person earns, so both cover the same share of their own paycheck.",
+      "hidden": 0,
+      "values": [
+        "2,800",
+        "24.99",
+        "75"
+      ],
+      "active": 1
+    }
+  ],
+  "/tools/biweekly-paycheck-calculator/": [
+    {
+      "text": "Take-home pay per paycheck$Use your average paycheck if your income varies.Average Monthly Income$9,100Use this number when creating a monthly budget.PeriodCountAmountTypical Month2$8,4003-Paycheck Month3$12,600Monthly Buffer Needed?If you want your budget to stay consistent year-round, set aside this amount during months with an extra paycheck.–$700Per Year26$109,200",
+      "hidden": 1,
+      "values": [
+        "4,200"
+      ],
+      "active": 0
+    },
+    {
+      "text": "Take-home pay per paycheck$Use your average paycheck if your income varies.Average Monthly Income$14,083Use this number when creating a monthly budget.PeriodCountAmountTypical Month2$13,0003-Paycheck Month3$19,500Monthly Buffer Needed?If you want your budget to stay consistent year-round, set aside this amount during months with an extra paycheck.–$1,083Per Year26$169,000",
+      "hidden": 1,
+      "values": [
+        "6,500"
+      ],
+      "active": 0
+    },
+    {
+      "text": "Take-home pay per paycheck$Use your average paycheck if your income varies.Average Monthly Income$6,067Use this number when creating a monthly budget.PeriodCountAmountTypical Month2$5,6003-Paycheck Month3$8,400Monthly Buffer Needed?If you want your budget to stay consistent year-round, set aside this amount during months with an extra paycheck.–$467Per Year26$72,800",
+      "hidden": 1,
+      "values": [
+        "2,800"
+      ],
+      "active": 0
+    }
+  ],
+  "/tools/weekly-paycheck-calculator/": [
+    {
+      "text": "Take-home pay per paycheck$Use your average paycheck if your income varies.Average Monthly Income$18,200Use this number when creating a monthly budget.PeriodCountAmountTypical Month4$16,8005-Paycheck Month5$21,000Monthly Buffer Needed?If you want your budget to stay consistent year-round, set aside this amount during months with an extra paycheck.–$1,400Per Year52$218,400",
+      "hidden": 1,
+      "values": [
+        "4,200"
+      ],
+      "active": 0
+    },
+    {
+      "text": "Take-home pay per paycheck$Use your average paycheck if your income varies.Average Monthly Income$28,167Use this number when creating a monthly budget.PeriodCountAmountTypical Month4$26,0005-Paycheck Month5$32,500Monthly Buffer Needed?If you want your budget to stay consistent year-round, set aside this amount during months with an extra paycheck.–$2,167Per Year52$338,000",
+      "hidden": 1,
+      "values": [
+        "6,500"
+      ],
+      "active": 0
+    },
+    {
+      "text": "Take-home pay per paycheck$Use your average paycheck if your income varies.Average Monthly Income$12,133Use this number when creating a monthly budget.PeriodCountAmountTypical Month4$11,2005-Paycheck Month5$14,000Monthly Buffer Needed?If you want your budget to stay consistent year-round, set aside this amount during months with an extra paycheck.–$933Per Year52$145,600",
+      "hidden": 1,
+      "values": [
+        "2,800"
+      ],
+      "active": 0
+    }
+  ],
+  "/tools/semi-monthly-paycheck-calculator/": [
+    {
+      "text": "Take-home pay per paycheck$Use your average paycheck if your income varies.Average Monthly Income$8,400Use this number when creating a monthly budget.PeriodCountAmountTypical Month2$8,4003-Paycheck Month3$0Monthly Buffer Needed?If you want your budget to stay consistent year-round, set aside this amount during months with an extra paycheck.–$0Per Year24$100,800",
+      "hidden": 3,
+      "values": [
+        "4,200"
+      ],
+      "active": 0
+    },
+    {
+      "text": "Take-home pay per paycheck$Use your average paycheck if your income varies.Average Monthly Income$13,000Use this number when creating a monthly budget.PeriodCountAmountTypical Month2$13,0003-Paycheck Month3$0Monthly Buffer Needed?If you want your budget to stay consistent year-round, set aside this amount during months with an extra paycheck.–$0Per Year24$156,000",
+      "hidden": 3,
+      "values": [
+        "6,500"
+      ],
+      "active": 0
+    },
+    {
+      "text": "Take-home pay per paycheck$Use your average paycheck if your income varies.Average Monthly Income$5,600Use this number when creating a monthly budget.PeriodCountAmountTypical Month2$5,6003-Paycheck Month3$0Monthly Buffer Needed?If you want your budget to stay consistent year-round, set aside this amount during months with an extra paycheck.–$0Per Year24$67,200",
+      "hidden": 3,
+      "values": [
+        "2,800"
+      ],
+      "active": 0
+    }
+  ],
+  "/tools/three-paycheck-months-calculator/": [
+    {
+      "text": "Any recent paydayTake-home per paycheck (optional)$Every 2 weeksWeekly202620272028Your three-paycheck months in 2027April and October26 paychecks in 2027, 2 extra-paycheck months. A budget built on 2 checks a month leaves $8,400 unassigned to plan for.Paydays by month one paydayJan: 2 paydaysFeb: 2 paydaysMar: 2 paydaysApr: 3 paydays, extra-paycheck monthMay: 2 paydaysJun: 2 paydaysJul: 2 paydaysAug: 2 paydaysSep: 2 paydaysOct: 3 paydays, extra-paycheck monthNov: 2 paydaysDec: 2 paydaysExtra-paycheck datesAprilFri, Apr 2 · Fri, Apr 16 · Fri, Apr 30OctoberFri, Oct 1 · Fri, Oct 15 · Fri, Oct 29If a payday lands on a bank holiday, your employer may pay a day early, which can move it into the month before.",
+      "hidden": 0,
+      "values": [
+        "2026-01-09",
+        "4,200"
+      ],
+      "active": 2
+    },
+    {
+      "text": "Any recent paydayTake-home per paycheck (optional)$Every 2 weeksWeekly202620272028Your five-paycheck months in 2027January, April, July, October, and December53 paychecks in 2027, 5 extra-paycheck months. A budget built on 4 checks a month leaves $32,500 unassigned to plan for.Paydays by month one paydayJan: 5 paydays, extra-paycheck monthFeb: 4 paydaysMar: 4 paydaysApr: 5 paydays, extra-paycheck monthMay: 4 paydaysJun: 4 paydaysJul: 5 paydays, extra-paycheck monthAug: 4 paydaysSep: 4 paydaysOct: 5 paydays, extra-paycheck monthNov: 4 paydaysDec: 5 paydays, extra-paycheck monthExtra-paycheck datesJanuaryFri, Jan 1 · Fri, Jan 8 · Fri, Jan 15 · Fri, Jan 22 · Fri, Jan 29AprilFri, Apr 2 · Fri, Apr 9 · Fri, Apr 16 · Fri, Apr 23 · Fri, Apr 30JulyFri, Jul 2 · Fri, Jul 9 · Fri, Jul 16 · Fri, Jul 23 · Fri, Jul 30OctoberFri, Oct 1 · Fri, Oct 8 · Fri, Oct 15 · Fri, Oct 22 · Fri, Oct 29DecemberFri, Dec 3 · Fri, Dec 10 · Fri, Dec 17 · Fri, Dec 24 · Fri, Dec 31If a payday lands on a bank holiday, your employer may pay a day early, which can move it into the month before.",
+      "hidden": 0,
+      "values": [
+        "2026-03-06",
+        "6,500"
+      ],
+      "active": 2
+    },
+    {
+      "text": "Any recent paydayTake-home per paycheck (optional)$Every 2 weeksWeekly202620272028Your five-paycheck months in 2028March, June, September, and December52 paychecks in 2028, 4 extra-paycheck months. A budget built on 4 checks a month leaves $11,200 unassigned to plan for.Paydays by month one paydayJan: 4 paydaysFeb: 4 paydaysMar: 5 paydays, extra-paycheck monthApr: 4 paydaysMay: 4 paydaysJun: 5 paydays, extra-paycheck monthJul: 4 paydaysAug: 4 paydaysSep: 5 paydays, extra-paycheck monthOct: 4 paydaysNov: 4 paydaysDec: 5 paydays, extra-paycheck monthExtra-paycheck datesMarchFri, Mar 3 · Fri, Mar 10 · Fri, Mar 17 · Fri, Mar 24 · Fri, Mar 31JuneFri, Jun 2 · Fri, Jun 9 · Fri, Jun 16 · Fri, Jun 23 · Fri, Jun 30SeptemberFri, Sep 1 · Fri, Sep 8 · Fri, Sep 15 · Fri, Sep 22 · Fri, Sep 29DecemberFri, Dec 1 · Fri, Dec 8 · Fri, Dec 15 · Fri, Dec 22 · Fri, Dec 29If a payday lands on a bank holiday, your employer may pay a day early, which can move it into the month before.",
+      "hidden": 0,
+      "values": [
+        "2026-02-13",
+        "2,800"
+      ],
+      "active": 2
+    }
+  ],
+  "/tools/debt-free-date-calculator/": [
+    {
+      "text": "Debt nameBalanceRateMonthly paymentDebt nameBalance$Interest rate%Monthly payment$Debt 1+ Add another debtYou'll be debt-free inAugust 2028Total payoff time: 1 year 8 monthsTotal debt$4,200Debts included1Total monthly payments$250Total interest paid$699Total payments made$4,899Enter at least one debt's balance and monthly payment above to see your debt-free date.All your debts are hidden. Click the eye icon on a debt to include it again.These payments won't pay off this debt within 50 years. Increase a monthly payment to see a payoff date.Debts are paid off highest interest rate first, with each payment that frees up rolling to the next debt. Estimate assumes rates and payments stay the same — actual results may vary.",
+      "hidden": 3,
+      "values": [
+        "Card 0",
+        "4,200",
+        "18.5",
+        "250"
+      ],
+      "active": 0
+    },
+    {
+      "text": "Debt nameBalanceRateMonthly paymentDebt nameBalance$Interest rate%Monthly payment$Debt 1+ Add another debtYou'll be debt-free inAugust 2027Total payoff time: 8 monthsTotal debt$6,500Debts included1Total monthly payments$900Total interest paid$161Total payments made$6,661Enter at least one debt's balance and monthly payment above to see your debt-free date.All your debts are hidden. Click the eye icon on a debt to include it again.These payments won't pay off this debt within 50 years. Increase a monthly payment to see a payoff date.Debts are paid off highest interest rate first, with each payment that frees up rolling to the next debt. Estimate assumes rates and payments stay the same — actual results may vary.",
+      "hidden": 3,
+      "values": [
+        "Card 0",
+        "6,500",
+        "7",
+        "900"
+      ],
+      "active": 0
+    },
+    {
+      "text": "Debt nameBalanceRateMonthly paymentDebt nameBalance$Interest rate%Monthly payment$Debt 1+ Add another debtYou'll be debt-free inJanuary 2033Total payoff time: 6 years 1 monthTotal debt$2,800Debts included1Total monthly payments$75Total interest paid$2,668Total payments made$5,468Enter at least one debt's balance and monthly payment above to see your debt-free date.All your debts are hidden. Click the eye icon on a debt to include it again.These payments won't pay off this debt within 50 years. Increase a monthly payment to see a payoff date.Debts are paid off highest interest rate first, with each payment that frees up rolling to the next debt. Estimate assumes rates and payments stay the same — actual results may vary.",
+      "hidden": 3,
+      "values": [
+        "Card 0",
+        "2,800",
+        "24.99",
+        "75"
+      ],
+      "active": 0
+    }
+  ],
+  "/tools/debt-snowball-vs-avalanche-calculator/": [
+    {
+      "text": "Extra monthly payment (based on $10,000 total debt)$250$0$1,000AvalancheHighest rate firstBest valueInterest paid: $909SnowballSmallest balance firstBest valueInterest paid: $1,263Paying an extra $250/month gets you debt-free 56 months faster than making minimum payments only.Estimated using typical interest rates. Actual results may vary.",
+      "hidden": 1,
+      "values": [
+        "250"
+      ],
+      "active": 0
+    },
+    {
+      "text": "Extra monthly payment (based on $10,000 total debt)$600$0$1,000AvalancheHighest rate firstBest valueInterest paid: $497SnowballSmallest balance firstBest valueInterest paid: $663Paying an extra $600/month gets you debt-free 67 months faster than making minimum payments only.Estimated using typical interest rates. Actual results may vary.",
+      "hidden": 1,
+      "values": [
+        "600"
+      ],
+      "active": 0
+    },
+    {
+      "text": "Extra monthly payment (based on $10,000 total debt)$950$0$1,000AvalancheHighest rate firstBest valueInterest paid: $350SnowballSmallest balance firstBest valueInterest paid: $460Paying an extra $950/month gets you debt-free 71 months faster than making minimum payments only.Estimated using typical interest rates. Actual results may vary.",
+      "hidden": 1,
+      "values": [
+        "950"
+      ],
+      "active": 0
+    }
+  ],
+  "/tools/emergency-fund-calculator/": [
+    {
+      "text": "Essential monthly expenses$Months of coverage3 months6 months9 months12 monthsTarget emergency fund$12,600$4,200 × 3 months = $12,600",
+      "hidden": 0,
+      "values": [
+        "4,200",
+        "3"
+      ],
+      "active": 0
+    },
+    {
+      "text": "Essential monthly expenses$Months of coverage3 months6 months9 months12 monthsTarget emergency fund$39,000$6,500 × 6 months = $39,000",
+      "hidden": 0,
+      "values": [
+        "6,500",
+        "6"
+      ],
+      "active": 0
+    },
+    {
+      "text": "Essential monthly expenses$Months of coverage3 months6 months9 months12 monthsTarget emergency fund$33,600$2,800 × 12 months = $33,600",
+      "hidden": 0,
+      "values": [
+        "2,800",
+        "12"
+      ],
+      "active": 0
+    }
+  ],
+  "/tools/group-bill-split-calculator/": [
+    {
+      "text": "Total bill$Number of people−2+TipNo tip15%18%20%Custom%Sales tax (optional)%Tax$777.00Tip$756.00Total bill$5,733.00Each person pays$2,866.50",
+      "hidden": 1,
+      "values": [
+        "4,200",
+        "",
+        "18.5"
+      ],
+      "active": 1
+    },
+    {
+      "text": "Total bill$Number of people−2+TipNo tip15%18%20%Custom%Sales tax (optional)%Tax$455.00Tip$975.00Total bill$7,930.00Each person pays$3,965.00",
+      "hidden": 1,
+      "values": [
+        "6,500",
+        "",
+        "7"
+      ],
+      "active": 1
+    },
+    {
+      "text": "Total bill$Number of people−2+TipNo tip15%18%20%Custom%Sales tax (optional)%Tax$699.72Tip$504.00Total bill$4,003.72Each person pays$2,001.86",
+      "hidden": 1,
+      "values": [
+        "2,800",
+        "",
+        "24.99"
+      ],
+      "active": 1
+    }
+  ],
+  "/tools/sinking-fund-calculator/": [
+    {
+      "text": "Calculate your monthly savingsTarget amount$Target monthSave each month$700Months remaining6 monthsWeekly equivalent$161.54Every two weeks$323.08If this monthly amount feels high, extending the target date by a few months can make it much more manageable.Updates automatically as you fill in both fields above.Enter a target amount and a future target month to see your savings plan.",
+      "hidden": 2,
+      "values": [
+        "4,200",
+        "2027-06"
+      ],
+      "active": 0
+    },
+    {
+      "text": "Calculate your monthly savingsTarget amount$Target monthSave each month$542Months remaining12 monthsWeekly equivalent$125.00Every two weeks$250.00If this monthly amount feels high, extending the target date by a few months can make it much more manageable.Updates automatically as you fill in both fields above.Enter a target amount and a future target month to see your savings plan.",
+      "hidden": 2,
+      "values": [
+        "6,500",
+        "2027-12"
+      ],
+      "active": 0
+    },
+    {
+      "text": "Calculate your monthly savingsTarget amount$Target monthSave each month$187Months remaining15 monthsWeekly equivalent$43.08Every two weeks$86.15Starting this early gives you real flexibility. Even if circumstances change, you'll have a comfortable cushion built up.Updates automatically as you fill in both fields above.Enter a target amount and a future target month to see your savings plan.",
+      "hidden": 2,
+      "values": [
+        "2,800",
+        "2028-03"
+      ],
+      "active": 0
+    }
+  ],
+  "/quiz/budgeting-style/": [
+    {
+      "text": "Question 7 of 7You see a sale on something you want but do not need. You usually...Check if it fits the budget firstSkip it. A deal is not a deal if I was not buying itGrab it, it is on sale!Leave the tab open for a weekYour budgeting styleYour Budgeting Style: The PlannerYou like having a system and knowing exactly where your money goes. Structure gives you confidence, and you feel most at ease when every dollar has a job. Your strength is discipline, and your challenge is staying flexible when plans change.Your Pro-Tip for Growth 💡Schedule a monthly \"budget review\" to adjust your plan based on real spending. A budget that adapts is one that lasts.You would get the most out of a detailed budget spreadsheet with category tracking and monthly review dashboards.Retake quizBrowse budget templates",
+      "hidden": 1,
+      "values": [],
+      "active": 1
+    },
+    {
+      "text": "Question 7 of 7You see a sale on something you want but do not need. You usually...Check if it fits the budget firstSkip it. A deal is not a deal if I was not buying itGrab it, it is on sale!Leave the tab open for a weekYour budgeting styleYour Budgeting Style: The SaverYou are naturally frugal and feel best when your savings are growing. You are great at saying no to impulse buys, but sometimes you might hold back too much on things that would genuinely improve your life.Your Pro-Tip for Growth 💡Set a small \"fun money\" line item in your budget so you can enjoy spending guilt-free. Saving is the goal, not the whole picture.A savings goals tracker can help you channel your saving instincts into clear targets with visible progress.Retake quizBrowse budget templates",
+      "hidden": 1,
+      "values": [],
+      "active": 1
+    },
+    {
+      "text": "Question 7 of 7You see a sale on something you want but do not need. You usually...Check if it fits the budget firstSkip it. A deal is not a deal if I was not buying itGrab it, it is on sale!Leave the tab open for a weekYour budgeting styleYour Budgeting Style: The SpenderYou enjoy the present and believe money is meant to be used. You are generous and spontaneous, which makes life fun. Your challenge is building habits that balance today's enjoyment with tomorrow's security.Your Pro-Tip for Growth 💡Try the 24-hour rule for non-essential purchases over $50. If you still want it tomorrow, go for it.A simple daily expense tracker can help you see patterns without feeling restricted. Awareness is the first step.Retake quizBrowse budget templates",
+      "hidden": 1,
+      "values": [],
+      "active": 1
+    },
+    {
+      "text": "Question 7 of 7You see a sale on something you want but do not need. You usually...Check if it fits the budget firstSkip it. A deal is not a deal if I was not buying itGrab it, it is on sale!Leave the tab open for a weekYour budgeting styleYour Budgeting Style: The AvoiderMoney stresses you out, so you tend to put off financial decisions. This is more common than you think, and the good news is that even small steps can build big momentum. You do not need to overhaul everything at once.Your Pro-Tip for Growth 💡Start with just one habit: check your bank balance every morning. That is it. Familiarity reduces anxiety over time.A straightforward budget spreadsheet with minimal setup can make the first step feel approachable instead of overwhelming.Retake quizBrowse budget templates",
+      "hidden": 1,
+      "values": [],
+      "active": 1
+    }
+  ],
+  "/tools/expense-tracking-readiness/": [
+    {
+      "text": "Question 6 of 6If you sat down to set budget categories right now, could you assign realistic amounts?Yes, I'd base them on what I've actually been spendingFor some categories, but I'd be guessing on othersI'd mostly be guessing across the boardYour readiness levelReady to Build Your First BudgetYou've done the hard part. You have real data, you understand your patterns, and you know where your money actually goes. A budget built on this foundation is far more likely to stick than one built on assumptions.Your Next StepTake your tracked expenses and group them into five or six broad categories. Use your actual averages as starting points, not aspirational targets. You can adjust over time, but starting with reality gives you a budget you can actually follow.A budget spreadsheet with category tracking would help you turn your tracked data into an organized monthly plan.Retake assessmentBrowse budget templates",
+      "hidden": 1,
+      "values": [],
+      "active": 1
+    },
+    {
+      "text": "Question 6 of 6If you sat down to set budget categories right now, could you assign realistic amounts?Yes, I'd base them on what I've actually been spendingFor some categories, but I'd be guessing on othersI'd mostly be guessing across the boardYour readiness levelYou're Closer Than You ThinkYou've started building awareness, and that matters more than most people realize. A few areas are still fuzzy, which is completely normal at this stage. Another week or two of tracking will fill in the gaps and give you much more confidence.Your Next StepFocus on the categories that still feel unclear. Pay extra attention to spending that varies week to week: restaurants, shopping, and entertainment tend to be the hardest to estimate without real data. A couple more weeks will sharpen the picture significantly.Keep tracking for now, and when you're ready, a simple budget template can help you organize everything you've learned.Retake assessmentBrowse budget templates",
+      "hidden": 1,
+      "values": [],
+      "active": 1
+    },
+    {
+      "text": "Question 6 of 6If you sat down to set budget categories right now, could you assign realistic amounts?Yes, I'd base them on what I've actually been spendingFor some categories, but I'd be guessing on othersI'd mostly be guessing across the boardYour readiness levelKeep Tracking for Another Couple of WeeksYou're at the beginning of the process, and that's a perfectly good place to be. Starting a budget right now would mean guessing at most of your numbers, which is exactly how budgets end up feeling unrealistic. Give yourself time to collect real information first.Your Next StepStart with something simple. Write down every expense for the next thirty days: just the date, the amount, and a broad category. Don't try to organize or judge anything yet. The goal right now is awareness, not control. The patterns will start showing up on their own.Once you have a month of data, you'll be in a much stronger position to build a budget that actually reflects your life.Retake assessmentBrowse budget templates",
+      "hidden": 1,
+      "values": [],
+      "active": 1
+    },
+    {
+      "text": "Question 6 of 6If you sat down to set budget categories right now, could you assign realistic amounts?Yes, I'd base them on what I've actually been spendingFor some categories, but I'd be guessing on othersI'd mostly be guessing across the boardYour readiness levelKeep Tracking for Another Couple of WeeksYou're at the beginning of the process, and that's a perfectly good place to be. Starting a budget right now would mean guessing at most of your numbers, which is exactly how budgets end up feeling unrealistic. Give yourself time to collect real information first.Your Next StepStart with something simple. Write down every expense for the next thirty days: just the date, the amount, and a broad category. Don't try to organize or judge anything yet. The goal right now is awareness, not control. The patterns will start showing up on their own.Once you have a month of data, you'll be in a much stronger position to build a budget that actually reflects your life.Retake assessmentBrowse budget templates",
+      "hidden": 1,
+      "values": [],
+      "active": 1
+    }
+  ],
+  "/tools/sinking-fund-assessment/": [
+    {
+      "text": "Question 5 of 5Does this happen occasionally rather than every month?Examples that qualify: Christmas, annual insurance, vacation, new tires. Examples that don't: rent, groceries, utilities.Yes, it's infrequent or annualNo, it's a regular monthly cost✓Assessment resultGreat candidate for a sinking fundThis is a predictable expense that doesn't happen every month and would be easier to handle by saving gradually. A sinking fund is exactly the right tool for this.Calculate your monthly savings← Start over",
+      "hidden": 1,
+      "values": [],
+      "active": 1
+    },
+    {
+      "text": "Question 5 of 5Does this happen occasionally rather than every month?Examples that qualify: Christmas, annual insurance, vacation, new tires. Examples that don't: rent, groceries, utilities.Yes, it's infrequent or annualNo, it's a regular monthly cost!Assessment resultThis sounds more like an emergency fund expenseSinking funds work best for expenses you can anticipate. This one sounds like it came up unexpectedly, which is exactly what an emergency fund is designed for.Learn more about how much to keep in an emergency fund.Calculate your monthly savings← Start over",
+      "hidden": 1,
+      "values": [],
+      "active": 1
+    },
+    {
+      "text": "Question 5 of 5Does this happen occasionally rather than every month?Examples that qualify: Christmas, annual insurance, vacation, new tires. Examples that don't: rent, groceries, utilities.Yes, it's infrequent or annualNo, it's a regular monthly cost!Assessment resultThis sounds more like an emergency fund expenseSinking funds work best for expenses you can anticipate. This one sounds like it came up unexpectedly, which is exactly what an emergency fund is designed for.Learn more about how much to keep in an emergency fund.Calculate your monthly savings← Start over",
+      "hidden": 1,
+      "values": [],
+      "active": 1
+    },
+    {
+      "text": "Question 5 of 5Does this happen occasionally rather than every month?Examples that qualify: Christmas, annual insurance, vacation, new tires. Examples that don't: rent, groceries, utilities.Yes, it's infrequent or annualNo, it's a regular monthly cost!Assessment resultThis sounds more like an emergency fund expenseSinking funds work best for expenses you can anticipate. This one sounds like it came up unexpectedly, which is exactly what an emergency fund is designed for.Learn more about how much to keep in an emergency fund.Calculate your monthly savings← Start over",
+      "hidden": 1,
+      "values": [],
+      "active": 1
+    }
+  ]
+}

@@ -205,6 +205,14 @@ function siteFacts(routes) {
 // target itself is captured separately in siteFacts().
 async function disableMetaRefresh(ctx) {
 	await ctx.route('**/*', async (route) => {
+		// Third-party hosts (Google Tag Manager) are blocked by the sandbox's
+		// network policy, and route.fetch() can hang on them until the page
+		// load times out. Abort them up front, which is what a blocked network
+		// does anyway. Google Fonts are served from the local cache by a
+		// handler registered later, which takes precedence over this one.
+		if (!/^https?:\/\/(127\.0\.0\.1|localhost)[:/]/.test(route.request().url())) {
+			return route.abort().catch(() => {});
+		}
 		try {
 			const res = await route.fetch();
 			const type = res.headers()['content-type'] ?? '';
@@ -296,12 +304,18 @@ async function capture(label) {
 						await new Promise((r) => setTimeout(r, 60));
 					}
 					window.scrollTo(0, 0);
-					await Promise.all(
-						[...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => {
+					// A lazy image that never enters the viewport (a card off the
+					// end of a horizontal rail) never loads, so waiting on it hung
+					// the capture. Promote those to eager, and cap the wait.
+					const pending = [...document.images].filter((i) => !i.complete);
+					for (const i of pending) i.loading = 'eager';
+					await Promise.race([
+						Promise.all(pending.map((i) => new Promise((r) => {
 							i.addEventListener('load', r, { once: true });
 							i.addEventListener('error', r, { once: true });
-						})),
-					);
+						}))),
+						new Promise((r) => setTimeout(r, 5000)),
+					]);
 					await new Promise((r) => setTimeout(r, 120));
 				});
 				const name = `${route.replace(/[/.]/g, '_') || '_root_'}__${width}.png`;
