@@ -2,10 +2,10 @@
 import type { GetStaticPaths, Page } from 'astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import PageHero from '../../../../components/PageHero.astro';
-import TopicFilterTabs from '../../../../components/TopicFilterTabs.astro';
-import ArticleGrid from '../../../../components/ArticleGrid.astro';
-import Pagination from '../../../../components/Pagination.astro';
+import PageHero from '../../../../components/organisms/PageHero.astro';
+import TopicFilterTabs from '../../../../components/molecules/TopicFilterTabs.astro';
+import ArticleGrid from '../../../../components/organisms/ArticleGrid.astro';
+import Pagination from '../../../../components/molecules/Pagination.astro';
 import { ALL_TAGS, ARTICLES_PAGE_SIZE as PAGE_SIZE, TAG_MAP, pageTitle as buildTitle } from '../../../../consts';
 import { getSortedArticles, toArticleCard, type ArticleCardData } from '../../../../utils/articles';
 

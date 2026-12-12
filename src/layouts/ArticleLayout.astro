@@ -1,17 +1,17 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Footer from '../components/organisms/Footer.astro';
+import Header from '../components/organisms/Header.astro';
+import Breadcrumbs from '../components/molecules/Breadcrumbs.astro';
 import ProductPromo from '../components/ProductPromo.astro';
-import TagPills from '../components/TagPills.astro';
-import PinterestSave from '../components/PinterestSave.astro';
-import ArticleCard from '../components/ArticleCard.astro';
-import Faq from '../components/Faq.astro';
-import Toc from '../components/Toc.astro';
-import ReadingProgress from '../components/ReadingProgress.astro';
-import TableScroll from '../components/TableScroll.astro';
+import TagPills from '../components/molecules/TagPills.astro';
+import PinterestSave from '../components/molecules/PinterestSave.astro';
+import ArticleCard from '../components/molecules/ArticleCard.astro';
+import Faq from '../components/organisms/Faq.astro';
+import Toc from '../components/organisms/Toc.astro';
+import ReadingProgress from '../components/organisms/ReadingProgress.astro';
+import TableScroll from '../components/organisms/TableScroll.astro';
 import { SITE_TITLE, TAG_MAP, pageTitle } from '../consts';
 import { getRelatedArticles, toArticleCard } from '../utils/articles';
 
