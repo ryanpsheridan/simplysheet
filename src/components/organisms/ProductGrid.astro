@@ -1,14 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import ProductCard from '../molecules/ProductCard.astro';
-import CardRail from './CardRail.astro';
+import ShowcaseCarousel from './ShowcaseCarousel.astro';
 
 // ProductCards for a list of templates, in one of two layouts:
 //
 //   grid  equal columns: 3 by default, `columns` 2 or 4. Every card in a row
 //         is the same width.
-//   rail  a CardRail: one row running off the right edge of the screen, with
-//         previous/next buttons (`label` names it, `railCta` tags them). A bento
+//   rail  a ShowcaseCarousel: one row of bold product panels, the active one
+//         centered, with previous/next buttons (`label` names it, `railCta`
+//         tags them). A bento
 // layout (alternating narrow and wide spans) used to live here and was
 // dropped: uneven cards read as a ranking of the products, which they aren't.
 //
@@ -29,11 +30,11 @@ const { templates, ctaPrefix, layout = 'grid', columns = 3, level = 'h3', label 
 ---
 
 {layout === 'rail' ? (
-	<CardRail label={label} cta={railCta}>
+	<ShowcaseCarousel label={label} cta={railCta}>
 		{templates.map((t) => (
-			<ProductCard template={t} level={level} cta={`${ctaPrefix}:${t.id}`} />
+			<ProductCard template={t} variant="showcase" level={level} cta={`${ctaPrefix}:${t.id}`} />
 		))}
-	</CardRail>
+	</ShowcaseCarousel>
 ) : (
 
 <div

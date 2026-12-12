@@ -83,6 +83,7 @@
 
   /* ——— Header and footer ——— */
 
+  --header-height:      4rem;
   --header-bg:          rgba(255, 255, 255, 0);
   --header-bg-scrolled: rgba(255, 255, 255, 0.92);
   --header-border:      var(--color-border-hairline);

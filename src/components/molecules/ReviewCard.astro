@@ -1,0 +1,28 @@
+---
+// A buyer's review as a white testimonial card: the quote, then who wrote it
+// and, as a link, the product they bought. The quote is passed as written;
+// the card adds the curly quotes around it. Pages pick reviews from the
+// templates collection, never type them.
+interface Props {
+	text: string;
+	name: string;
+	product?: string;
+	href?: string;
+	cta?: string;
+	as?: 'li' | 'div';
+	class?: string;
+}
+
+const { text, name, product, href, cta, as = 'div', class: className } = Astro.props;
+const Tag = as;
+---
+
+<Tag class:list={['review-card', className]}>
+	<blockquote class="review-card-quote">
+		<p>&ldquo;{text}&rdquo;</p>
+	</blockquote>
+	<p class="review-card-foot">
+		<span class="review-card-name">{name}</span>
+		{product && (href ? <a href={href} class="review-card-product" data-cta={cta}>{product}</a> : <span class="review-card-product">{product}</span>)}
+	</p>
+</Tag>

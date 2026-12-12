@@ -114,6 +114,9 @@ const websiteSchema = {
 		name: SITE_TITLE,
 	},
 };
+import ReviewCard from '../components/molecules/ReviewCard.astro';
+import StepItem from '../components/molecules/StepItem.astro';
+import FactRow from '../components/molecules/FactRow.astro';
 ---
 
 <BaseLayout title={`${SITE_TITLE} | Budget Templates, Tools & Money Guides`} description={SITE_DESCRIPTION}>
@@ -121,7 +124,7 @@ const websiteSchema = {
 	<script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
 	<main id="main-content" class="band-main home">
 
-	{/* Hero: centered over the faint rings, no image. */}
+	{/* Hero: centered on the cream wash, no image. */}
 	<PageHero
 		size="hero"
 		title="A simpler way to manage your personal finances."
@@ -165,18 +168,18 @@ const websiteSchema = {
 			<div class="proof-intro">
 				<h2 id="proof-heading" class="proof-title">Budget spreadsheets that actually get used.</h2>
 				<ul class="proof-points">
-					<li>
-						<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="22" height="20" rx="2.5"/><path d="M5 12h22M5 19h22M13 12v14"/></svg>
-						<span>Works in <strong>Google Sheets</strong> and <strong>Excel</strong>, online or off</span>
-					</li>
-					<li>
-						<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 5H26v8.5L14.5 25 5 15.5z"/><circle cx="21.5" cy="9.5" r="1.5"/></svg>
-						<span><strong>One-time purchase</strong>, with no subscription and no ads</span>
-					</li>
-					<li>
-						<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M16 6a10 10 0 0 0 0 20z" fill="currentColor"/></svg>
-						<span><strong>Dark and light themes</strong> in every template</span>
-					</li>
+					<FactRow>
+						<svg slot="icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="22" height="20" rx="2.5"/><path d="M5 12h22M5 19h22M13 12v14"/></svg>
+						Works in <strong>Google Sheets</strong> and <strong>Excel</strong>, online or off
+					</FactRow>
+					<FactRow>
+						<svg slot="icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 5H26v8.5L14.5 25 5 15.5z"/><circle cx="21.5" cy="9.5" r="1.5"/></svg>
+						<strong>One-time purchase</strong>, with no subscription and no ads
+					</FactRow>
+					<FactRow>
+						<svg slot="icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M16 6a10 10 0 0 0 0 20z" fill="currentColor"/></svg>
+						<strong>Dark and light themes</strong> in every template
+					</FactRow>
 				</ul>
 			</div>
 			{reviews.length > 0 && (
@@ -184,15 +187,14 @@ const websiteSchema = {
 					<h3 class="reviews-title">From buyers on Etsy</h3>
 					<ul class="reviews-list">
 						{reviews.map((r) => (
-							<li class="review">
-								<blockquote class="review-quote">
-									<p>&ldquo;{r.text}&rdquo;</p>
-								</blockquote>
-								<p class="review-by">
-									<span class="review-name">{r.name}</span>
-									<a href={`/spreadsheets/${r.template.id}/`} class="review-product" data-cta={`index_review_product:${r.template.id}`}>{templateName(r.template.data.title)}</a>
-								</p>
-							</li>
+							<ReviewCard
+								as="li"
+								text={r.text}
+								name={r.name}
+								product={templateName(r.template.data.title)}
+								href={`/spreadsheets/${r.template.id}/`}
+								cta={`index_review_product:${r.template.id}`}
+							/>
 						))}
 					</ul>
 				</div>
@@ -226,11 +228,7 @@ const websiteSchema = {
 			/>
 			<ol class="steps">
 				{steps.map((step, i) => (
-					<li class="step" style={`--step-tint: var(${['--tint-sky', '--tint-lavender', '--tint-sand'][i]})`}>
-						<span class="step-label">{step.label}</span>
-						<h3 class="step-title">{step.title}</h3>
-						<p class="step-desc">{step.desc}</p>
-					</li>
+					<StepItem label={step.label} title={step.title} desc={step.desc} field={['sky', 'indigo-tint', 'honey'][i]} />
 				))}
 			</ol>
 		</div>
@@ -255,8 +253,8 @@ const websiteSchema = {
 		</div>
 	</section>
 
-	{/* Quiz: the brand field, a big line, and a preview of question one */}
-	<section class="quiz-band" aria-labelledby="quiz-heading">
+	{/* Quiz: a sky panel, a big line, and a preview of question one */}
+	<section class="band quiz-band" aria-labelledby="quiz-heading">
 		<div class="quiz-inner">
 			<div class="quiz-copy">
 				<p class="kicker">Budgeting style quiz</p>
@@ -277,7 +275,7 @@ const websiteSchema = {
 		</div>
 	</section>
 
-	{/* About note, on charcoal */}
+	{/* About note, on navy */}
 	<section class="band band--inverse about-brief" id="about-brief" aria-label="About Simply Sheets">
 		<div class="band-inner about-brief-inner">
 			<p class="about-brief-body" id="about-text">I spent years frustrated by complicated budgeting apps that didn't fit my life. After six years of refining my own spreadsheet systems, I realized that clarity comes from simplicity, not extra features. I combined my background in UX design with my passion for personal finance to build the tools I wish I had from the start.</p>
@@ -297,14 +295,14 @@ const websiteSchema = {
 		</div>
 	</section>
 
-	{/* Closing: a panel card on the textured field */}
-	<section class="closing textured" aria-labelledby="closing-heading">
+	{/* Closing: a contained navy panel */}
+	<section class="band closing" aria-labelledby="closing-heading">
 		<div class="closing-card">
 			<h2 id="closing-heading" class="closing-title">A budget you own, for good.</h2>
 			<p class="closing-desc">Pay once and keep it. Every template works in Google Sheets and Excel, in a dark or light theme.</p>
 			<div class="closing-actions">
-				<a href="/spreadsheets/" class="btn btn-primary btn-lg btn-arrow" data-cta="index_closing_cta:spreadsheets">Browse spreadsheets</a>
-				<a href="/tools/" class="btn btn-secondary btn-lg" data-cta="index_closing_cta:tools">Try a free calculator</a>
+				<a href="/spreadsheets/" class="btn btn-inverse btn-lg btn-arrow" data-cta="index_closing_cta:spreadsheets">Browse spreadsheets</a>
+				<a href="/tools/" class="btn btn-inverse-outline btn-lg" data-cta="index_closing_cta:tools">Try a free calculator</a>
 			</div>
 		</div>
 	</section>
@@ -312,41 +310,36 @@ const websiteSchema = {
 </BaseLayout>
 
 <style>
-	/* Homepage-only layout. Tokens, buttons, cards, bands, and texture are
-	   shared (tokens.css, global.css); only what is unique to this page's
-	   sections lives here. */
-
-	.home {
-		/* The gutter every full-bleed piece measures from: the content column
-		   is 75rem, centered, never closer than --space-md to the screen edge. */
-		--gutter: max(var(--space-md), calc((100vw - var(--max-width-content)) / 2));
-	}
-
-	/* Hero: PageHero supplies the centered copy and the rings; only the pill
-	   above the headline and the button row below it are local. */
+	/* Homepage-only pieces: the hero pill, the proof band layout, the steps
+	   row, the quiz panel, the about note, the closing panel. Cards, grids,
+	   sections and heads are the shared system. */
 
 	.hero-pill {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
+		min-height: 2.25rem;
 		margin-bottom: var(--space-lg);
-		padding: 0.3125rem 0.75rem 0.3125rem 0.3125rem;
-		border-radius: var(--radius-full);
-		background: var(--color-bg-panel);
-		font-size: 0.875rem;
-		color: var(--color-text);
+		padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+		border-radius: var(--radius-button);
+		background: var(--color-bg-surface);
+		box-shadow: var(--shadow-rest), inset 0 0 0 1px var(--color-border-hairline);
+		font-size: var(--text-small);
+		font-weight: var(--weight-medium);
+		color: var(--color-text-heading);
 		text-decoration: none;
-		transition: background-color var(--duration-fast) var(--ease-out);
+		transition: box-shadow var(--duration-fast) var(--ease-in);
 	}
 	.hero-pill:hover {
-		background: var(--color-bg-emphasis);
-		color: var(--color-text);
+		color: var(--color-text-heading);
+		box-shadow: var(--shadow-hover), inset 0 0 0 1px var(--color-border);
 	}
 	.hero-pill-tag {
 		padding: 0.1875rem 0.5rem;
-		border-radius: var(--radius-full);
+		border-radius: var(--radius-input);
 		background: var(--color-brand);
-		font-size: 0.8125rem;
+		color: var(--color-brand-contrast);
+		font-size: var(--chip-size);
 		font-weight: var(--weight-medium);
 	}
 	.hero-pill-arrow {
@@ -360,65 +353,53 @@ const websiteSchema = {
 	.hero-pill:hover .hero-pill-arrow {
 		transform: translateX(2px);
 	}
-	/* The articles band follows straight away and brings its own top padding,
-	   so the hero doesn't add its own air underneath. */
+	/* The articles section follows straight away and brings its own top
+	   padding, so the hero doesn't add its own air underneath. */
 	.home :global(.page-hero--hero) {
-		padding-bottom: 0;
+		padding-bottom: clamp(1rem, 3vw, 2rem);
 	}
 	.hero-actions {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: var(--space-xs);
+		gap: var(--space-sm);
 	}
 
-	/* Proof: the statement and facts, then the reviews, on one forest band.
-	   Two halves up top (the statement's first line and the first rule of the
-	   list share one top edge), the quotes in a row beneath. */
+	/* ——— Proof ——— */
 
+	.proof {
+		--fact-rule: var(--color-inverse-rule);
+		--fact-icon-bg: rgba(255, 255, 255, 0.1);
+	}
 	.proof-intro {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		gap: clamp(var(--space-lg), 6vw, 6rem);
-		align-items: start;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--space-xl);
+		align-items: center;
 	}
 	.proof-title {
 		font-size: var(--text-section);
 		line-height: var(--leading-tight);
-		letter-spacing: var(--tracking-tight);
-		max-width: 11em;
+		letter-spacing: var(--tracking-section);
 		margin: 0;
+		max-width: 12em;
 	}
 	.proof-points {
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		border-top: 1px solid var(--color-inverse-rule);
-	}
-	.proof-points li {
-		display: flex;
-		align-items: center;
-		gap: var(--space-sm);
-		padding: 1.25rem 0;
-		border-bottom: 1px solid var(--color-inverse-rule);
-		font-size: 1.0625rem;
 		color: var(--color-on-inverse);
 	}
-	.proof-points svg {
-		width: 2rem;
-		height: 2rem;
-		flex-shrink: 0;
-	}
 	.proof-points strong {
-		font-weight: var(--weight-semibold);
+		font-weight: var(--weight-medium);
 	}
 	.proof-reviews {
-		margin-top: clamp(3.5rem, 7vw, 6rem);
+		margin-top: clamp(3rem, 7vw, 5rem);
 	}
 	.reviews-title {
-		font-size: 1.125rem;
-		font-weight: var(--weight-normal);
-		letter-spacing: -0.01em;
+		font-size: var(--text-label);
+		font-weight: var(--weight-semibold);
+		letter-spacing: var(--tracking-label);
 		color: var(--color-on-inverse-secondary);
 		margin: 0 0 var(--space-md);
 	}
@@ -428,289 +409,187 @@ const websiteSchema = {
 		padding: 0;
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--space-sm);
-	}
-	.review {
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		gap: var(--space-lg);
-		padding: clamp(1.5rem, 2.5vw, 2.25rem);
-		border: 1px solid var(--color-inverse-rule);
-		border-radius: var(--radius-card);
-	}
-	.review-quote {
-		margin: 0;
-	}
-	.review-quote p {
-		margin: 0;
-		font-family: var(--font-heading);
-		font-size: clamp(1.25rem, 0.9vw + 0.95rem, 1.5rem);
-		line-height: 1.28;
-		letter-spacing: -0.02em;
-		color: var(--color-on-inverse);
-		text-indent: -0.4em;
-	}
-	.review-by {
-		display: flex;
-		flex-direction: column;
-		gap: 0.125rem;
-		margin: 0;
-		font-size: 0.875rem;
-	}
-	.review-name {
-		color: var(--color-on-inverse);
-	}
-	.review-product {
-		width: fit-content;
-		color: var(--color-on-inverse-muted);
-		text-decoration: underline;
-		text-decoration-color: var(--color-inverse-rule);
-		text-underline-offset: 0.22em;
-	}
-	.review-product:hover {
-		color: var(--color-on-inverse);
-		text-decoration-color: currentColor;
+		gap: var(--space-md);
 	}
 
-	/* Steps */
+	/* ——— Steps ——— */
 
 	.steps {
-		position: relative;
 		list-style: none;
-		margin: 0;
+		margin: 0 auto;
 		padding: 0;
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: var(--space-md);
-		text-align: center;
 	}
-	/* The line the three labels sit on. */
-	.steps::before {
-		content: '';
-		position: absolute;
-		left: 0;
-		right: 0;
-		top: 1rem;
-		height: 1px;
-		background: var(--color-border);
-	}
-	.step {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		padding: 0 var(--space-sm);
-	}
-	.step-label {
-		display: inline-block;
-		padding: 0.4375rem 0.875rem;
-		border-radius: var(--radius-full);
-		background: var(--step-tint);
-		box-shadow: 0 0 0 8px var(--color-bg-panel);
-		font-size: 0.875rem;
-		font-weight: var(--weight-medium);
-		line-height: 1.2;
-		color: var(--color-text);
-	}
-	.step-title {
-		font-size: clamp(1.375rem, 1vw + 1rem, 1.625rem);
-		line-height: 1.2;
-		letter-spacing: -0.02em;
-		margin: var(--space-lg) 0 var(--space-xs);
-	}
-	.step-desc {
-		font-size: 1rem;
-		line-height: 1.5;
-		color: var(--color-text-secondary);
-		max-width: 20rem;
-		margin: 0;
+	.steps > :global(.step-item) {
+		padding: var(--space-lg);
+		background: var(--color-bg-surface);
+		border: 1px solid var(--color-border-hairline);
+		border-radius: var(--radius-card);
+		box-shadow: var(--shadow-rest);
 	}
 
-	/* Quiz band */
+	/* ——— Quiz ——— */
 
-	.quiz-band {
-		position: relative;
-		isolation: isolate;
-		padding: var(--space-band) var(--gutter);
-		background: var(--tint-sky);
-	}
-	.quiz-band::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		background: var(--grain);
-		opacity: 0.16;
-		mix-blend-mode: multiply;
-	}
 	.quiz-inner {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		gap: clamp(var(--space-lg), 6vw, 6rem);
-		align-items: center;
 		max-width: var(--max-width-content);
 		margin: 0 auto;
+		padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 4rem);
+		border-radius: var(--radius-panel);
+		background: var(--field-sky);
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--space-xl);
+		align-items: center;
 	}
 	.quiz-copy {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
 	}
+	.quiz-copy .kicker {
+		color: var(--color-text-heading);
+	}
 	.quiz-title {
 		font-size: var(--text-display);
 		line-height: var(--leading-display);
-		letter-spacing: var(--tracking-hero);
-		margin: 0;
-		max-width: 8em;
+		letter-spacing: var(--tracking-display);
+		margin: 0 0 var(--space-sm);
+		max-width: 10em;
 	}
 	.quiz-desc {
 		font-size: var(--text-lead);
-		line-height: 1.4;
-		letter-spacing: -0.01em;
+		line-height: 1.5;
+		color: var(--color-text-heading);
 		max-width: 28rem;
-		margin: var(--space-md) 0 var(--space-lg);
+		margin: 0 0 var(--space-lg);
 	}
 	.quiz-card {
-		padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.25rem);
-		border-radius: var(--radius-xl);
+		padding: var(--space-lg);
+		border-radius: var(--radius-card);
 		background: var(--color-bg-surface);
-		box-shadow: 0 30px 60px -20px rgba(var(--shadow-rgb), 0.25);
+		box-shadow: var(--shadow-overlay);
 	}
 	.quiz-card-count {
-		margin: var(--space-xs) 0 var(--space-xs);
-		font-size: 0.875rem;
+		font-size: var(--text-label);
+		font-weight: var(--weight-semibold);
+		letter-spacing: var(--tracking-label);
 		color: var(--color-text-secondary);
+		margin: 0 0 var(--space-xs);
 	}
 	.quiz-card-q {
+		font-size: var(--text-h3);
+		font-weight: var(--weight-medium);
+		line-height: var(--leading-snug);
+		color: var(--color-text-heading);
 		margin: 0 0 var(--space-md);
-		font-family: var(--font-heading);
-		font-size: clamp(1.375rem, 1vw + 1rem, 1.75rem);
-		line-height: 1.2;
-		letter-spacing: -0.02em;
 	}
 	.quiz-card-opts {
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--space-xs);
 	}
 	.quiz-card-opts li {
-		padding: 0.8125rem 1rem;
-		border: 1px solid var(--color-border-hairline);
-		border-radius: 0.75rem;
-		font-size: 0.9375rem;
-		background: var(--color-bg-surface);
+		padding: 0.75rem 1rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-input);
+		font-size: var(--text-small);
+		color: var(--color-text);
 	}
 	.quiz-card-opts li:first-child {
-		border-color: var(--color-text);
-		box-shadow: inset 0 0 0 1px var(--color-text);
+		border-color: var(--color-action);
+		box-shadow: inset 0 0 0 1px var(--color-action);
 	}
 
-
-	/* About note */
+	/* ——— About note ——— */
 
 	.about-brief-inner {
-		max-width: 56rem;
+		max-width: 52rem;
 		text-align: center;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
+		gap: var(--space-lg);
 	}
 	.about-brief-body {
 		font-family: var(--font-heading);
-		font-size: clamp(1.625rem, 2vw + 1rem, 2.625rem);
-		font-weight: var(--weight-normal);
-		line-height: 1.2;
-		letter-spacing: -0.025em;
+		font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem);
+		font-weight: var(--weight-medium);
+		line-height: 1.25;
+		letter-spacing: var(--tracking-section);
 		margin: 0;
 		text-wrap: pretty;
 	}
 	:global(.about-brief-body .word) {
 		color: var(--color-on-inverse-dim);
-		transition: color 0.15s ease;
+		transition: color var(--duration-fast) var(--ease-out);
 	}
 	:global(.about-brief-body .word.lit) {
 		color: var(--color-on-inverse);
 	}
-	.about-brief-link {
-		margin-top: var(--space-xl);
-	}
 
-	/* Closing */
+	/* ——— Closing ——— */
 
-	.closing {
-		display: grid;
-		place-items: center;
-		padding: clamp(3rem, 8vw, 7rem) var(--space-md);
-		background: var(--texture-field);
-	}
 	.closing-card {
-		width: 100%;
-		max-width: 46rem;
-		padding: clamp(2.5rem, 5vw, 3.5rem);
-		border-radius: var(--radius-xl);
-		background: var(--color-bg-panel);
-		box-shadow: 0 30px 80px -30px rgba(var(--shadow-rgb), 0.35);
+		--focus-ring-color: var(--color-on-inverse);
+		max-width: var(--max-width-content);
+		margin: 0 auto;
+		padding: clamp(3rem, 8vw, 6rem) var(--gutter-page);
+		border-radius: var(--radius-panel);
+		background: var(--color-bg-inverse);
+		color: var(--color-on-inverse);
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
 	}
 	.closing-title {
 		font-size: var(--text-display);
 		line-height: var(--leading-display);
-		letter-spacing: var(--tracking-hero);
-		max-width: 9em;
-		margin: 0 0 var(--space-md);
-		text-wrap: balance;
+		letter-spacing: var(--tracking-display);
+		color: var(--color-on-inverse);
+		margin: 0 0 var(--space-sm);
 	}
 	.closing-desc {
 		font-size: var(--text-lead);
-		line-height: 1.4;
-		letter-spacing: -0.01em;
-		max-width: 30rem;
+		line-height: 1.5;
+		color: var(--color-on-inverse-secondary);
+		max-width: 32rem;
 		margin: 0 0 var(--space-lg);
 	}
 	.closing-actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-xs);
+		justify-content: center;
+		gap: var(--space-sm);
 	}
-
-	/* Responsive */
 
 	@media (max-width: 960px) {
-		.reviews-list {
-			grid-template-columns: 1fr;
-		}
+		.reviews-list,
 		.steps {
-			grid-template-columns: 1fr;
-			gap: var(--space-xl);
+			grid-template-columns: minmax(0, 1fr);
 		}
-		.steps::before {
-			display: none;
-		}
-		.proof-intro {
-			grid-template-columns: 1fr;
-		}
+		.proof-intro,
 		.quiz-inner {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--space-lg);
 		}
 	}
-
 	@media (max-width: 600px) {
-		.proof-points li {
-			align-items: flex-start;
+		.steps > :global(.step-item) {
+			padding: var(--space-md);
 		}
-		.proof-points svg {
-			width: 1.75rem;
-			height: 1.75rem;
-			margin-top: -0.125rem;
+		.quiz-card {
+			padding: var(--space-md);
 		}
 		.quiz-card-opts li:nth-child(n + 3) {
 			display: none;
 		}
-		/* On a phone the six-card article and tool grids are one column, so
-		   together they ran to about a third of the page. Three of each, then
-		   the section's own "All" link, keeps the homepage moving. */
+		/* Three cards are enough on a phone; the rest stay one tap away. */
 		.phone-trim > :global(:nth-child(n + 4)) {
 			display: none;
 		}

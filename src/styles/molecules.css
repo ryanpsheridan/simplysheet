@@ -1,0 +1,565 @@
+/* Molecules: atoms put together into a unit with one job (a card, a promo,
+   a review, a step). The card rules are global rather than scoped to their
+   components for two reasons: ArticleGrid clones server-rendered cards on
+   the client, and cards render inside .prose (the two-up product promos),
+   whose element rules would outrank single-class selectors. Text parts are
+   therefore written as `.card .card-x` (0,2,0), which beats `.prose p` and
+   `.prose h3` (0,1,1). */
+
+/* ——— Card ———
+
+   One anatomy for every card on the site:
+
+     .card                      a white container: hairline, rest shadow, 16px
+       .card-media              16:9 media, flush to the card's top edge
+         [--contain]            product mockup centered on its product tint
+         [--art]                tool line art on the navy stage
+       .card-body               padded content
+         .card-title / .card-desc / .card-meta / .card-link
+
+   On hover a card lifts 4px onto the hover shadow and its media scales a
+   touch. Modifier: .card--row puts the media beside the body. */
+
+.card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	text-decoration: none;
+	color: inherit;
+	background: var(--card-bg);
+	border: 1px solid var(--card-border);
+	border-radius: var(--card-radius);
+	box-shadow: var(--card-shadow);
+	overflow: hidden;
+	isolation: isolate;
+	transition:
+		transform var(--duration-base) var(--ease-out),
+		box-shadow var(--duration-base) var(--ease-out),
+		border-color var(--duration-base) var(--ease-out);
+}
+.card:hover {
+	color: inherit;
+}
+@media (hover: hover) {
+	.card:hover {
+		transform: translateY(var(--card-lift));
+		box-shadow: var(--card-shadow-hover);
+		border-color: var(--color-border);
+	}
+}
+.card:focus-visible {
+	outline-offset: 3px;
+}
+
+.card .card-media {
+	position: relative;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background: var(--card-media-bg);
+}
+.card .card-media > img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 0;
+	transition: transform var(--duration-slow) var(--ease-out);
+}
+
+/* Product mockups: the uncropped midImage, centered, on the product's tint.
+   Never the right-positioned hero crop (see CLAUDE.md). */
+.card .card-media--contain {
+	background: var(--showcase-bg, var(--card-media-bg));
+	padding: var(--space-md) var(--space-lg);
+}
+.card .card-media--contain > img {
+	object-fit: contain;
+	object-position: center;
+}
+
+/* Tool illustrations: white line art on the navy stage. */
+.card .card-media--art {
+	background: var(--card-art-bg);
+	color: var(--color-on-inverse);
+	padding: var(--space-md) var(--space-lg);
+}
+.card .card-media--art > svg {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 100%;
+	transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.card .card-body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-xs);
+	padding: var(--card-pad);
+	min-width: 0;
+}
+.card .card-title {
+	font-size: var(--text-h3);
+	font-weight: var(--weight-medium);
+	line-height: var(--leading-snug);
+	letter-spacing: var(--tracking-snug);
+	color: var(--color-text-heading);
+	margin: 0;
+	text-wrap: balance;
+}
+.card .card-desc {
+	font-size: var(--text-small);
+	line-height: var(--leading-body);
+	color: var(--color-text-secondary);
+	margin: 0;
+	display: -webkit-box;
+	-webkit-line-clamp: var(--card-lines, 3);
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.card .card-meta {
+	font-family: var(--font-sans);
+	font-size: var(--text-xs);
+	letter-spacing: var(--tracking-xs);
+	color: var(--color-text-muted);
+	margin-top: auto;
+	padding-top: var(--space-2xs);
+}
+.card .card-link {
+	font-family: var(--font-sans);
+	font-size: var(--text-small);
+	font-weight: var(--weight-medium);
+	color: var(--color-link);
+	margin-top: auto;
+	padding-top: var(--space-2xs);
+}
+/* TagPills carries its own bottom margin for standalone use; inside a card
+   the body's gap already spaces it. */
+.card .tag-pills {
+	margin-bottom: 0;
+}
+
+@media (hover: hover) {
+	.card:hover .card-media > img,
+	.card:hover .card-media--art > svg {
+		transform: scale(var(--card-media-scale));
+	}
+}
+
+@media (max-width: 600px) {
+	.card .card-body {
+		padding: 1.25rem;
+	}
+}
+
+/* Row: media beside the body. --card-media-width sets the media's share. */
+.card--row {
+	flex-direction: row;
+	align-items: stretch;
+}
+.card--row > .card-media {
+	flex: 0 0 var(--card-media-width, 40%);
+	aspect-ratio: auto;
+	min-height: 100%;
+}
+.card--row > .card-body {
+	justify-content: center;
+	padding: var(--space-sm) var(--space-md);
+}
+
+@media (max-width: 600px) {
+	.card--row {
+		flex-direction: column;
+	}
+	.card--row > .card-media {
+		flex-basis: auto;
+		aspect-ratio: 16 / 9;
+	}
+	.card--row > .card-body {
+		padding: 1.25rem;
+	}
+}
+
+/* ——— Card list ———
+   A vertical stack of cards in a narrow column, e.g. compact related
+   articles. */
+
+.card-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-sm);
+}
+
+/* ——— Review card ———
+
+   A white testimonial card: the quote, then who said it and what they
+   bought. The homepage proof band and the template page reviews use it. */
+
+.review-card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-md);
+	padding: var(--space-lg);
+	background: var(--card-bg);
+	border: 1px solid var(--card-border);
+	border-radius: var(--card-radius);
+	box-shadow: var(--card-shadow);
+	color: var(--color-text);
+	text-align: left;
+}
+.review-card-quote {
+	margin: 0;
+}
+.review-card .review-card-quote p {
+	margin: 0;
+	font-size: var(--text-lead);
+	line-height: 1.5;
+	letter-spacing: var(--tracking-snug);
+	color: var(--color-text-heading);
+	text-wrap: pretty;
+}
+.review-card .review-card-foot {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: auto 0 0;
+	padding-top: var(--space-sm);
+	border-top: 1px solid var(--color-border-hairline);
+	font-size: var(--text-small);
+}
+.review-card-name {
+	font-weight: var(--weight-medium);
+	color: var(--color-text);
+}
+.review-card-product {
+	color: var(--color-text-secondary);
+	text-decoration: none;
+	width: fit-content;
+}
+a.review-card-product:hover {
+	color: var(--color-link-hover);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+/* ——— Step item ———
+
+   One step of a how-it-works row: a label chip on the step's showcase field,
+   a title, a line of copy. */
+
+.step-item {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-sm);
+}
+.step-item-label {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2rem;
+	padding: 0 0.75rem;
+	border-radius: var(--radius-chip);
+	background: var(--showcase-bg, var(--color-bg-emphasis));
+	color: var(--showcase-on, var(--color-text-heading));
+	font-size: var(--text-small);
+	font-weight: var(--weight-medium);
+}
+.step-item .step-item-title {
+	font-size: var(--text-h3);
+	margin: 0;
+}
+.step-item .step-item-desc {
+	margin: 0;
+	font-size: var(--text-small);
+	line-height: var(--leading-body);
+	color: var(--color-text-secondary);
+}
+
+/* ——— Fact row and stat tile ———
+
+   A fact row is a line icon and one sentence, between hairlines. A stat tile
+   is one figure in Geist Mono over a label. */
+
+.fact-row {
+	display: grid;
+	grid-template-columns: 2.5rem 1fr;
+	gap: var(--space-sm);
+	align-items: center;
+	padding: var(--space-md) 0;
+	border-top: 1px solid var(--fact-rule, var(--color-border));
+}
+.fact-row:last-child {
+	border-bottom: 1px solid var(--fact-rule, var(--color-border));
+}
+.fact-row-icon {
+	display: grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: var(--radius-button);
+	background: var(--fact-icon-bg, var(--color-bg-emphasis));
+}
+.fact-row-icon svg {
+	width: 1.375rem;
+	height: 1.375rem;
+}
+.fact-row-text {
+	font-size: var(--text-body);
+	line-height: var(--leading-body);
+}
+
+.stat-tile {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2xs);
+}
+.stat-tile-value {
+	font-family: var(--font-mono);
+	font-size: var(--text-h2);
+	font-weight: var(--weight-medium);
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+	color: var(--color-text-heading);
+}
+.stat-tile-label {
+	font-size: var(--text-small);
+	color: var(--color-text-secondary);
+}
+
+/* ——— Page actions ———
+   The Share / Email / Pinterest row under an article or tool page title. */
+
+.action-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-xs);
+	padding: var(--space-sm) 0;
+	margin-bottom: var(--space-lg);
+	border-top: 1px solid var(--color-border);
+	border-bottom: 1px solid var(--color-border);
+}
+
+.action-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	min-height: var(--btn-height-sm);
+	font-family: var(--font-sans);
+	font-size: var(--text-small);
+	font-weight: var(--weight-medium);
+	/* Reset the UA default line-height (`normal`) that the <button> uses but
+	   the <a> doesn't; without this the two render at different heights. */
+	line-height: 1;
+	color: var(--color-text-heading);
+	background: var(--color-bg-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-button);
+	padding: 0 var(--space-sm);
+	cursor: pointer;
+	text-decoration: none;
+	transition: var(--btn-transition);
+}
+
+.action-btn:hover {
+	color: var(--color-text-heading);
+	background: var(--color-bg-sunken);
+	border-color: var(--color-border-strong);
+}
+
+@media (max-width: 768px) {
+	.action-btn {
+		min-height: 2.75rem;
+	}
+}
+
+/* ——— Article promo ———
+   A single product mention inside an article body (ProductPromo's
+   interstitial variant): the product on its tint beside its name, a line of
+   copy and a button, all in one white card. */
+
+.article-promo {
+	display: grid;
+	grid-template-columns: 1fr 2fr;
+	align-items: stretch;
+	gap: var(--space-md);
+	margin: var(--space-xl) 0;
+	padding: var(--space-sm);
+	background: var(--card-bg);
+	border: 1px solid var(--card-border);
+	border-radius: var(--radius-panel);
+	box-shadow: var(--card-shadow);
+}
+.article-promo-thumb {
+	display: block;
+	width: 100%;
+	height: 100%;
+	min-height: 11rem;
+	border-radius: var(--radius-card);
+	background: var(--showcase-bg, var(--card-media-bg));
+	padding: var(--space-sm);
+	overflow: hidden;
+}
+.article-promo-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	object-position: center;
+	display: block;
+	transition: transform var(--duration-slow) var(--ease-out);
+}
+@media (hover: hover) {
+	.article-promo-thumb:hover img {
+		transform: scale(var(--card-media-scale));
+	}
+}
+.article-promo-content {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-width: 0;
+	padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+}
+.interstitial-label {
+	margin: 0 0 var(--space-2xs);
+}
+/* Two-class selectors (0,2,0) so these beat .prose p / .prose h3 (0,1,1)
+   and keep the card's own tight rhythm inside an article. */
+.article-promo .interstitial-label {
+	margin-bottom: var(--space-xs);
+}
+.article-promo .product-name {
+	margin-top: 0;
+	margin-bottom: var(--space-2xs);
+}
+.article-promo .product-desc {
+	margin: 0;
+	line-height: var(--leading-body);
+}
+.article-promo .product-cta {
+	margin-top: var(--space-md);
+}
+@media (max-width: 600px) {
+	.article-promo {
+		grid-template-columns: 1fr;
+		gap: var(--space-sm);
+	}
+	.article-promo-content {
+		padding: 0 var(--space-xs) var(--space-xs);
+	}
+}
+
+/* ——— Mini promo (a small text link under the sidebar TOC) ——— */
+
+.promo-mini {
+	margin-top: var(--space-lg);
+	padding: var(--space-md);
+	background: var(--color-bg-sunken);
+	border-radius: var(--radius-card);
+}
+.promo-mini-label {
+	margin: 0 0 var(--space-xs);
+}
+.promo-mini-link {
+	font-size: var(--text-small);
+	font-weight: var(--weight-medium);
+	line-height: var(--leading-snug);
+	color: var(--color-link);
+	text-decoration: none;
+}
+.promo-mini-link:hover {
+	text-decoration: underline;
+}
+
+/* ——— Two-up product promos in article prose ——— */
+
+.product-cards {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--space-md);
+	margin: var(--space-xl) 0;
+}
+@media (max-width: 600px) {
+	.product-cards {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ——— Row product promo (end-of-article recommendations) ——— */
+
+.product-row {
+	display: grid;
+	grid-template-columns: 1fr 2fr;
+	align-items: stretch;
+	gap: var(--space-lg);
+	padding: var(--space-lg) 0;
+	border-bottom: 1px solid var(--color-border);
+}
+.product-row:first-child {
+	padding-top: 0;
+}
+.product-row:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+.product-thumb {
+	display: block;
+	width: 100%;
+	aspect-ratio: 10 / 9;
+	border-radius: var(--radius-card);
+	background: var(--showcase-bg, var(--card-media-bg));
+	padding: var(--space-sm);
+	overflow: hidden;
+}
+.product-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	object-position: center;
+	display: block;
+	transition: transform var(--duration-slow) var(--ease-out);
+}
+@media (hover: hover) {
+	.product-thumb:hover img {
+		transform: scale(var(--card-media-scale));
+	}
+}
+.product-content {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-width: 0;
+}
+.product-text {
+	min-width: 0;
+}
+.product-name {
+	font-size: var(--text-h3);
+	color: var(--color-text-heading);
+	margin-bottom: var(--space-2xs);
+}
+.product-badge {
+	margin-bottom: var(--space-xs);
+}
+.product-desc {
+	font-size: var(--text-small);
+	color: var(--color-text-secondary);
+	line-height: var(--leading-body);
+	margin: 0;
+}
+.product-cta {
+	align-self: flex-start;
+	margin-top: var(--space-md);
+}
+@media (max-width: 600px) {
+	.product-row {
+		grid-template-columns: 1fr;
+		gap: var(--space-sm);
+	}
+}

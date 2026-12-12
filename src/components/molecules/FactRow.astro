@@ -1,0 +1,10 @@
+---
+// A plain fact with a line icon: the icon in the first slot (name="icon",
+// aria-hidden), the sentence in the default slot. Rows sit in a list and
+// are divided by hairlines.
+---
+
+<li class="fact-row">
+	<span class="fact-row-icon"><slot name="icon" /></span>
+	<span class="fact-row-text"><slot /></span>
+</li>

@@ -1,0 +1,15 @@
+---
+// Small semibold sentence-case text in the secondary tone: a form label (pass
+// `for`), or a kicker above a display heading (as="p", kicker).
+interface Props {
+	for?: string;
+	as?: 'label' | 'p' | 'span';
+	kicker?: boolean;
+	class?: string;
+}
+
+const { for: htmlFor, as = htmlFor ? 'label' : 'span', kicker = false, class: className } = Astro.props;
+const Tag = as;
+---
+
+<Tag class:list={[kicker ? 'kicker' : 'label', className]} for={htmlFor}><slot /></Tag>

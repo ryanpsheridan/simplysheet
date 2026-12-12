@@ -1,0 +1,13 @@
+---
+// A factual label chip ("Best Seller", "Excel"). `overlay` floats it on a
+// product thumbnail. For an editorial pointer above a heading, use an
+// eyebrow (.eyebrow .eyebrow-badge) instead.
+interface Props {
+	overlay?: boolean;
+	class?: string;
+}
+
+const { overlay = false, class: className } = Astro.props;
+---
+
+<span class:list={['badge', { 'badge-overlay': overlay }, className]}><slot /></span>

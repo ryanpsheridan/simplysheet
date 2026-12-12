@@ -1,0 +1,301 @@
+/* Organisms: the sections a page is assembled from. A new page should need
+   no new section, grid or rail CSS of its own: if it seems to, add a modifier
+   here so the next page gets it too. */
+
+/* ——— Section ———
+
+   A full-bleed horizontal section (Section.astro emits it; older pages write
+   the classes by hand). Variants:
+
+     plain    the white page (no modifier)
+     sunken   .band--surface, the warm off-white
+     panel    .band--panel, a contained rounded panel inside the gutter
+     inverse  .band--inverse, deep navy
+     forest   .band--forest, deep green
+
+   `.band-inner` holds content to --max-width-content. */
+
+.band {
+	position: relative;
+	padding: var(--section-pad) var(--gutter-page);
+}
+.band--surface,
+.band--sunken {
+	background: var(--color-bg-sunken);
+}
+.band--wash {
+	background: linear-gradient(180deg, var(--color-bg-wash) 0%, var(--color-bg) 100%);
+}
+.band--inverse {
+	--focus-ring-color: var(--color-on-inverse);
+	background: var(--color-bg-inverse);
+	color: var(--color-on-inverse);
+}
+.band--inverse :is(h1, h2, h3, h4) {
+	color: var(--color-on-inverse);
+}
+/* Forest re-points the on-inverse roles, so anything built for the navy
+   section works unchanged on green. */
+.band--forest {
+	--focus-ring-color: var(--color-on-inverse);
+	--color-on-inverse-secondary: var(--color-on-forest-secondary);
+	--color-on-inverse-muted: var(--color-on-forest-secondary);
+	background: var(--color-forest);
+	color: var(--color-on-inverse);
+}
+.band--forest :is(h1, h2, h3, h4) {
+	color: var(--color-on-inverse);
+}
+/* A section whose content sits in one rounded panel inside the gutter. */
+.band--panel > .band-inner {
+	padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 4rem);
+	background: var(--color-bg-sunken);
+	border-radius: var(--radius-panel);
+}
+/* Continues the section above it (a grid right under a page hero). */
+.band--flush-top {
+	padding-top: 0;
+}
+.band-inner {
+	max-width: var(--max-width-content);
+	margin: 0 auto;
+}
+/* A <main> that holds sections opts out of the global main width and
+   padding, since every section carries its own. */
+.band-main {
+	max-width: none;
+	padding: 0;
+	overflow-x: clip;
+}
+
+/* The concentric rings behind the old page heroes are retired; the hero's
+   cream wash does that job now. Left inert until the markup is gone. */
+.rings {
+	display: none;
+}
+
+/* Grain and print textures are retired with the Granola system. The class
+   keeps its positioning so nothing that carries it shifts. */
+.textured {
+	position: relative;
+	isolation: isolate;
+}
+
+/* ——— Card grid ———
+   Three columns by default, two at 960px, one at 600px. `--2` and `--4`
+   change the desktop count only. Every card in a row is the same width:
+   uneven product cards read as a ranking. */
+
+.card-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-md);
+}
+.card-grid--2 {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.card-grid--4 {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 960px) {
+	.card-grid,
+	.card-grid--4 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (max-width: 600px) {
+	.card-grid,
+	.card-grid--2,
+	.card-grid--4 {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-sm);
+	}
+}
+
+/* ——— Showcase carousel ———
+
+   ShowcaseCarousel.astro: one row of large product panels. The active panel
+   sits centered and its neighbours peek in at either side at
+   --showcase-peek-scale. The track is full-bleed (its negative margins pull
+   it to the viewport edges) and its inline padding is half the leftover
+   width, so the first and last slides can still come to rest on the centre.
+   Snap points are the slide centres. Without JS every slide is full size. */
+
+.showcase {
+	--slide: min(56rem, 84vw);
+	--showcase-bleed: max(var(--gutter-page), calc((100vw - var(--max-width-content)) / 2));
+}
+.showcase-track {
+	display: flex;
+	gap: clamp(0.75rem, 2vw, 1.5rem);
+	margin-inline: calc(-1 * var(--showcase-bleed));
+	padding-inline: calc((100vw - var(--slide)) / 2);
+	padding-block: var(--space-xs);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+.showcase-track::-webkit-scrollbar {
+	display: none;
+}
+.showcase-track:focus-visible {
+	outline-offset: -2px;
+	border-radius: var(--showcase-radius);
+}
+.showcase-track > * {
+	flex: 0 0 var(--slide);
+	scroll-snap-align: center;
+	transition:
+		transform var(--duration-slow) var(--ease-out),
+		opacity var(--duration-slow) var(--ease-out);
+}
+.showcase.is-ready .showcase-track > :not(.is-active) {
+	transform: scale(var(--showcase-peek-scale));
+	opacity: 0.7;
+}
+.showcase-controls {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: var(--space-xs);
+	margin-top: var(--space-lg);
+}
+
+/* A product slide: the panel is the card. No white container and no lift;
+   the panel carries the product on its bold field, the name and line sit
+   under it, centered. */
+.card.card--showcase {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	overflow: visible;
+	transform: none;
+}
+.card.card--showcase .card-media--contain {
+	aspect-ratio: 16 / 10;
+	border-radius: var(--showcase-radius);
+	padding: clamp(1.25rem, 5vw, 3.5rem) clamp(1.25rem, 7vw, 5rem);
+}
+.card.card--showcase .card-body {
+	align-items: center;
+	text-align: center;
+	padding: var(--space-md) var(--space-md) 0;
+	max-width: 36rem;
+	margin: 0 auto;
+}
+.card.card--showcase .card-title {
+	font-size: var(--text-h2);
+	letter-spacing: var(--tracking-section);
+}
+@media (hover: hover) {
+	.card.card--showcase:hover {
+		transform: none;
+		box-shadow: none;
+	}
+}
+@media (max-width: 600px) {
+	.card.card--showcase .card-media--contain {
+		aspect-ratio: 4 / 3;
+	}
+	.card.card--showcase .card-body {
+		padding-inline: 0;
+	}
+}
+
+/* ——— Content blocks ———
+   The closing chapters of a reading page (FAQ, related articles, more tools,
+   recommended products): a rule, air, one heading size, identical on
+   articles, calculators and template pages. */
+
+.content-block {
+	margin-top: var(--space-2xl);
+	padding-top: var(--space-lg);
+	border-top: 1px solid var(--color-border);
+	scroll-margin-top: var(--header-offset);
+}
+.content-block-title {
+	font-size: var(--text-h2);
+	margin-bottom: var(--space-md);
+}
+.content-block-foot {
+	margin: var(--space-md) 0 0;
+}
+
+/* ——— Tool frame ———
+
+   The container every calculator, assessment and poll sits in: the root
+   class of each tool component (next to its own .calc / .quiz / .poll class),
+   never a wrapper added by a page, so a tool is framed identically in an
+   article and on its tool page.
+
+   A sunken 24px surface. Inputs and answer tiles are white with the control
+   edge, and the hero result is a white card on the rest shadow. Inside,
+   --color-bg-panel is re-pointed to white, so every result card and track a
+   tool draws in the panel colour becomes a white card with no component
+   edited; the field itself paints with --tool-bg, resolved on :root, so the
+   flip doesn't reach it.
+
+   The product CTA below each tool (.calc-cta-divider + .calc-product-link)
+   stays outside the frame: it is a way out of the tool, not part of it. */
+
+.tool-frame {
+	--color-bg-panel: var(--tool-result-bg);
+	padding: var(--tool-pad);
+	background: var(--tool-bg);
+	border: 1px solid var(--color-border-hairline);
+	border-radius: var(--tool-radius);
+}
+
+/* Result figures set in Geist Mono with even digits, so a total that
+   updates as you type never shifts its neighbours. */
+.tool-frame :is(output, [class*='result-value'], [class*='-total-num'], [class*='highlight-value'], [class*='-amount']) {
+	font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+	.tool-frame {
+		padding: 1.25rem 1rem;
+		border-radius: var(--radius-card);
+	}
+}
+
+/* ——— Calculator product CTA ———
+   The button below every calculator and assessment: the secondary outline
+   button, hugging its label and left aligned at every width, with the shared
+   trailing arrow (see atoms.css). Defined here, not in each component. */
+
+.calc-cta-divider {
+	margin-top: var(--space-lg);
+}
+
+.calc-product-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-xs);
+	box-sizing: border-box;
+	min-height: var(--btn-height-md);
+	margin-top: var(--space-md);
+	margin-bottom: var(--space-lg);
+	padding: 0 var(--btn-pad-md);
+	font-family: var(--font-sans);
+	font-size: var(--btn-size-md);
+	font-weight: var(--btn-weight);
+	line-height: 1.2;
+	color: var(--btn-secondary-fg);
+	background: transparent;
+	border: 1px solid var(--btn-secondary-border);
+	border-radius: var(--btn-radius);
+	text-decoration: none;
+	transition: var(--btn-transition);
+}
+.calc-product-link:hover {
+	color: var(--btn-secondary-fg);
+	background: var(--btn-secondary-bg-hover);
+	text-decoration: none;
+}
+.calc-product-link[hidden] {
+	display: none;
+}

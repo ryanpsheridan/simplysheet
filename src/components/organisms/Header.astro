@@ -1,5 +1,5 @@
 ---
-import { SITE_TITLE } from '../../consts';
+import Logo from '../atoms/Logo.astro';
 
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
@@ -42,10 +42,7 @@ const MENU_LINKS = [
 		<header class="site-header">
 			{/* Deliberately untracked: a logo click is "go home", not a choice
 			    between destinations, and it would swamp the nav numbers. */}
-			<a href="/" class="site-logo">
-				<img src="/images/logo-svg.svg" alt="Simply Sheets logo" class="site-logo-mark" width="24" height="26" />
-				<span class="site-logo-text">{SITE_TITLE}</span>
-			</a>
+<Logo class="site-logo" markClass="site-logo-mark" textClass="site-logo-text" width={24} height={26} />
 
 			<nav class="desktop-nav" aria-label="Primary">
 				<ul>
@@ -79,7 +76,7 @@ const MENU_LINKS = [
 
 			{/* Desktop only — see .header-cta below. The quiz is reachable from the
 			    mobile panel, so the bar doesn't carry it twice. */}
-			<a href="/quiz/budgeting-style/" class="btn btn-secondary header-cta" data-cta="nav_cta">Find Your Budget Style</a>
+			<a href="/quiz/budgeting-style/" class="btn btn-primary btn-sm header-cta" data-cta="nav_cta">Find Your Budget Style</a>
 		</header>
 
 		{/* tabindex="-1" makes the panel itself the focus target when it opens —
@@ -115,7 +112,7 @@ const MENU_LINKS = [
 		top: 0;
 		z-index: 50;
 		width: 100%;
-		background: color-mix(in srgb, var(--color-bg-surface) 90%, transparent);
+		background: var(--header-bg);
 		/* Transparent at the top of the page, where a hairline would only
 		   separate white from white; the script sets .is-scrolled once the
 		   page moves and the rule fades in. */
@@ -129,11 +126,13 @@ const MENU_LINKS = [
 		padding-top: env(safe-area-inset-top, 0px);
 		transition:
 			transform var(--duration-base) var(--ease-out),
+			background-color var(--duration-base) var(--ease-out),
 			border-color var(--duration-base) var(--ease-out);
 	}
 
 	.header-shell.is-scrolled {
-		border-bottom-color: var(--color-border-hairline);
+		background: var(--header-bg-scrolled);
+		border-bottom-color: var(--header-border);
 	}
 
 	/* Mobile only (see the script's mobileQuery match) — the bar slides out of
@@ -166,10 +165,10 @@ const MENU_LINKS = [
 		   and CTA land on the same 75rem content edges as every band, footer,
 		   and `main` (which is sized the same way). Capping at a bare
 		   --max-width left the bar's content 48px narrower than the page. */
-		max-width: calc(var(--max-width) + var(--space-md) * 2);
+		max-width: calc(var(--max-width) + var(--gutter-page) * 2);
 		margin-inline: auto;
-		padding-left: max(var(--space-md), env(safe-area-inset-left, 0px));
-		padding-right: max(var(--space-md), env(safe-area-inset-right, 0px));
+		padding-left: max(var(--gutter-page), env(safe-area-inset-left, 0px));
+		padding-right: max(var(--gutter-page), env(safe-area-inset-right, 0px));
 	}
 
 	.site-header {
@@ -185,10 +184,10 @@ const MENU_LINKS = [
 		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: center;
 		gap: var(--space-xs);
-		padding-block: 0.875rem;
+		min-height: var(--header-height);
 	}
 
-	.site-logo {
+	:global(.site-logo) {
 		/* Explicit row on every child: with grid-column set but the row left to
 		   auto-placement, an item asking for column 1 after one already placed
 		   in column 2 gets pushed to a second row rather than moving the cursor
@@ -205,7 +204,7 @@ const MENU_LINKS = [
 		font-size: 1.2rem;
 		font-weight: var(--weight-medium);
 		letter-spacing: var(--tracking-snug);
-		color: var(--color-text);
+		color: var(--color-text-heading);
 		text-decoration: none;
 		white-space: nowrap;
 		/* justify-self: start sizes the item to its own content, which can still
@@ -216,12 +215,12 @@ const MENU_LINKS = [
 		overflow: hidden;
 	}
 
-	.site-logo-mark {
+	:global(.site-logo-mark) {
 		display: block;
 		flex-shrink: 0;
 	}
 
-	.site-logo-text {
+	:global(.site-logo-text) {
 		min-width: 0;
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -255,17 +254,19 @@ const MENU_LINKS = [
 
 	.nav-link {
 		position: relative;
-		font-family: var(--font-heading);
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		font-family: var(--font-sans);
 		font-size: 0.9375rem;
-		font-weight: var(--weight-normal);
-		color: var(--color-text);
+		font-weight: var(--weight-medium);
+		color: var(--color-text-heading);
 		text-decoration: none;
-		padding-block: var(--space-xs);
 		transition: color var(--duration-fast) var(--ease-out);
 	}
 
 	.nav-link:hover {
-		color: var(--color-text-secondary);
+		color: var(--color-link-hover);
 	}
 
 	/* The underline is a pseudo-element rather than text-decoration so the
@@ -275,17 +276,17 @@ const MENU_LINKS = [
 		position: absolute;
 		left: 0;
 		right: 0;
-		bottom: 0;
-		height: 1px;
+		bottom: 0.5rem;
+		height: 2px;
 		border-radius: var(--radius-full);
-		background: var(--color-text);
+		background: currentColor;
 		transform: scaleX(0);
 		transform-origin: center;
 		transition: transform var(--duration-base) var(--ease-out);
 	}
 
 	.nav-link[aria-current='page'] {
-		color: var(--color-text);
+		color: var(--color-text-heading);
 	}
 
 	.nav-link[aria-current='page']::after {
@@ -313,12 +314,12 @@ const MENU_LINKS = [
 		grid-column: 2;
 		justify-self: end;
 		position: relative;
-		width: 2.5rem;
-		height: 2.5rem;
+		width: var(--icon-btn-size);
+		height: var(--icon-btn-size);
 		border: none;
 		border-radius: 50%;
-		background: transparent;
-		box-shadow: inset 0 0 0 1px var(--color-border);
+		background: var(--color-bg-surface);
+		box-shadow: var(--icon-btn-ring);
 		padding: 0;
 		cursor: pointer;
 		-webkit-tap-highlight-color: transparent;
@@ -334,8 +335,8 @@ const MENU_LINKS = [
 	   below 860px, so the rule is for tablets with a pointer. */
 	@media (hover: hover) {
 		.menu-toggle:hover {
-			background: var(--color-bg-panel);
-			box-shadow: inset 0 0 0 1px var(--color-border-strong);
+			background: var(--color-bg-emphasis);
+			box-shadow: var(--icon-btn-ring-hover);
 		}
 	}
 
@@ -350,27 +351,27 @@ const MENU_LINKS = [
 		margin-left: -8px;
 		height: 1.5px;
 		border-radius: 2px;
-		background: var(--color-text);
+		background: var(--color-text-heading);
 		transition:
 			top var(--duration-base) var(--ease-out),
 			transform var(--duration-base) var(--ease-out);
 	}
 
 	.menu-toggle .bar-top {
-		top: 17px;
+		top: 19px;
 	}
 
 	.menu-toggle .bar-bottom {
-		top: 23px;
+		top: 25px;
 	}
 
 	.menu-toggle.open .bar-top {
-		top: 20px;
+		top: 22px;
 		transform: rotate(45deg);
 	}
 
 	.menu-toggle.open .bar-bottom {
-		top: 20px;
+		top: 22px;
 		transform: rotate(-45deg);
 	}
 
@@ -388,18 +389,18 @@ const MENU_LINKS = [
 	.app-menu {
 		position: absolute;
 		top: calc(100% + 0.75rem);
-		left: max(var(--space-md), env(safe-area-inset-left, 0px));
-		right: max(var(--space-md), env(safe-area-inset-right, 0px));
+		left: max(var(--gutter-page), env(safe-area-inset-left, 0px));
+		right: max(var(--gutter-page), env(safe-area-inset-right, 0px));
 		z-index: 1;
 		padding: var(--space-md);
-		border-radius: var(--radius-xl);
+		border-radius: var(--radius-panel);
 		/* Matches the bar, so the panel reads as the same surface extended
 		   rather than a second material hanging off it. */
 		background: color-mix(in srgb, var(--color-bg-surface) 92%, transparent);
 		border: 1px solid var(--color-border-hairline);
 		-webkit-backdrop-filter: saturate(180%) blur(16px);
 		backdrop-filter: saturate(180%) blur(16px);
-		box-shadow: var(--shadow-lg);
+		box-shadow: var(--shadow-overlay);
 		opacity: 0;
 		visibility: hidden;
 		transform: translateY(-8px) scale(0.98);
@@ -446,9 +447,9 @@ const MENU_LINKS = [
 		display: block;
 		font-family: var(--font-heading);
 		font-size: 1.375rem;
-		font-weight: var(--weight-normal);
+		font-weight: var(--weight-medium);
 		letter-spacing: var(--tracking-snug);
-		color: var(--color-text);
+		color: var(--color-text-heading);
 		text-decoration: none;
 		padding-block: 0.75rem;
 		-webkit-tap-highlight-color: transparent;
@@ -508,26 +509,24 @@ const MENU_LINKS = [
 	   accessibility tree when not in use, so exactly one "Primary" navigation
 	   landmark is ever exposed. */
 	@media (min-width: 860px) {
-		/* Logo alone on the left; links and CTA grouped on the right, the
-		   links sitting just before the CTA, so most of the bar's content
-		   reads from the right edge. The flexible first track is the spacer. */
+		/* Logo left, links centered, CTA right. The outer tracks are equal
+		   flexible spacers, so the links sit on the bar's true centre whatever
+		   the logo and CTA widths. */
 		.site-header {
-			grid-template-columns: minmax(0, 1fr) auto auto;
+			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 			gap: var(--space-lg);
 		}
 
 		.header-cta {
 			display: inline-flex;
 			grid-column: 3;
-			font-size: 0.9375rem;
-			padding: 0.5625rem 1.125rem;
 		}
 
 		.desktop-nav {
 			display: block;
 			grid-row: 1;
 			grid-column: 2;
-			justify-self: end;
+			justify-self: center;
 		}
 
 		.desktop-nav ul {

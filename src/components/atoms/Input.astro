@@ -1,0 +1,12 @@
+---
+// A text-like input on the field spec: 44px (48px on a phone), 8px corners,
+// the control edge, navy on focus. Every other attribute passes through.
+interface Props {
+	class?: string;
+	[attr: string]: unknown;
+}
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<input class:list={['input', className]} {...rest} />

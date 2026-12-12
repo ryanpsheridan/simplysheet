@@ -1,0 +1,21 @@
+---
+// One step of a short how-it-works sequence: a label chip on the step's
+// showcase field ("Step one"), a title, a line of copy.
+interface Props {
+	label: string;
+	title: string;
+	desc: string;
+	/** A showcase field name for the label chip. */
+	field?: string;
+	level?: 'h2' | 'h3';
+}
+
+const { label, title, desc, field, level = 'h3' } = Astro.props;
+const Title = level;
+---
+
+<li class="step-item" data-showcase={field}>
+	<span class="step-item-label">{label}</span>
+	<Title class="step-item-title">{title}</Title>
+	<p class="step-item-desc">{desc}</p>
+</li>

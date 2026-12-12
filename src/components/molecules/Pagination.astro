@@ -79,21 +79,24 @@ const hasNext = currentPage < lastPage;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		min-width: 2.25rem;
-		height: 2.25rem;
-		border-radius: var(--radius-full);
+		min-width: 2.5rem;
+		height: 2.5rem;
+		border-radius: var(--radius-button);
 		font-family: var(--font-sans);
 		font-size: var(--text-small);
+		font-weight: var(--weight-medium);
+		font-variant-numeric: tabular-nums;
 		color: var(--color-text-secondary);
 		text-decoration: none;
 		transition: color 0.15s, background 0.15s;
 	}
 	a.pagination-page:hover {
-		color: var(--color-text);
+		color: var(--color-text-heading);
+		background: var(--color-bg-emphasis);
 	}
 	.pagination-page.active {
-		background: var(--color-bg-inverse);
-		color: var(--color-bg);
+		background: var(--color-action);
+		color: var(--color-on-action);
 	}
 	.pagination-ellipsis {
 		color: var(--color-text-muted);
@@ -104,18 +107,20 @@ const hasNext = currentPage < lastPage;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		width: 2.25rem;
-		height: 2.25rem;
-		border-radius: var(--radius-full);
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: var(--radius-button);
 		text-decoration: none;
 		transition: color 0.15s, background 0.15s;
 	}
 	a.pagination-arrow {
-		background: var(--color-bg-panel);
-		color: var(--color-text-secondary);
+		background: var(--color-bg-surface);
+		box-shadow: var(--icon-btn-ring);
+		color: var(--color-text-heading);
 	}
 	a.pagination-arrow:hover {
-		color: var(--color-text);
+		color: var(--color-text-heading);
+		background: var(--color-bg-emphasis);
 	}
 	.pagination-arrow.disabled {
 		color: var(--color-text-muted);

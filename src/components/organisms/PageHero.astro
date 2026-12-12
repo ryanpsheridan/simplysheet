@@ -1,18 +1,21 @@
 ---
 import Breadcrumbs from '../molecules/Breadcrumbs.astro';
 
-// The centered hero every top-level page opens with, over the faint
-// concentric rings.
+// The centered hero every top-level page opens with.
 //
-//   size="hero"  the homepage only: --text-hero headline, larger standfirst
-//   size="page"  every other page: --text-display headline
+//   size="hero"   the homepage only: --text-hero headline, larger standfirst
+//   size="page"   every other page: --text-display headline
+//   tone="wash"   the cream wash fading to white (default). It starts under
+//                 the sticky header, which is transparent until the page
+//                 scrolls, so the wash runs to the top of the screen.
+//   tone="plain"  the white page
 //
 // Slots:
 //   before   above the title (a badge, the 404 glyph)
 //   default  below the standfirst (buttons, a proof line, filter tabs)
 //   after    full-width content under the hero copy (the homepage stage)
 //
-// No `font-weight` on the title: it takes the regular weight from the shared
+// No `font-weight` on the title: it takes the medium weight from the shared
 // h1-h6 rule, like every heading.
 //
 // With `crumbs`, the hero left-aligns below 600px: a breadcrumb trail reads as
@@ -28,14 +31,14 @@ interface Props {
 	title: string;
 	desc?: string;
 	size?: 'hero' | 'page';
+	tone?: 'wash' | 'plain';
 	crumbs?: Crumb[];
 }
 
-const { title, desc, size = 'page', crumbs } = Astro.props;
+const { title, desc, size = 'page', tone = 'wash', crumbs } = Astro.props;
 ---
 
-<section class:list={['page-hero', `page-hero--${size}`, { 'page-hero--has-crumbs': Boolean(crumbs) }]}>
-	<div class="rings" aria-hidden="true"></div>
+<section class:list={['page-hero', `page-hero--${size}`, `page-hero--${tone}`, { 'page-hero--has-crumbs': Boolean(crumbs) }]}>
 	<div class="page-hero-inner">
 		{crumbs && <Breadcrumbs crumbs={crumbs} centered />}
 		<slot name="before" />
@@ -48,12 +51,23 @@ const { title, desc, size = 'page', crumbs } = Astro.props;
 
 <style>
 	.page-hero {
+		--hero-pad-top: clamp(3rem, 7vw, 5.5rem);
 		position: relative;
 		isolation: isolate;
-		padding: clamp(3rem, 7vw, 5.5rem) var(--space-md) clamp(3rem, 6vw, 4.5rem);
+		padding: var(--hero-pad-top) var(--gutter-page) clamp(3rem, 6vw, 4.5rem);
 	}
 	.page-hero--hero {
-		padding: clamp(4.5rem, 9vw, 7.5rem) var(--space-md) clamp(4rem, 8vw, 6rem);
+		--hero-pad-top: clamp(4rem, 9vw, 7rem);
+		padding-bottom: clamp(4rem, 8vw, 6rem);
+	}
+	/* The wash slides up under the transparent header (its height plus any
+	   status-bar inset) and takes that much back as padding, so the copy
+	   stays where it was and the cream reaches the top of the screen. */
+	.page-hero--wash {
+		--under-header: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+		margin-top: calc(-1 * var(--under-header));
+		padding-top: calc(var(--hero-pad-top) + var(--under-header));
+		background: linear-gradient(180deg, var(--color-bg-wash) 0%, var(--color-bg-wash) 35%, var(--color-bg) 100%);
 	}
 	.page-hero-inner {
 		max-width: 52rem;
@@ -64,13 +78,13 @@ const { title, desc, size = 'page', crumbs } = Astro.props;
 		align-items: center;
 	}
 	.page-hero--hero .page-hero-inner {
-		max-width: 60rem;
+		max-width: 54rem;
 	}
 
 	.page-hero-title {
 		font-size: var(--text-display);
 		line-height: var(--leading-display);
-		letter-spacing: var(--tracking-tight);
+		letter-spacing: var(--tracking-display);
 		margin: 0 0 var(--space-sm);
 		text-wrap: balance;
 	}
@@ -82,8 +96,7 @@ const { title, desc, size = 'page', crumbs } = Astro.props;
 
 	.page-hero-desc {
 		font-size: var(--text-lead);
-		line-height: 1.4;
-		letter-spacing: -0.01em;
+		line-height: 1.5;
 		color: var(--color-text-secondary);
 		margin: 0;
 		max-width: 40rem;

@@ -1,0 +1,12 @@
+---
+// A native select on the field spec, with a drawn chevron. Options go in the
+// default slot.
+interface Props {
+	class?: string;
+	[attr: string]: unknown;
+}
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<select class:list={['select', className]} {...rest}><slot /></select>

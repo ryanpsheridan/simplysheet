@@ -1,0 +1,14 @@
+---
+// One figure in Geist Mono over a label: a stat, a total, a result.
+interface Props {
+	value: string;
+	label: string;
+}
+
+const { value, label } = Astro.props;
+---
+
+<div class="stat-tile">
+	<span class="stat-tile-value">{value}</span>
+	<span class="stat-tile-label">{label}</span>
+</div>

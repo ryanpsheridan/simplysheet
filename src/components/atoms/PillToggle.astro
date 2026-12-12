@@ -1,0 +1,13 @@
+---
+// One option of a segmented choice. `pressed` marks the selected one; a
+// group of these sits in a role="group" with its own label.
+interface Props {
+	pressed?: boolean;
+	class?: string;
+	[attr: string]: unknown;
+}
+
+const { pressed = false, class: className, ...rest } = Astro.props;
+---
+
+<button type="button" class:list={['pill-toggle', className]} aria-pressed={pressed ? 'true' : 'false'} {...rest}><slot /></button>

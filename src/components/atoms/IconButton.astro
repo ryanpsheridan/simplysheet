@@ -1,0 +1,26 @@
+---
+// A 44px round control holding one glyph. It has no visible text, so
+// `label` (its aria-label) is required.
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+	icon: IconName;
+	label: string;
+	href?: string;
+	cta?: string;
+	class?: string;
+	[attr: string]: unknown;
+}
+
+const { icon, label, href, cta, class: className, ...rest } = Astro.props;
+---
+
+{href ? (
+	<a href={href} class:list={['icon-btn', className]} aria-label={label} data-cta={cta} {...rest}>
+		<Icon name={icon} />
+	</a>
+) : (
+	<button type="button" class:list={['icon-btn', className]} aria-label={label} data-cta={cta} {...rest}>
+		<Icon name={icon} />
+	</button>
+)}

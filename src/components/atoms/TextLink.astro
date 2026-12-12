@@ -1,0 +1,14 @@
+---
+// The quiet underlined link for a section head or the foot of a list
+// ("All articles →"). The arrow is text, as it always was on these links.
+interface Props {
+	href: string;
+	cta?: string;
+	arrow?: boolean;
+	class?: string;
+}
+
+const { href, cta, arrow = true, class: className } = Astro.props;
+---
+
+<a href={href} class:list={['text-link', className]} data-cta={cta}><slot />{arrow && <> <span class="arrow">&rarr;</span></>}</a>

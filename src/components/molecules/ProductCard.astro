@@ -1,9 +1,10 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { templateName } from '../../consts';
+import { templateName, PRODUCT_FIELDS } from '../../consts';
 
-// The one product card: the uncropped midImage centered on the flat panel
-// field, with no container around the card, an optional overlay badge, a name, and a description.
+// The one product card: a white card holding the uncropped midImage centered
+// on the product's own tint (PRODUCT_FIELDS in consts.ts), an optional overlay
+// badge, a name, and a description.
 //
 // Pass `template` (a templates collection entry) and everything is read from
 // it, so the card can never drift from the product page. Any field can be
@@ -23,6 +24,12 @@ interface Props {
 	/** The full data-cta value. */
 	cta: string;
 	level?: 'h2' | 'h3';
+	/** card: a white card (default). showcase: a slide in ShowcaseCarousel,
+	    the media a large panel in the product's bold field. */
+	variant?: 'card' | 'showcase';
+	/** A showcase field name for the media; defaults to the product's tint,
+	    or its bold panel colour in the showcase variant. */
+	field?: string;
 	class?: string;
 	[attr: string]: unknown;
 }
@@ -37,6 +44,8 @@ const {
 	linkLabel,
 	cta,
 	level = 'h3',
+	variant = 'card',
+	field,
 	class: className,
 	...rest
 } = Astro.props;
@@ -48,15 +57,17 @@ const src = image ?? d?.midImage;
 const text = desc === false ? undefined : (desc ?? d?.description);
 const chip = badge ?? d?.badge;
 const Title = level;
+const fields = template ? PRODUCT_FIELDS[template.id] : undefined;
+const mediaField = field ?? (variant === 'showcase' ? fields?.panel : fields?.tint);
 ---
 
 <a
 	href={url}
-	class:list={['card', 'card--product', className]}
+	class:list={['card', 'card--product', { 'card--showcase': variant === 'showcase' }, className]}
 	data-cta={cta}
 	{...rest}
 >
-	<div class="card-media card-media--contain">
+	<div class="card-media card-media--contain" data-showcase={mediaField}>
 		{src && <img src={src} alt={`${title} preview`} width="2000" height="1200" loading="lazy" />}
 		{chip && <span class="badge badge-overlay">{chip}</span>}
 	</div>

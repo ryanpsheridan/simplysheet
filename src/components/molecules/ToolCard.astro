@@ -59,13 +59,16 @@ const Title = level;
 		align-items: flex-start;
 		justify-content: space-between;
 		gap: var(--space-md);
-		padding: 1.375rem var(--space-2xs);
-		border-bottom: 1px solid var(--color-border-hairline);
+		padding: 1.375rem var(--space-xs);
+		border-bottom: 1px solid var(--color-border);
+		border-radius: 0;
+		transition: background-color var(--duration-fast) var(--ease-out);
 		text-decoration: none;
 		color: inherit;
 	}
 	.tool-row:hover {
 		color: inherit;
+		background: var(--color-bg-sunken);
 	}
 	.tool-row-text {
 		display: flex;
@@ -75,11 +78,11 @@ const Title = level;
 	}
 	/* A heading element for the outline, sized as a row label. */
 	.tool-row-name {
-		font-size: 1.1875rem;
+		font-size: var(--text-h3);
 		font-weight: var(--weight-medium);
-		letter-spacing: -0.015em;
+		letter-spacing: var(--tracking-snug);
 		line-height: var(--leading-snug);
-		color: var(--color-text);
+		color: var(--color-text-heading);
 		margin: 0;
 	}
 	.tool-row-desc {

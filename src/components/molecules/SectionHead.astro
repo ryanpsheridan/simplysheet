@@ -8,7 +8,8 @@
 // title and description into two columns of its own, which lined up with
 // nothing under it.)
 //
-//   align  start (default) | center (stacked and centered; no link row)
+//   align  center (default: stacked and centered, the link under the
+//          description) | start (title left, the link on the right edge)
 //   size   section (--text-section, default) | display (--text-display, for
 //          the one or two sections on a page that open big)
 //   kicker an optional plain label above the title ("Free tools")
@@ -26,7 +27,7 @@ interface Props {
 	level?: 'h1' | 'h2';
 }
 
-const { title, desc, href, linkLabel, cta, align = 'start', size = 'section', kicker, id, level = 'h2' } = Astro.props;
+const { title, desc, href, linkLabel, cta, align = 'center', size = 'section', kicker, id, level = 'h2' } = Astro.props;
 const Title = level;
 const hasFoot = Boolean(desc || href);
 ---
@@ -46,25 +47,25 @@ const hasFoot = Boolean(desc || href);
 
 <style>
 	.section-head {
-		margin-bottom: clamp(2.5rem, 5vw, 4rem);
+		margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
 	}
-	/* No font-weight: headings take the regular weight from the shared rule. */
+	/* No font-weight: headings take the medium weight from the shared rule. */
 	.section-title {
 		font-size: var(--text-section);
 		line-height: var(--leading-tight);
-		letter-spacing: var(--tracking-tight);
+		letter-spacing: var(--tracking-section);
 		margin: 0;
-		max-width: 16em;
+		max-width: 18em;
 		text-wrap: balance;
 	}
 	.section-head--display .section-title {
 		font-size: var(--text-display);
 		line-height: var(--leading-display);
-		letter-spacing: var(--tracking-hero);
-		max-width: 13em;
+		letter-spacing: var(--tracking-display);
+		max-width: 15em;
 	}
 	.section-head--display {
-		margin-bottom: clamp(3rem, 6vw, 5rem);
+		margin-bottom: clamp(3rem, 6vw, 4.5rem);
 	}
 	.section-head-foot {
 		display: flex;
@@ -72,18 +73,14 @@ const hasFoot = Boolean(desc || href);
 		align-items: baseline;
 		justify-content: space-between;
 		gap: var(--space-sm) var(--space-lg);
-		margin-top: var(--space-md);
-	}
-	.section-head--display .section-head-foot {
-		margin-top: var(--space-lg);
+		margin-top: var(--space-sm);
 	}
 	.section-desc {
 		font-size: var(--text-lead);
-		line-height: 1.4;
-		letter-spacing: -0.01em;
+		line-height: 1.5;
 		color: var(--color-text-secondary);
 		margin: 0;
-		max-width: 34rem;
+		max-width: 36rem;
 		text-wrap: pretty;
 	}
 	/* The link sits on the right edge; when it wraps under the description on
@@ -102,5 +99,8 @@ const hasFoot = Boolean(desc || href);
 		flex-direction: column;
 		align-items: center;
 		gap: var(--space-sm);
+	}
+	.section-head--center .section-desc {
+		max-width: 40rem;
 	}
 </style>

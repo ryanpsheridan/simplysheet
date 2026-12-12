@@ -1,0 +1,46 @@
+---
+// The button atom: emits .btn plus a variant and size (see atoms.css), as an
+// <a> when given `href` and a <button> otherwise. `arrow` says where it goes:
+// "internal" adds the trailing arrow for another page on the site, "external"
+// the up-right glyph for a new tab (Etsy), and none for a button that acts in
+// place. It never stretches: every button hugs its label.
+import Icon from './Icon.astro';
+
+interface Props {
+	variant?: 'primary' | 'secondary' | 'ghost' | 'inverse' | 'inverse-outline' | 'brand';
+	size?: 'sm' | 'md' | 'lg';
+	href?: string;
+	arrow?: 'internal' | 'external';
+	type?: 'button' | 'submit';
+	cta?: string;
+	class?: string;
+	[attr: string]: unknown;
+}
+
+const { variant = 'primary', size = 'md', href, arrow, type = 'button', cta, class: className, ...rest } = Astro.props;
+const classes = [
+	'btn',
+	`btn-${variant}`,
+	{ 'btn-sm': size === 'sm', 'btn-lg': size === 'lg', 'btn-arrow': arrow === 'internal' },
+	className,
+];
+const external = arrow === 'external';
+---
+
+{href ? (
+	<a
+		href={href}
+		class:list={classes}
+		data-cta={cta}
+		target={external ? '_blank' : undefined}
+		rel={external ? 'noopener noreferrer' : undefined}
+		{...rest}
+	>
+		<slot />
+		{external && <Icon name="external" size={14} class="arrow external-icon" />}
+	</a>
+) : (
+	<button type={type} class:list={classes} data-cta={cta} {...rest}>
+		<slot />
+	</button>
+)}

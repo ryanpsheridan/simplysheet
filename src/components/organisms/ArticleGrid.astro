@@ -121,8 +121,9 @@ const { articles, all } = Astro.props;
 		font-size: var(--text-small);
 		color: var(--color-text);
 		background: var(--color-bg-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-full);
+		border: 1px solid var(--input-border);
+		border-radius: var(--input-radius);
+		min-height: var(--input-height);
 		transition: border-color var(--duration-fast) var(--ease-out);
 	}
 	.filter-search {
@@ -135,10 +136,11 @@ const { articles, all } = Astro.props;
 		color: var(--color-text-muted);
 	}
 	.filter-search:hover {
-		border-color: var(--color-border-strong);
+		border-color: var(--input-border-hover);
 	}
 	.filter-search:focus-within {
-		border-color: var(--color-text-muted);
+		border-color: var(--input-border-focus);
+		box-shadow: 0 0 0 3px rgba(var(--shadow-rgb), 0.12);
 	}
 	.filter-search svg {
 		flex-shrink: 0;
@@ -169,7 +171,7 @@ const { articles, all } = Astro.props;
 	}
 	.filter-select:hover,
 	.filter-select:focus-visible {
-		border-color: var(--color-text-muted);
+		border-color: var(--input-border-hover);
 		outline: none;
 	}
 	.filter-select-chevron {

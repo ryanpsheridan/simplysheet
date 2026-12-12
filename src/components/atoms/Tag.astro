@@ -1,0 +1,17 @@
+---
+// An article tag: the badge chip, as a link to the tag's archive when given
+// `href`. TagPills renders a card's tags with these classes.
+interface Props {
+	href?: string;
+	cta?: string;
+	class?: string;
+}
+
+const { href, cta, class: className } = Astro.props;
+---
+
+{href ? (
+	<a href={href} class:list={['badge', 'tag', className]} data-cta={cta}><slot /></a>
+) : (
+	<span class:list={['badge', 'tag', className]}><slot /></span>
+)}

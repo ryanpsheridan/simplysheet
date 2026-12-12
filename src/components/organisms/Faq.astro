@@ -138,7 +138,7 @@ const headingId = `${id}-heading`;
 	}
 	.faq--split .faq-title {
 		font-size: var(--text-section);
-		letter-spacing: var(--tracking-tight);
+		letter-spacing: var(--tracking-section);
 		margin-bottom: var(--space-sm);
 		text-wrap: balance;
 	}
@@ -158,11 +158,13 @@ const headingId = `${id}-heading`;
 		gap: var(--space-md);
 		padding: var(--space-md) 0;
 		font-family: var(--font-sans);
-		font-size: 1.125rem;
+		font-size: var(--text-h3);
 		font-weight: var(--weight-medium);
-		letter-spacing: -0.01em;
-		color: var(--color-text);
+		line-height: var(--leading-snug);
+		letter-spacing: var(--tracking-snug);
+		color: var(--color-text-heading);
 		cursor: pointer;
+		text-wrap: balance;
 	}
 	.faq-q::-webkit-details-marker {
 		display: none;
@@ -177,8 +179,8 @@ const headingId = `${id}-heading`;
 	.faq-icon {
 		position: relative;
 		flex-shrink: 0;
-		width: 1.75rem;
-		height: 1.75rem;
+		width: 2rem;
+		height: 2rem;
 		border-radius: 50%;
 		box-shadow: inset 0 0 0 1px var(--color-border);
 		transition:
@@ -193,7 +195,7 @@ const headingId = `${id}-heading`;
 		top: 50%;
 		width: 0.625rem;
 		height: 1.5px;
-		background: var(--color-text);
+		background: var(--color-text-heading);
 		transform: translate(-50%, -50%);
 	}
 	.faq-icon::after {
@@ -201,18 +203,18 @@ const headingId = `${id}-heading`;
 	}
 	.faq-item[open] .faq-icon {
 		transform: rotate(45deg);
-		background: var(--color-bg-panel);
+		background: var(--color-bg-emphasis);
 	}
 	@media (hover: hover) {
 		.faq-q:hover .faq-icon {
-			background: var(--color-bg-panel);
+			background: var(--color-bg-emphasis);
 		}
 	}
 
 	.faq-a-wrap {
 		display: grid;
 		grid-template-rows: 0fr;
-		transition: grid-template-rows 300ms ease;
+		transition: grid-template-rows var(--duration-base) var(--ease-out);
 	}
 	.faq-item[open] .faq-a-wrap {
 		grid-template-rows: 1fr;
@@ -222,7 +224,7 @@ const headingId = `${id}-heading`;
 	}
 	.faq-a {
 		font-size: var(--text-read);
-		line-height: var(--leading-normal);
+		line-height: var(--leading-prose);
 		color: var(--color-text-secondary);
 		margin: 0;
 		padding: 0 var(--space-xl) var(--space-md) 0;

@@ -97,7 +97,9 @@ const { crumbs, centered = false } = Astro.props;
 		transition: color 0.15s;
 	}
 	.breadcrumbs a:hover {
-		color: var(--color-text);
+		color: var(--color-link-hover);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
 	}
 	.breadcrumbs span[aria-current] {
 		color: var(--color-text-secondary);

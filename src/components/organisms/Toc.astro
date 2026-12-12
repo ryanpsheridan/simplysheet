@@ -99,9 +99,10 @@ const { entries, heading = 'On this page' } = Astro.props;
 	}
 
 	.toc-heading {
-		font-size: 0.875rem;
-		font-weight: var(--weight-normal);
-		color: var(--color-text);
+		font-size: var(--text-label);
+		font-weight: var(--weight-semibold);
+		letter-spacing: var(--tracking-label);
+		color: var(--color-text-secondary);
 		margin: 0 0 var(--space-sm);
 	}
 	.toc-list {
@@ -110,25 +111,43 @@ const { entries, heading = 'On this page' } = Astro.props;
 		flex-direction: column;
 		margin: 0;
 		padding: 0;
-		border-left: 1px solid var(--color-border);
 	}
+	/* The active section is navy and marked with a small dot; the rest are
+	   muted. The dot's slot is always there, so nothing shifts when it moves. */
 	.toc-list a {
+		position: relative;
 		display: block;
-		padding: 0.375rem 0 0.375rem var(--space-sm);
-		margin-left: -1px;
-		border-left: 2px solid transparent;
-		font-size: 0.875rem;
+		padding: 0.375rem 0 0.375rem 1rem;
+		font-size: var(--text-small);
 		line-height: var(--leading-snug);
 		color: var(--color-text-muted);
 		text-decoration: none;
-		transition: color 0.15s, border-color 0.15s;
+		transition: color var(--duration-fast) var(--ease-out);
+	}
+	.toc-list a::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: calc(0.375rem + 0.5lh - 3px);
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--toc-active);
+		opacity: 0;
+		transform: scale(0.4);
+		transition:
+			opacity var(--duration-fast) var(--ease-out),
+			transform var(--duration-base) var(--ease-out);
 	}
 	.toc-list a:hover {
 		color: var(--color-text);
 	}
 	.toc-list a.active {
-		color: var(--color-text-heading);
-		font-weight: var(--weight-normal);
-		border-left-color: var(--color-text-heading);
+		color: var(--toc-active);
+		font-weight: var(--weight-medium);
+	}
+	.toc-list a.active::before {
+		opacity: 1;
+		transform: none;
 	}
 </style>

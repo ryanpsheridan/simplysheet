@@ -1,0 +1,23 @@
+---
+// The Simply Sheets wordmark: the mark and the name, linking home. The name
+// is set in --font-logo (Aspekta), the one place that face is used; each
+// placement (header, footer) sizes and colours it through its own class.
+// Deliberately untracked: a logo click is "go home", not a choice between
+// destinations, and it would swamp the nav numbers.
+import { SITE_TITLE } from '../../consts';
+
+interface Props {
+	class: string;
+	markClass: string;
+	textClass?: string;
+	width: number;
+	height: number;
+}
+
+const { class: className, markClass, textClass, width, height } = Astro.props;
+---
+
+<a href="/" class={className}>
+	<img src="/images/logo-svg.svg" alt="Simply Sheets logo" class={markClass} width={width} height={height} />
+	<span class={textClass}>{SITE_TITLE}</span>
+</a>

@@ -6,6 +6,7 @@ import CookieConsent from './CookieConsent.astro';
 const year = new Date().getFullYear();
 const budgetSpreadsheet = await getEntry('templates', 'budget-spreadsheet');
 const promoUrl = withEtsyTracking(budgetSpreadsheet!.data.darkListing);
+import Logo from '../atoms/Logo.astro';
 ---
 
 <footer>
@@ -15,10 +16,7 @@ const promoUrl = withEtsyTracking(budgetSpreadsheet!.data.darkListing);
 	<div class="footer-inner">
 		<div class="footer-top">
 			<div class="footer-brand">
-				<a href="/" class="footer-logo-link">
-					<img src="/images/logo-svg.svg" alt="Simply Sheets logo" class="footer-logo" width="28" height="30" />
-					<span>Simply Sheets</span>
-				</a>
+				<Logo class="footer-logo-link" markClass="footer-logo" width={28} height={30} />
 				<p class="footer-tagline">Budget spreadsheets that actually get used.</p>
 			</div>
 
@@ -68,37 +66,37 @@ const promoUrl = withEtsyTracking(budgetSpreadsheet!.data.darkListing);
 </footer>
 
 <style>
+	/* Deep navy, white text. The focus ring turns white with it. */
 	footer {
-		border-top: 1px solid var(--color-border-hairline);
-		padding: var(--space-xl) var(--space-md) var(--space-lg);
-		background: var(--color-bg);
+		--focus-ring-color: var(--color-on-inverse);
+		padding: var(--space-xl) var(--gutter-page) var(--space-lg);
+		background: var(--footer-bg);
+		color: var(--color-on-inverse);
 	}
 
 	.footer-promo-bar {
 		max-width: var(--max-width-content);
 		margin: calc(var(--space-xl) * -1) auto var(--space-xl);
 		padding: var(--space-sm) 0;
-		border-bottom: 1px solid var(--color-border-hairline);
+		border-bottom: 1px solid var(--color-inverse-rule);
 		text-align: center;
 		font-size: var(--text-small);
-		color: var(--color-text-secondary);
-		font-weight: var(--weight-normal);
+		color: var(--color-on-inverse-secondary);
 	}
 	.footer-promo-link {
-		color: var(--color-text);
-		font-weight: var(--weight-normal);
+		color: var(--color-on-inverse);
+		font-weight: var(--weight-medium);
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
 	}
 	.footer-promo-link:hover {
-		color: var(--color-text);
+		color: var(--color-on-inverse);
 	}
+
 	.footer-inner {
 		max-width: var(--max-width-content);
 		margin: 0 auto;
 	}
-
-	/* ——— Top section ——— */
 
 	.footer-top {
 		display: flex;
@@ -106,39 +104,34 @@ const promoUrl = withEtsyTracking(budgetSpreadsheet!.data.darkListing);
 		gap: var(--space-xl);
 		padding-bottom: var(--space-xl);
 	}
-
-	/* ——— Brand column ——— */
-
 	.footer-brand {
 		flex-shrink: 0;
 	}
-	.footer-logo-link {
+	/* The wordmark keeps its own face (--font-logo), so it never moves when
+	   the text face changes site-wide. */
+	:global(.footer-logo-link) {
 		display: flex;
 		align-items: center;
 		gap: 0.6rem;
-		/* Pinned to --font-logo, not --font-heading: the wordmark keeps its own
-		   face when --font-sans changes site-wide. */
 		font-family: var(--font-logo);
 		font-size: 1.2rem;
-		font-weight: var(--weight-normal);
-		color: var(--color-text);
+		font-weight: var(--weight-medium);
+		color: var(--color-on-inverse);
 		text-decoration: none;
 		letter-spacing: -0.02em;
 		line-height: 1.29;
 	}
-	.footer-logo {
+	:global(.footer-logo) {
 		display: block;
 		width: 24px;
 		height: 26px;
 	}
 	.footer-tagline {
-		margin-top: var(--space-xs);
+		margin-top: var(--space-sm);
 		max-width: 16rem;
 		font-size: var(--text-small);
-		color: var(--color-text-secondary);
+		color: var(--color-on-inverse-secondary);
 	}
-
-	/* ——— Nav columns ——— */
 
 	.footer-nav {
 		display: flex;
@@ -151,40 +144,34 @@ const promoUrl = withEtsyTracking(budgetSpreadsheet!.data.darkListing);
 		flex-direction: column;
 		gap: 0.625rem;
 	}
-	/* Link columns in Granola's pattern: a 22px regular heading over small
-	   underlined links. */
 	.footer-heading {
 		font-family: var(--font-heading);
-		font-size: 1.375rem;
-		font-weight: var(--weight-normal);
-		letter-spacing: -0.015em;
-		color: var(--color-text);
+		font-size: var(--text-label);
+		font-weight: var(--weight-semibold);
+		letter-spacing: var(--tracking-label);
+		color: var(--color-on-inverse-muted);
 		margin-bottom: var(--space-sm);
 	}
 	.footer-col a {
-		font-size: 0.875rem;
-		color: var(--color-text);
-		text-decoration: underline;
-		text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
-		text-underline-offset: 0.22em;
-		transition: color 0.15s;
-		/* fit-content so the hit area added at touch widths (below) tracks the
-		   label rather than spanning the whole column. Costs no height here,
-		   which keeps the desktop footer exactly as it was. */
+		font-size: var(--text-small);
+		color: var(--color-on-inverse);
+		text-decoration: none;
+		transition: color var(--duration-fast) var(--ease-out);
+		/* Hug the label rather than spanning the column. */
 		width: fit-content;
 	}
 	.footer-col a:hover {
-		text-decoration-color: currentColor;
+		color: var(--color-on-inverse);
+		text-decoration: underline;
+		text-underline-offset: 0.22em;
 	}
 	.footer-view-all {
 		margin-top: var(--space-2xs);
 	}
 
-	/* ——— Bottom bar ——— */
-
 	.footer-bottom {
 		padding-top: var(--space-md);
-		border-top: 1px solid var(--color-border-hairline);
+		border-top: 1px solid var(--color-inverse-rule);
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
@@ -192,7 +179,7 @@ const promoUrl = withEtsyTracking(budgetSpreadsheet!.data.darkListing);
 	}
 	.footer-bottom p {
 		font-size: var(--text-small);
-		color: var(--color-text-muted);
+		color: var(--color-on-inverse-muted);
 		margin: 0;
 	}
 	.footer-legal {
@@ -203,13 +190,13 @@ const promoUrl = withEtsyTracking(budgetSpreadsheet!.data.darkListing);
 		padding: 0;
 		margin: 0;
 	}
-	/* The button reopens the cookie banner, so it is a button, but it sits in
-	   a row of links and has to read as one of them. */
+	/* The cookie settings control is a <button> but sits in a row of links
+	   and has to read as one of them. */
 	.footer-legal a,
 	.footer-cookie-btn {
 		font: inherit;
 		font-size: var(--text-small);
-		color: var(--color-text-muted);
+		color: var(--color-on-inverse-secondary);
 		background: none;
 		border: 0;
 		padding: 0;
@@ -220,14 +207,12 @@ const promoUrl = withEtsyTracking(budgetSpreadsheet!.data.darkListing);
 	}
 	.footer-legal a:hover,
 	.footer-cookie-btn:hover {
-		color: var(--color-text);
+		color: var(--color-on-inverse);
 		text-decoration-color: currentColor;
 	}
 	.footer-bottom .footer-disclaimer {
 		flex-basis: 100%;
 	}
-
-	/* ——— Responsive ——— */
 
 	@media (max-width: 768px) {
 		.footer-top {
@@ -238,11 +223,8 @@ const promoUrl = withEtsyTracking(budgetSpreadsheet!.data.darkListing);
 			gap: var(--space-lg);
 			flex-wrap: wrap;
 		}
-		/* Below the desktop breakpoint the footer is the densest cluster of
-		   links on the page and every one of them is a thumb target, so the
-		   rows open up to a 44px pitch here rather than site-wide — on a
-		   pointer device the tighter list reads better and mis-clicks cost
-		   nothing. */
+		/* Every footer link is a thumb target on a phone, so the rows open up
+		   to a 44px pitch here rather than site-wide. */
 		.footer-col a {
 			display: flex;
 			align-items: center;
@@ -252,8 +234,6 @@ const promoUrl = withEtsyTracking(budgetSpreadsheet!.data.darkListing);
 		.footer-col ul {
 			gap: 0;
 		}
-		/* The legal row (Privacy, Terms, Cookie settings) gets the same 44px
-		   targets: at 20px tall they were the last small tap targets left. */
 		.footer-legal {
 			row-gap: 0;
 		}
@@ -264,7 +244,6 @@ const promoUrl = withEtsyTracking(budgetSpreadsheet!.data.darkListing);
 			min-height: 2.75rem;
 		}
 	}
-
 	@media (max-width: 480px) {
 		.footer-nav {
 			flex-direction: column;

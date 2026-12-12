@@ -1,0 +1,9 @@
+---
+// A hairline rule between two parts of the same block.
+interface Props {
+	class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<hr class:list={['divider', className]} />

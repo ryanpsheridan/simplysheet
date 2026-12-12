@@ -45,25 +45,33 @@ const { tags, activeSlug, centered = false } = Astro.props;
 	.filter-tab {
 		flex-shrink: 0;
 		font-family: var(--font-sans);
-		font-size: var(--text-xs);
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--btn-height-sm);
+		font-size: var(--text-small);
 		font-weight: var(--weight-medium);
-		color: var(--color-text);
-		background: var(--color-bg-emphasis);
-		border: 1px solid transparent;
-		border-radius: var(--radius-full);
-		padding: 0.5rem 1rem;
+		color: var(--color-text-heading);
+		background: var(--color-bg-surface);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-chip);
+		padding: 0 0.875rem;
 		text-decoration: none;
-		transition: color 0.15s, border-color 0.15s, background 0.15s;
+		transition: var(--btn-transition);
 	}
 	.filter-tab:hover {
-		color: var(--color-text);
+		color: var(--color-text-heading);
+		border-color: var(--color-border-strong);
 	}
 	.filter-tab.active {
-		color: var(--color-bg);
-		background: var(--color-bg-inverse);
+		color: var(--color-on-action);
+		background: var(--color-action);
+		border-color: var(--color-action);
 	}
 
 	@media (max-width: 600px) {
+		.filter-tab {
+			min-height: 2.75rem;
+		}
 		/* One scrolling row, starting at the left edge like the rest of the
 		   hero, which left-aligns on a phone whenever it has breadcrumbs (and
 		   the tabs only ever appear under a breadcrumbed hero). Never
@@ -74,10 +82,10 @@ const { tags, activeSlug, centered = false } = Astro.props;
 			justify-content: flex-start;
 		}
 		.filter-tabs {
-			margin-left: calc(-1 * var(--space-md));
-			margin-right: calc(-1 * var(--space-md));
-			padding-left: var(--space-md);
-			padding-right: var(--space-md);
+			margin-left: calc(-1 * var(--gutter-page));
+			margin-right: calc(-1 * var(--gutter-page));
+			padding-left: var(--gutter-page);
+			padding-right: var(--gutter-page);
 		}
 	}
 </style>
