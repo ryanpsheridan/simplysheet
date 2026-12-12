@@ -1,318 +1,48 @@
+/* The token entry file. global.css imports it, and /style-guide/ reads the
+   three tiers below at build time to print the values it shows.
+
+   primitives.css   raw values: the palette, the 4px spacing steps, radii,
+                    durations. Nothing outside the token files reads these.
+   semantic.css     roles: text, surfaces, borders, actions, type, space.
+   components.css   the knobs each shared component reads. */
+
+@import './tokens/primitives.css';
+@import './tokens/semantic.css';
+@import './tokens/components.css';
+
+/* ——— Transitional aliases ———
+
+   The names the Granola system used, pointed at their new roles so every
+   page keeps rendering while components move over one layer at a time.
+   Removed once nothing reads them. */
 :root {
-  /* ——— Colors ——— */
-
-  /* A neutral charcoal ink (#292929) on white, with a warm off-white panel
-     (#F7F7F2) and charcoal bands, after the Granola-inspired redesign. Every
-     text role clears WCAG AA (4.5:1) against --color-bg, --color-bg-panel,
-     and --color-bg-emphasis: secondary #5C5C57 is 5.77:1 at worst, muted
-     #6B6B66 is 4.6:1. The grey Granola itself uses (#72726E) is 4.49:1 on
-     its own panel, which misses AA, so these sit a step darker. Check any new
-     text colour against all three before shipping it. */
-
-  --color-text:           #292929;
-  --color-text-heading:   #292929;
-  --color-text-secondary: #5C5C57;
-  --color-text-muted:     #6B6B66;
-
-  /* Links stay monochrome, a step between secondary and text: dark enough
-     to read as emphasis, light enough to tell apart from body copy without
-     spending a hue on it. */
-  --color-link:           #3A3A37;
-  --color-link-hover:     #292929;
-
-  /* Surfaces: `bg` is the page and `surface` a card on it, both white, so a
-     card reads as raised by its hairline edge, not by colour or shadow.
-     `panel` recesses a band or a result card below the page (warm
-     off-white); `emphasis` is the next step down (chips, soft buttons). */
-  --color-bg:             #FFFFFF;
-  --color-bg-surface:     #FFFFFF;
-  --color-bg-panel:       #F7F7F2;
-  --color-bg-emphasis:    #EEEEE7;
-  --color-bg-emphasis-hover: #E4E4DC;  /* soft buttons and chips on hover */
-  /* The field every calculator, assessment, and poll sits on (.tool-frame).
-     Declared here, on :root, so it resolves to the panel colour once and
-     keeps it, even though .tool-frame re-points --color-bg-panel inside. */
-  --color-bg-tool:        var(--color-bg-panel);
-  --color-bg-inverse:     #292929;
-
-  /* Text on the charcoal bands: body 14.5:1, secondary 7.07:1, muted
-     5.74:1. The rule between cards on charcoal is a translucent white. */
-  --color-on-inverse:           #FFFFFF;
-  --color-on-inverse-secondary: #B5B5B0;
-  --color-on-inverse-muted:     #A3A39E;
-  --color-inverse-rule:         rgba(255, 255, 255, 0.16);
-  /* Forest: a second dark field beside charcoal, for a band that should
-     read as its own chapter without another blue. White text is 12.9:1 on
-     it, the green-grey secondary 6.95:1. It is also a text colour on white
-     (12.9:1), as the homepage's "Own the math" statement uses it. */
-  --color-forest:               #26352C;
-  --color-on-forest-secondary:  #B3C2B6;
-  /* Not a text role: the unlit words of the homepage's scroll-lit note. */
-  --color-on-inverse-dim:       #5A5A56;
-  --color-on-inverse-hover:     #E9E9E4;  /* white buttons on charcoal, hovered */
-
-  --color-btn:            #292929;
-  /* Lighter than the base, not darker: a darker hover on near-black ink has
-     no perceptible change. 10.9:1 with white, well clear of AA. */
-  --color-btn-hover:      #3F3F3C;
-
-  --color-border:         #DDDDD7;
-  --color-border-hairline: #EAEAE4;
-  --color-border-strong:  #C4C4BD;
-
-  /* ——— Accent colors (semantic, used sparingly on calculators/assessments) ——— */
-
-  --color-accent-positive:     #2D9D78;
-  --color-accent-positive-bg:  #E8F5E9;
-  --color-accent-caution:      #E86A33;
-  --color-accent-caution-strong: #C2410C;
-  --color-accent-caution-bg:   #FFE0B2;
-  --color-accent-critical:     #C62828;
-  --color-accent-critical-bg:  #FCE4EC;
-  --color-accent-info:         #196EDD;
-  --color-accent-info-bg:      #EEF4FF;
-
-  /* Per-partner identity colors for couples tools — neutral, no value
-     judgment (mirrors the color-coded partner names in the couples template).
-     Never used to rank one option/method over another. */
-  --color-split-you:           var(--color-accent-info);
-  --color-split-partner:       #C2185B;
-
-  /* Debt avalanche vs. snowball comparison: avalanche uses the site's
-     accent blue, snowball gets its own slate identity color — this pair
-     distinguishes the two methods, it doesn't rank them (the copy nearby
-     is what states which one wins for a given scenario). */
-  --color-debt-avalanche:      var(--color-accent-info);
-  --color-debt-snowball:       #475569;
-
-  /* ——— Tints ——— */
-
-  /* Saturated-but-light fields. Used as whole backgrounds (eyebrow pills, the
-     brand button) rather than as small accents, always with --color-text on
-     top — that inversion is what lets them be far more saturated than
-     anything else here without failing contrast. They are only guaranteed AA
-     against the primary text role, so never set a tint behind secondary or
-     muted text. */
-  --tint-sky:      #B0E0FF;   /* 14.2:1 with --color-text */
-  --tint-lavender: #DAD6FF;   /* 15.1:1 with --color-text */
-  --tint-sand:     #EFE4B4;   /* third field tint (step chips) */
-
-  /* The brand highlight: a field color, never text. Sky rather than the site's
-     existing --color-accent-info, which is a link/UI blue that has to work as
-     text and is therefore far too dark to sit behind ink. */
-  --color-brand:          var(--tint-sky);
-  --color-brand-hover:    #9BD6FF;
-  --color-brand-contrast: var(--color-text);
-
-  /* ——— Typography ——— */
-
-  /* One family, Inter Variable, for every text role: `--font-sans`,
-     `--font-heading`, and `--font-body` all resolve to it (the three names
-     stay so components can say what a piece of text is). Its opsz axis moves
-     to the tighter display cut at large sizes by itself. `--font-logo` stays
-     pinned to Aspekta, so the "Simply Sheets" wordmark in Header.astro and
-     Footer.astro doesn't move when the text face changes. */
-  --font-sans: "Inter Variable", system-ui, -apple-system, sans-serif;
-  --font-heading: var(--font-sans);
-  --font-body: var(--font-sans);
-  --font-logo: "Aspekta Variable", system-ui, -apple-system, sans-serif;
-
-  /* Hero is the homepage headline only; display is every other page hero;
-     section is the h2 that opens a band. Three steps, so a page never has two
-     competing headline sizes above the fold. */
-  --text-hero:      clamp(2.625rem, 4.4vw + 0.5rem, 4.75rem);
-  --text-display:   clamp(2.5rem, 4.4vw + 0.5rem, 4.5rem);
-  --text-section:   clamp(2rem, 2.6vw + 0.75rem, 3rem);
-  --text-h1:        2.25rem;
-  --text-h2:        1.5rem;
-  --text-h3:        1.25rem;
-  --text-h4:        1.0625rem;
-  --text-body:      1rem;
-  --text-body-lg:   1.25rem;
-  --text-small:     0.9375rem;
-  --text-xs:        0.875rem;
-
-  /* Reading copy: prose meant to be read in paragraphs, as distinct from
-     --text-body, which also covers UI (buttons, card titles, nav). The two are
-     the same size on desktop and diverge on mobile — see the block at the
-     bottom of this file. Article bodies, calculator intros, and FAQ answers
-     each hand-rolled their own `@media (max-width: 600px) { font-size:
-     1.125rem }` before this existed, which is why the template page's FAQ
-     answers were the one set that never got the bump. */
-  --text-read:      1rem;
-  /* A standfirst: the paragraph under a hero or section title. */
-  --text-lead:      clamp(1.1875rem, 0.6vw + 1rem, 1.375rem);
-
-  /* Leading. Tighter as type gets larger — a display headline at 1.2 has
-     caverns between its lines, while a label at 1.2 is cramped. */
-  --leading-display: 0.98;
-  --leading-tight:   1.04;
-  --leading-snug:    1.25;
-  --leading-body:    1.5;
-  --leading-normal:  var(--leading-body);
-
-  /* Weight */
-  --weight-light:     300;
-  --weight-normal:    400;
-  --weight-medium:    500;
-  --weight-semibold:  600;
-  --weight-bold:      700;
-  --weight-extrabold: 800;
-
-  /* Tracking. Large type set at default tracking reads loose and generic;
-     pulling it in is most of what separates a display headline from a big
-     paragraph. Small uppercase type needs the opposite treatment. */
-  --tracking-hero:    -0.04em;  /* --text-hero only; 60px+ needs more pull */
-  --tracking-tight:   -0.03em;  /* display */
-  --tracking-snug:    -0.015em;   /* h1–h4, buttons */
-  --tracking-heading: var(--tracking-snug);
-  --tracking-body:    -0.01em;   /* lead paragraphs at 20px+ */
-  --tracking-normal:  0;         /* body at 16px and below */
-  --tracking-caps:    0.06em;    /* eyebrows, uppercase labels */
-  --tracking-wide:    var(--tracking-caps);
-
-  /* ——— Spacing ——— */
-
-  --space-2xs:  0.25rem;   /*  4px */
-  --space-xs:   0.5rem;    /*  8px */
-  --space-sm:   1rem;      /* 16px */
-  --space-md:   1.5rem;    /* 24px */
-  --space-lg:   2.5rem;    /* 40px */
-  --space-xl:   4rem;      /* 64px */
-  --space-2xl:  6rem;      /* 96px */
-
-  --space-section: clamp(3rem, 8vw, 5rem);
-
-  /* Vertical padding of a full-bleed band (.band in global.css). Longer than
-     --space-section on purpose: generous air between chapters is most of what
-     makes the band pages read as calm, and it is what separates one band
-     from the next now that alternating fills do that job instead of rules. */
-  --space-band:    clamp(5rem, 12vw, 10rem);
-
-  /* ——— Layout ——— */
-
-  --max-width:         75rem;     /* 1280px */
-  /* Content width inside a band: narrower than the header's --max-width so
-     grids and section heads sit inside the logo-to-CTA span, not flush with
-     it. */
-  --max-width-content: 75rem;     /* 1152px */
-  --max-width-narrow:  42rem;     /*  672px */
-
-  /* Clearance below the header bar, for sticky rails and for
-     scroll-margin-top on anchor targets. The bar is flush to the viewport
-     top and roughly 4.3rem tall — anything that needs to come to rest below
-     it reads this rather than hardcoding a number that only matched one
-     header treatment. */
-  --header-offset:     4.5rem;
-
-  /* ——— Misc ——— */
-
-  --radius-sm: 0.125rem;  /*  2px */
-  --radius-md: 0.25rem;   /*  4px */
-  /* The two large steps exist for floating surfaces — the header bar and its
-     mobile panel — where the site's usual near-square corners read as a box
-     stuck to the page rather than a card hovering over it. */
-  --radius-lg: 0.875rem;      /* 16px */
-  --radius-xl: 1.25rem;    /* 24px */
-  --radius-full: 999px;
-
-  /* Cards and their media. Every card on the site (article, product, tool)
-     uses --radius-card; --radius-inset (card radius minus --space-xs) is for an inner corner nested inside a card-radius shape, though none currently needs it
-     so the two corners stay concentric (outer radius minus the inset gap).
-     Stages and banners, the largest surfaces, use --radius-xl. */
-  --radius-card:  var(--radius-lg);
-  --radius-inset: calc(var(--radius-lg) - var(--space-xs));
-
-  /* ——— Gradients ———
-
-     Built only from the two brand tints, so every gradient on the site is the
-     same sky/lavender family as the brand button. Text never sits on
-     --gradient-glow or --gradient-media; --gradient-brand carries ink text
-     only (the tints are AA against --color-text and nothing lighter). */
-  --gradient-glow:
-    radial-gradient(60% 70% at 50% 100%, rgba(176, 224, 255, 0.55), transparent 70%),
-    radial-gradient(40% 50% at 12% 20%, rgba(218, 214, 255, 0.55), transparent 70%),
-    radial-gradient(40% 50% at 88% 20%, rgba(176, 224, 255, 0.4), transparent 70%),
-    var(--color-bg-panel);
-  /* Flat fields, not gradients: the owner asked for fewer gradients across
-     the site. The names stay (they are what components reach for), but
-     each is now one solid colour; texture comes from grain and halftone. */
-  --gradient-media: var(--color-bg-panel);
-  --gradient-brand: var(--tint-sky);
-  /* The dark stage behind tool illustrations. */
-  --gradient-ink: var(--color-bg-inverse);
-
-  /* Texture
-
-     Print-like texture for decorative fields, never behind text. --grain is
-     an SVG turbulence tile, laid over a field as a multiply layer (or screen
-     on charcoal) at 15 to 30 percent. --halftone is a dot grid. --paper is
-     the warm ground they sit on.
-
-     --texture-field is the one collage used for every large stage: sky and
-     lavender blocks either side of paper, under a faint halftone. The
-     homepage hero stage and the closing card both use it; add .textured
-     to the element to get the grain on top. */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --halftone: radial-gradient(circle, rgba(41, 41, 41, 0.16) 1px, transparent 1.4px) 0 0 / 7px 7px;
-  --paper: #ECEAE2;
-  --texture-field:
-    var(--halftone),
-    linear-gradient(90deg, var(--tint-sky) 0 26%, transparent 26% 74%, var(--tint-lavender) 74%),
-    var(--paper);
-
-  /* ——— Elevation ——— */
-
-  /* Stacked rather than single-blur: a tight contact shadow for the edge plus
-     a wider ambient one for the lift. One 10px blur at 6% reads as a gray
-     smudge; two layers at 4% read as a surface above another surface. Kept
-     neutral (the ink RGB) so elevation never picks up a hue. */
-  --shadow-rgb: 41, 41, 41;
-
-  --shadow-xs: 0 1px 2px rgba(var(--shadow-rgb), 0.04);
-  --shadow-sm:
-    0 1px 2px rgba(var(--shadow-rgb), 0.04),
-    0 1px 1px rgba(var(--shadow-rgb), 0.03);
-  --shadow-md:
-    0 2px 4px rgba(var(--shadow-rgb), 0.04),
-    0 4px 8px rgba(var(--shadow-rgb), 0.04);
-  --shadow-lg:
-    0 4px 8px rgba(var(--shadow-rgb), 0.04),
-    0 12px 24px rgba(var(--shadow-rgb), 0.06);
-
-  /* ——— Motion ——— */
-
-  /* One easing family, three durations. --ease-out is the workhorse for
-     anything entering or responding to input: fast at the start, long settle,
-     which reads as responsive rather than floaty. Everything using these must
-     still sit behind the prefers-reduced-motion block in global.css. */
-  --duration-fast: 120ms;
-  --duration-base: 200ms;
-  --duration-slow: 320ms;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-/* ——— Mobile type scale ———
-
-   A phone is held further from the eye than the size of its screen suggests,
-   and its text column is roughly a third the width of the desktop one, so the
-   bottom of the scale has to come up to stay comfortable. Article bodies
-   already did this on their own; everything below --text-body did not, which
-   is what left calculators and their labels rendering at desktop sizes inside
-   enlarged body copy — a 15px calculator intro directly under an 18px
-   paragraph making the same point.
-
-   Only the small end moves. --text-body stays at 16px because it also sizes
-   buttons, nav, and card titles, where growing on mobile costs layout rather
-   than buying legibility. The order of the scale is preserved: read (18) >
-   body (16) = small (16) > xs (15). --text-small landing on --text-body is
-   deliberate — at this width the distinction it draws is no longer worth a
-   step, and pushing it past body would invert the ramp. */
-@media (max-width: 600px) {
-  :root {
-    --text-read:  1.125rem;   /* 18px */
-    --text-small: 1rem;       /* 16px */
-    --text-xs:    0.9375rem;  /* 15px */
-  }
+  --color-bg-panel:     var(--color-bg-sunken);
+  --color-bg-tool:      var(--tool-bg);
+  --color-btn:          var(--color-action);
+  --color-btn-hover:    var(--color-action-hover);
+  --tint-sky:           var(--field-sky);
+  --tint-lavender:      var(--field-indigo-tint);
+  --tint-sand:          var(--field-honey-tint);
+  --text-body-lg:       var(--text-lead);
+  --tracking-tight:     var(--tracking-section);
+  --tracking-heading:   var(--tracking-snug);
+  --tracking-caps:      var(--tracking-label);
+  --space-band:         var(--space-section);
+  --radius-sm:          var(--radius-input);
+  --radius-md:          var(--radius-button);
+  --radius-lg:          var(--radius-card);
+  --radius-xl:          var(--radius-panel);
+  --radius-inset:       calc(var(--radius-panel) - var(--space-xs));
+  --shadow-xs:          var(--shadow-rest);
+  --shadow-sm:          var(--shadow-rest);
+  --shadow-md:          var(--shadow-hover);
+  --shadow-lg:          var(--shadow-overlay);
+  --gradient-media:     var(--card-media-bg);
+  --gradient-brand:     var(--color-brand);
+  --gradient-ink:       var(--card-art-bg);
+  --gradient-glow:      var(--color-bg-wash);
+  --grain:              none;
+  --halftone:           none;
+  --paper:              var(--color-bg-sunken);
+  --texture-field:      var(--color-bg-wash);
 }

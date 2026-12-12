@@ -1,0 +1,110 @@
+/* Primitive tokens: raw values with no meaning attached. Components never read
+   these. semantic.css gives them roles and components.css gives the roles to
+   components, so a palette change happens here and nowhere else.
+
+   Contrast ratios in the comments were measured with the WCAG 2 formula. */
+
+:root {
+  /* ——— Neutrals ——— */
+
+  --white:        #FFFFFF;
+  --ink-900:      #222222;   /* body text, 15.91:1 on white */
+
+  /* Navy, the brand's dark: headings, primary buttons, the closing band and
+     the footer. */
+  --navy-900:     #1B2737;   /* 15.09:1 with white */
+  --navy-800:     #283849;   /* 11.99:1 with white, 10.79:1 on cream */
+  --navy-700:     #34485D;
+  --slate-700:    #4B5767;   /* 7.35:1 on white, 5.45:1 at worst on a tint */
+  --slate-600:    #56606E;   /* 6.38:1 on white, 4.73:1 at worst on a tint */
+  --slate-500:    #858F9D;   /* 3.27:1 on white: input edges, not text */
+  --slate-300:    #C3CCD7;   /* 9.30:1 on navy-900 */
+  --slate-400:    #A9B4C2;   /* 7.18:1 on navy-900 */
+  --slate-850:    #3A4A5E;   /* the unlit words of the homepage note, on navy */
+
+  /* Warm paper: the cream hero wash and the sunken surfaces. */
+  --cream-100:    #FBF2E2;
+  --sand-50:      #F7F5F1;
+  --sand-100:     #EFEBE4;
+  --sand-150:     #E6E1D8;
+  --sand-200:     #E2DED6;
+  --sand-250:     #EDEAE4;
+  --sand-300:     #C9C4BA;
+
+  /* ——— Showcase fields ———
+
+     The bold panels behind product imagery. The mockups are a dark laptop, so
+     only light or mid fields carry them; the dark ones are for bands. */
+  --indigo-600:   #4A4A9C;   /* white 7.63:1 */
+  --indigo-100:   #E6E1F7;   /* navy 9.40:1 */
+  --honey-300:    #EFCF86;   /* navy 7.96:1 */
+  --honey-100:    #F3E9C8;   /* navy 9.87:1 */
+  --chartreuse-300: #EDF283; /* navy 10.06:1 */
+  --chartreuse-100: #F5F8CC; /* navy 10.95:1 */
+  --sky-300:      #B0E0FF;   /* navy 8.53:1 */
+  --sky-350:      #9BD6FF;
+  --sky-100:      #DDF0FD;   /* navy 10.25:1 */
+  --forest-700:   #1F6B36;   /* white 6.53:1 */
+  --forest-900:   #24432F;   /* white 10.94:1 */
+  --forest-200:   #B7CDBD;   /* 6.50:1 on forest-900 */
+  --forest-100:   #D6E9DA;   /* navy 9.43:1 */
+  --oxblood-900:  #2A0808;
+  --oxblood-300:  #EDB3A4;   /* clay, navy 6.61:1 (navy text only) */
+  --oxblood-100:  #F0D9D3;   /* navy 8.89:1 */
+
+  /* ——— Signal colours (calculators and assessments only) ——— */
+
+  --green-700:    #1E6845;   /* 6.73:1 on white, 5.76:1 on sand-100 */
+  --green-100:    #E3F2EA;
+  --orange-500:   #D9692B;   /* a fill, 3.50:1 on white */
+  --orange-700:   #A8430E;   /* text, 6.04:1 on white */
+  --orange-100:   #FBE3CF;
+  --red-700:      #B03A2E;   /* 6.02:1 on white */
+  --red-100:      #F8E1DE;
+  --blue-700:     #1E5FBF;   /* 6.10:1 on white */
+  --blue-100:     #E8F0FC;
+  --rose-700:     #B8336A;   /* 5.65:1 on white */
+  --slate-650:    #56637A;   /* 6.07:1 on white */
+
+  /* ——— Type ——— */
+
+  --family-geist:      "Geist", "Geist Fallback", system-ui, -apple-system, sans-serif;
+  --family-geist-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --family-aspekta:    "Aspekta Variable", system-ui, -apple-system, sans-serif;
+
+  /* ——— Spacing: a 4px base ——— */
+
+  --space-1:  0.25rem;   /*   4px */
+  --space-2:  0.5rem;    /*   8px */
+  --space-3:  0.75rem;   /*  12px */
+  --space-4:  1rem;      /*  16px */
+  --space-5:  1.5rem;    /*  24px */
+  --space-6:  2rem;      /*  32px */
+  --space-7:  3rem;      /*  48px */
+  --space-8:  4rem;      /*  64px */
+  --space-9:  6rem;      /*  96px */
+  --space-10: 8rem;      /* 128px */
+
+  /* ——— Radius ——— */
+
+  --radius-8:   0.5rem;
+  --radius-12:  0.75rem;
+  --radius-16:  1rem;
+  --radius-24:  1.5rem;
+  --radius-pill: 999px;
+
+  /* ——— Elevation ——— */
+
+  /* Navy-tinted rather than grey, so a lifted card picks up the brand's
+     coolness instead of a smudge. */
+  --shadow-rgb: 27, 39, 55;
+
+  /* ——— Motion ——— */
+
+  --ms-150: 150ms;
+  --ms-250: 250ms;
+  --ms-500: 500ms;
+  --curve-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --curve-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --curve-in:     cubic-bezier(0.4, 0, 1, 1);
+}

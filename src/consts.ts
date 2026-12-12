@@ -69,3 +69,18 @@ export const CONTACT_EMAIL = 'simplysheetdesign@gmail.com';
 // Shown as "Last updated" on /privacy/ and /terms/. Bump it whenever either
 // page's substance changes.
 export const LEGAL_UPDATED = new Date('2026-10-15');
+
+// Each product's showcase colours, named after the fields in
+// src/styles/tokens/components.css ([data-showcase="..."]). `panel` is the bold
+// field behind the product on the homepage carousel and its own page hero;
+// `tint` is the quiet version behind its card in a grid. Every mockup is a dark
+// laptop, so a panel has to be light or mid: the deep oxblood and forest fields
+// swallow its edges. A slug missing here falls back to the sunken surface.
+export const PRODUCT_FIELDS: Record<string, { panel: string; tint: string }> = {
+	'budget-spreadsheet': { panel: 'honey', tint: 'honey-tint' },
+	'couples-budget-spreadsheet': { panel: 'indigo', tint: 'indigo-tint' },
+	'debt-payoff-tracker': { panel: 'clay', tint: 'oxblood-tint' },
+	'savings-goals-tracker': { panel: 'chartreuse', tint: 'chartreuse-tint' },
+	'net-worth-tracker': { panel: 'sky', tint: 'sky-tint' },
+	'credit-card-tracker': { panel: 'forest', tint: 'forest-tint' },
+};

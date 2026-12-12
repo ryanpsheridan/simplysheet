@@ -1,0 +1,135 @@
+/* Component tokens: the knobs each shared component reads. They point at
+   semantic roles, so a component can be retuned (a taller button, a softer
+   card shadow) without touching the palette, and the palette can change
+   without touching a component. */
+
+:root {
+  /* ——— Focus ——— */
+
+  --focus-ring-width:  2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-color:  var(--color-focus);
+
+  /* ——— Button ——— */
+
+  --btn-radius:      var(--radius-button);
+  --btn-weight:      var(--weight-medium);
+  --btn-height-sm:   2.25rem;    /* 36 */
+  --btn-height-md:   2.75rem;    /* 44 */
+  --btn-height-lg:   3.25rem;    /* 52 */
+  --btn-pad-sm:      var(--space-4);
+  --btn-pad-md:      var(--space-5);
+  --btn-pad-lg:      1.75rem;
+  --btn-size-sm:     var(--text-small);
+  --btn-size-md:     0.9375rem;
+  --btn-size-lg:     var(--text-body);
+  --btn-transition:
+    background-color var(--duration-fast) var(--ease-in),
+    border-color var(--duration-fast) var(--ease-in),
+    color var(--duration-fast) var(--ease-in),
+    box-shadow var(--duration-fast) var(--ease-in),
+    transform var(--duration-fast) var(--ease-in);
+
+  --btn-primary-bg:        var(--color-action);
+  --btn-primary-bg-hover:  var(--color-action-hover);
+  --btn-primary-fg:        var(--color-on-action);
+  --btn-secondary-border:  var(--color-action);
+  --btn-secondary-fg:      var(--color-action);
+  --btn-secondary-bg-hover: var(--color-bg-emphasis);
+  --btn-inverse-bg:        var(--color-on-inverse);
+  --btn-inverse-bg-hover:  var(--color-on-inverse-hover);
+  --btn-inverse-fg:        var(--color-text-heading);
+
+  /* ——— Icon button ——— */
+
+  --icon-btn-size:  2.75rem;   /* 44 */
+  --icon-btn-ring:  inset 0 0 0 1px var(--color-border);
+  --icon-btn-ring-hover: inset 0 0 0 1px var(--color-border-strong);
+
+  /* ——— Chips: badge, tag, pill toggle ——— */
+
+  --chip-radius:   var(--radius-chip);
+  --chip-bg:       var(--color-bg-emphasis);
+  --chip-fg:       var(--color-text);
+  --chip-size:     0.8125rem;
+  --chip-pad:      0.25rem 0.625rem;
+
+  /* ——— Inputs ——— */
+
+  --input-height:       2.75rem;   /* 44, 48 on a phone */
+  --input-radius:       var(--radius-input);
+  --input-bg:           var(--color-bg-surface);
+  --input-border:       var(--color-border-control);
+  --input-border-hover: var(--color-text-secondary);
+  --input-border-focus: var(--color-focus);
+
+  /* ——— Card ——— */
+
+  --card-bg:           var(--color-bg-surface);
+  --card-border:       var(--color-border-hairline);
+  --card-radius:       var(--radius-card);
+  --card-shadow:       var(--shadow-rest);
+  --card-shadow-hover: var(--shadow-hover);
+  --card-lift:         -4px;
+  --card-media-scale:  1.03;
+  --card-media-bg:     var(--color-bg-sunken);
+  --card-pad:          var(--space-5);
+  /* The stage behind a tool's white line art. */
+  --card-art-bg:       var(--color-bg-inverse);
+
+  /* ——— Sections ——— */
+
+  --section-pad: var(--space-section);
+
+  /* ——— Header and footer ——— */
+
+  --header-bg:          rgba(255, 255, 255, 0);
+  --header-bg-scrolled: rgba(255, 255, 255, 0.92);
+  --header-border:      var(--color-border-hairline);
+  --footer-bg:          var(--color-bg-inverse);
+
+  /* ——— Tool frame ——— */
+
+  --tool-bg:            var(--color-bg-sunken);
+  --tool-radius:        var(--radius-panel);
+  --tool-pad:           clamp(1.25rem, 3vw, 2.5rem);
+  --tool-result-bg:     var(--color-bg-surface);
+  --tool-result-shadow: var(--shadow-rest);
+
+  /* ——— Showcase carousel ——— */
+
+  --showcase-radius:     var(--radius-panel);
+  --showcase-peek-scale: 0.92;
+
+  /* ——— Table of contents ——— */
+
+  --toc-active:  var(--color-text-heading);
+}
+
+/* Showcase fields. A product, a step or a panel names its field with
+   data-showcase="<name>", and every component inside reads --showcase-bg for
+   the fill and --showcase-on for text on it. The product to field map lives
+   in PRODUCT_FIELDS in src/consts.ts. */
+[data-showcase] {
+  --showcase-bg: var(--color-bg-sunken);
+  --showcase-on: var(--color-text-heading);
+}
+[data-showcase="honey"]       { --showcase-bg: var(--field-honey); }
+[data-showcase="honey-tint"]  { --showcase-bg: var(--field-honey-tint); }
+[data-showcase="chartreuse"]  { --showcase-bg: var(--field-chartreuse); }
+[data-showcase="chartreuse-tint"] { --showcase-bg: var(--field-chartreuse-tint); }
+[data-showcase="sky"]         { --showcase-bg: var(--field-sky); }
+[data-showcase="sky-tint"]    { --showcase-bg: var(--field-sky-tint); }
+[data-showcase="clay"]        { --showcase-bg: var(--field-clay); }
+[data-showcase="indigo-tint"] { --showcase-bg: var(--field-indigo-tint); }
+[data-showcase="forest-tint"] { --showcase-bg: var(--field-forest-tint); }
+[data-showcase="oxblood-tint"] { --showcase-bg: var(--field-oxblood-tint); }
+[data-showcase="indigo"]      { --showcase-bg: var(--field-indigo); --showcase-on: var(--color-on-inverse); }
+[data-showcase="forest"]      { --showcase-bg: var(--field-forest); --showcase-on: var(--color-on-inverse); }
+[data-showcase="oxblood"]     { --showcase-bg: var(--field-oxblood); --showcase-on: var(--color-on-inverse); }
+
+@media (max-width: 600px) {
+  :root {
+    --input-height: 3rem;
+  }
+}

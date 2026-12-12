@@ -34,10 +34,8 @@ body {
 	color: var(--color-text);
 	background: var(--color-bg);
 	-webkit-font-smoothing: antialiased;
-	/* Inter's opsz axis moves to its tighter display cut at large sizes on
-	   its own. cv11 is the single-storey a; ss03 rounds the quotes. */
-	font-optical-sizing: auto;
-	font-feature-settings: "cv11", "ss03";
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
 	overflow-x: hidden;
 }
 

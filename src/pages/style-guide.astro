@@ -22,12 +22,26 @@ import photoCredits from '../data/article-photos.json';
 // tokens.css at build time for the same reason: the hex under each swatch
 // used to be a hand-typed string, and three of them had gone stale.
 
-const tokensCss = readFileSync(path.resolve('src/styles/tokens.css'), 'utf8');
-// Comments are stripped first: one names --color-bg-emphasis in prose, and
-// the lookup matched there, so the swatch printed the comment as its value.
-const rootBlock = tokensCss.slice(0, tokensCss.indexOf('@media')).replace(/\/\*[\s\S]*?\*\//g, '');
-const tokenValue = (name: string) =>
-	rootBlock.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1].trim().replace(/\s+/g, ' ') ?? '';
+// The tokens live in three tiers (src/styles/tokens/), with tokens.css as the
+// entry file that imports them. Each file's :root block is read (media blocks
+// and comments dropped: a comment once named a token in prose and the lookup
+// printed the comment as its value), and a value that points at another token
+// is followed down to the raw value, so a swatch shows the hex it paints.
+const tokenSources = ['tokens/primitives.css', 'tokens/semantic.css', 'tokens/components.css', 'tokens.css']
+	.map((f) => readFileSync(path.resolve('src/styles', f), 'utf8'))
+	.map((css) => css.replace(/\/\*[\s\S]*?\*\//g, '').split('@media')[0])
+	.join('\n');
+const rawToken = (name: string) =>
+	tokenSources.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1].trim().replace(/\s+/g, ' ') ?? '';
+const tokenValue = (name: string): string => {
+	let value = rawToken(name);
+	for (let i = 0; i < 6; i++) {
+		const ref = value.match(/^var\((--[\w-]+)\)$/);
+		if (!ref) break;
+		value = rawToken(ref[1]);
+	}
+	return value;
+};
 
 const colorTokens = [
 	['--color-text', 'Text'],

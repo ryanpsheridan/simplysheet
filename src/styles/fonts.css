@@ -2,24 +2,62 @@
  * page, so the browser discovers the font file while parsing the HTML rather
  * than after a blocking round trip to a third-party stylesheet.
  *
- * Inter Variable (opsz + wght). OFL 1.1, The Inter Project Authors.
- * https://github.com/rsms/inter. Licence shipped alongside at
- * /fonts/Inter-OFL-LICENSE.txt. Mirrored from @fontsource-variable/inter
- * (latin, opsz file). Every text role on the site (`--font-sans`,
- * `--font-heading`, `--font-body`); the opsz axis switches to Inter Display's
- * tighter cut at large sizes on its own (font-optical-sizing: auto on body),
- * so one file covers body and display. Preloaded in BaseHead.astro.
+ * Geist and Geist Mono (variable, wght 100 to 900). OFL 1.1, Vercel.
+ * https://github.com/vercel/geist-font. Licence shipped alongside at
+ * /fonts/Geist-OFL-LICENSE.txt. Mirrored from @fontsource-variable/geist and
+ * @fontsource-variable/geist-mono (latin files). Geist backs every text role
+ * (`--font-sans`, `--font-heading`, `--font-body`) and is preloaded in
+ * BaseHead.astro. Geist Mono (`--font-mono`) is only for calculator result
+ * figures and stat numbers, so it is not preloaded.
+ *
+ * Each face has a metric-matched local fallback, so the swap from the system
+ * face to the webfont moves no line. The overrides were computed from the
+ * font files: Geist has 1000 units per em, ascent 1005, descent 295, no line
+ * gap, and an average lowercase-weighted advance of 473 units against Arial's
+ * 447. size-adjust scales Arial to Geist's width (105.85%), and the ascent
+ * and descent overrides are Geist's metrics divided by that scale. Geist Mono
+ * is 600 units wide, the same as Courier and Liberation Mono, so it needs no
+ * size adjustment.
+ *
+ * Inter Variable is no longer used by the site's CSS. Its file and licence
+ * stay in /fonts/ because scripts/pins/make_pin.py renders pin images with it.
  *
  * Aspekta Variable. OFL 1.1, Ivo Dolenc. https://github.com/ivodolenc/aspekta
  * Licence shipped alongside at /fonts/Aspekta-OFL-LICENSE.txt. Kept only for
  * the site wordmark (`--font-logo`). */
 
 @font-face {
-  font-family: 'Inter Variable';
+  font-family: 'Geist';
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url('/fonts/InterVF.woff2') format('woff2');
+  src: url('/fonts/GeistVF.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 105.85%;
+  ascent-override: 94.94%;
+  descent-override: 27.87%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/GeistMonoVF.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Geist Mono Fallback';
+  src: local('Courier New'), local('CourierNewPSMT'), local('Liberation Mono'), local('Menlo');
+  size-adjust: 100%;
+  ascent-override: 100.5%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
 }
 
 @font-face {

@@ -1,0 +1,223 @@
+/* Semantic tokens: roles. Components read these (and components.css), never a
+   primitive. Each role says what a value is for, so the same navy can be a
+   heading colour and a button fill without the two being coupled by accident.
+
+   Every text role clears WCAG AA (4.5:1) on every surface it can sit on: the
+   page, the sunken and emphasis surfaces, the cream wash, and the light
+   showcase tints. Check a new text colour against all of them. */
+
+:root {
+  /* ——— Text ——— */
+
+  --color-text:           var(--ink-900);    /* 15.91:1 on white */
+  --color-text-heading:   var(--navy-800);   /* 10.79:1 on cream */
+  --color-text-secondary: var(--slate-700);  /* 5.45:1 at worst */
+  --color-text-muted:     var(--slate-600);  /* 4.73:1 at worst */
+  --color-link:           var(--navy-800);
+  --color-link-hover:     var(--navy-900);
+
+  /* ——— Surfaces ———
+
+     A layering vocabulary. `bg` is the page and `surface` a card on it.
+     `sunken` recesses a band or a tool below the page; `emphasis` is the next
+     step down (chips, soft buttons). `wash` is the cream behind a hero. */
+  --color-bg:             var(--white);
+  --color-bg-surface:     var(--white);
+  --color-bg-sunken:      var(--sand-50);
+  --color-bg-emphasis:    var(--sand-100);
+  --color-bg-emphasis-hover: var(--sand-150);
+  --color-bg-wash:        var(--cream-100);
+  --color-bg-inverse:     var(--navy-900);
+
+  /* Text on the navy fields: body 15.09:1, secondary 9.30:1, muted 7.18:1. */
+  --color-on-inverse:           var(--white);
+  --color-on-inverse-secondary: var(--slate-300);
+  --color-on-inverse-muted:     var(--slate-400);
+  --color-on-inverse-hover:     #EEF1F5;
+  --color-inverse-rule:         rgba(255, 255, 255, 0.14);
+  /* Not a text role: the unlit words of the homepage's scroll-lit note. */
+  --color-on-inverse-dim:       var(--slate-850);
+
+  /* Forest: the second dark field. White 10.94:1, secondary 6.50:1. */
+  --color-forest:               var(--forest-900);
+  --color-on-forest-secondary:  var(--forest-200);
+
+  /* ——— Borders ——— */
+
+  --color-border-hairline: var(--sand-250);
+  --color-border:          var(--sand-200);
+  --color-border-strong:   var(--sand-300);
+  /* The edge of a control that has to be found (an input, a select), 3.27:1
+     on white, which clears the 3:1 that WCAG asks of a component boundary. */
+  --color-border-control:  var(--slate-500);
+
+  /* ——— Action ——— */
+
+  --color-action:          var(--navy-800);
+  --color-action-hover:    var(--navy-900);
+  --color-on-action:       var(--white);
+  --color-focus:           var(--navy-800);
+
+  /* The brand field: sky, a fill behind navy text, never text itself. */
+  --color-brand:          var(--sky-300);
+  --color-brand-hover:    var(--sky-350);
+  --color-brand-contrast: var(--navy-800);
+
+  /* ——— Showcase fields ———
+
+     Bold panels carry navy text only (the clay is 4.05:1 with secondary
+     text), except indigo, forest and oxblood, which carry white. */
+
+  --field-indigo:      var(--indigo-600);
+  --field-indigo-tint: var(--indigo-100);
+  --field-honey:       var(--honey-300);
+  --field-honey-tint:  var(--honey-100);
+  --field-chartreuse:  var(--chartreuse-300);
+  --field-chartreuse-tint: var(--chartreuse-100);
+  --field-sky:         var(--sky-300);
+  --field-sky-tint:    var(--sky-100);
+  --field-clay:        var(--oxblood-300);
+  --field-forest:      var(--forest-700);
+  --field-forest-tint: var(--forest-100);
+  --field-oxblood:     var(--oxblood-900);
+  --field-oxblood-tint: var(--oxblood-100);
+
+  /* ——— Signal colours ———
+
+     Calculators and assessments only, and never to rank two equally valid
+     choices. Positive is favourable, caution is flexible, critical needs
+     attention, info is neutral. The -strong steps are the text versions. */
+  --color-accent-positive:       var(--green-700);
+  --color-accent-positive-bg:    var(--green-100);
+  --color-accent-caution:        var(--orange-500);
+  --color-accent-caution-strong: var(--orange-700);
+  --color-accent-caution-bg:     var(--orange-100);
+  --color-accent-critical:       var(--red-700);
+  --color-accent-critical-bg:    var(--red-100);
+  --color-accent-info:           var(--blue-700);
+  --color-accent-info-bg:        var(--blue-100);
+
+  /* Identity colours: they tell two things apart and rank neither. */
+  --color-split-you:      var(--color-accent-info);
+  --color-split-partner:  var(--rose-700);
+  --color-debt-avalanche: var(--color-accent-info);
+  --color-debt-snowball:  var(--slate-650);
+
+  /* ——— Type ——— */
+
+  --font-sans:    var(--family-geist);
+  --font-heading: var(--font-sans);
+  --font-body:    var(--font-sans);
+  --font-mono:    var(--family-geist-mono);
+  /* The "Simply Sheets" wordmark only: .site-logo and .footer-logo-link. */
+  --font-logo:    var(--family-aspekta);
+
+  /* Mobile first: each clamp lands on the small size at a 390px screen and
+     the large one at 1440px. */
+  --text-hero:    clamp(2.25rem, 1.786rem + 1.905vw, 3.5rem);    /* 36 to 56 */
+  --text-display: clamp(2rem, 1.629rem + 1.524vw, 3rem);         /* 32 to 48 */
+  --text-section: clamp(1.75rem, 1.379rem + 1.524vw, 2.75rem);   /* 28 to 44 */
+  --text-h1:      clamp(2rem, 1.7rem + 1.2vw, 2.75rem);          /* 32 to 44 */
+  --text-h2:      clamp(1.5rem, 1.407rem + 0.381vw, 1.75rem);    /* 24 to 28 */
+  --text-h3:      clamp(1.125rem, 1.079rem + 0.19vw, 1.25rem);   /* 18 to 20 */
+  --text-h4:      1.0625rem;                                      /* 17 */
+  --text-lead:    clamp(1.125rem, 1.079rem + 0.19vw, 1.25rem);   /* 18 to 20 */
+  --text-body:    1rem;
+  /* Reading copy: prose meant to be read in paragraphs. It steps up on a
+     phone (the block at the bottom of this file); --text-body, which also
+     sizes buttons, nav and card titles, does not. */
+  --text-read:    1.0625rem;   /* 17px, 18px on a phone */
+  --text-small:   0.875rem;    /* 14px, 15px on a phone */
+  --text-xs:      0.8125rem;   /* 13px, 14px on a phone */
+  --text-label:   0.875rem;
+
+  --leading-display: 1.1;
+  --leading-tight:   1.15;
+  --leading-snug:    1.25;
+  --leading-body:    1.6;
+  --leading-prose:   1.7;
+  --leading-normal:  var(--leading-body);
+
+  /* Headings stop at 500. A heading that needs more presence gets bigger or
+     tighter, never bolder. */
+  --weight-normal:   400;
+  --weight-medium:   500;
+  --weight-semibold: 600;   /* labels only */
+  --weight-bold:     700;
+
+  --tracking-hero:    -0.03em;
+  --tracking-display: -0.025em;
+  --tracking-section: -0.02em;
+  --tracking-snug:    -0.01em;
+  --tracking-normal:  0;
+  --tracking-xs:      0.005em;
+  --tracking-label:   0.035em;   /* 0.5px at 14px; sentence case, never caps */
+
+  /* ——— Space ——— */
+
+  --space-2xs: var(--space-1);   /*  4 */
+  --space-xs:  var(--space-2);   /*  8 */
+  --space-sm:  var(--space-4);   /* 16 */
+  --space-md:  var(--space-5);   /* 24 */
+  --space-lg:  var(--space-6);   /* 32 */
+  --space-xl:  var(--space-8);   /* 64 */
+  --space-2xl: var(--space-9);   /* 96 */
+  --space-3xl: var(--space-10);  /* 128 */
+  /* A section's vertical padding. */
+  --space-section: clamp(4rem, 10vw, 8rem);
+
+  /* ——— Layout ——— */
+
+  --max-width:         75rem;
+  --max-width-content: 75rem;
+  --max-width-narrow:  42rem;
+  --gutter-page:       clamp(1rem, 4vw, 2.5rem);
+  /* Clearance below the sticky header, for sticky rails and
+     scroll-margin-top on anchor targets. */
+  --header-offset:     4.5rem;
+
+  /* ——— Radius ——— */
+
+  --radius-input:  var(--radius-8);
+  --radius-chip:   var(--radius-8);
+  --radius-button: var(--radius-12);
+  --radius-card:   var(--radius-16);
+  --radius-panel:  var(--radius-24);
+  --radius-full:   var(--radius-pill);
+
+  /* ——— Elevation ——— */
+
+  --shadow-rest:
+    0 1px 2px rgba(var(--shadow-rgb), 0.05),
+    0 1px 3px rgba(var(--shadow-rgb), 0.04);
+  --shadow-hover:
+    0 2px 6px rgba(var(--shadow-rgb), 0.05),
+    0 12px 28px rgba(var(--shadow-rgb), 0.10);
+  --shadow-overlay:
+    0 4px 12px rgba(var(--shadow-rgb), 0.08),
+    0 24px 56px rgba(var(--shadow-rgb), 0.16);
+
+  /* ——— Motion ——— */
+
+  --duration-fast: var(--ms-150);
+  --duration-base: var(--ms-250);
+  --duration-slow: var(--ms-500);
+  --ease-out:    var(--curve-out);
+  --ease-in-out: var(--curve-in-out);
+  --ease-in:     var(--curve-in);
+}
+
+/* ——— Mobile type ———
+
+   A phone is held further from the eye than its screen size suggests, and its
+   column is a third the width, so the reading and small ends of the scale come
+   up. --text-body stays at 16px: it sizes buttons, nav and card titles, where
+   growing costs layout. The ramp stays in order: read (18) > body (16) >
+   small (15) > xs (14). */
+@media (max-width: 600px) {
+  :root {
+    --text-read:  1.125rem;   /* 18px */
+    --text-small: 0.9375rem;  /* 15px */
+    --text-xs:    0.875rem;   /* 14px */
+  }
+}
