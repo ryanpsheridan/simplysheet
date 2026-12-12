@@ -193,7 +193,7 @@ const recommendedSlugs = (uniqueProductIds.length >= 2 ? uniqueProductIds : ['bu
 			</div>
 
 			{related.length > 0 && (
-				<aside class="related content-block" aria-labelledby="related-heading">
+				<aside class="related content-block" aria-labelledby="related-heading" data-reveal>
 					<h2 id="related-heading" class="content-block-title">Related articles</h2>
 					<div class="card-list">
 						{related.map((r) => (
@@ -205,7 +205,7 @@ const recommendedSlugs = (uniqueProductIds.length >= 2 ? uniqueProductIds : ['bu
 
 			{faq && faq.length > 0 && <Faq items={faq} class="content-block" />}
 
-			<section class="recommended-products content-block" aria-label="Recommended spreadsheets">
+			<section class="recommended-products content-block" aria-label="Recommended spreadsheets" data-reveal>
 				{recommendedSlugs.map((slug) => (
 					<ProductPromo slug={slug} variant="row" />
 				))}

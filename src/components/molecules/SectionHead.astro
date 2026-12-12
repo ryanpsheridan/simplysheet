@@ -13,6 +13,8 @@
 //   size   section (--text-section, default) | display (--text-display, for
 //          the one or two sections on a page that open big)
 //   kicker an optional plain label above the title ("Free tools")
+//   reveal fade up as it scrolls into view (src/scripts/motion.ts). Only for
+//          a head below the first viewport.
 interface Props {
 	title: string;
 	desc?: string;
@@ -25,14 +27,15 @@ interface Props {
 	kicker?: string;
 	id?: string;
 	level?: 'h1' | 'h2';
+	reveal?: boolean;
 }
 
-const { title, desc, href, linkLabel, cta, align = 'center', size = 'section', kicker, id, level = 'h2' } = Astro.props;
+const { title, desc, href, linkLabel, cta, align = 'center', size = 'section', kicker, id, level = 'h2', reveal = false } = Astro.props;
 const Title = level;
 const hasFoot = Boolean(desc || href);
 ---
 
-<header class:list={['section-head', `section-head--${align}`, `section-head--${size}`]}>
+<header class:list={['section-head', `section-head--${align}`, `section-head--${size}`]} data-reveal={reveal ? '' : undefined}>
 	{kicker && <p class="kicker">{kicker}</p>}
 	<Title id={id} class="section-title">{title}</Title>
 	{hasFoot && (

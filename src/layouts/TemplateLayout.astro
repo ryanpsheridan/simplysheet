@@ -254,7 +254,7 @@ function featureIcon(text: string): string {
 						{features.length > 0 && (
 							<div class="detail-row">
 								<h2>What's included</h2>
-								<ul class="features-list">
+								<ul class="features-list" data-reveal-stagger>
 									{features.map((f: string) => (
 										<li>
 											<span class="feature-icon">
@@ -306,7 +306,7 @@ function featureIcon(text: string): string {
 			{bundles && bundles.length > 0 && (
 				<section class="product-bundles">
 					<h2>Save with a bundle</h2>
-					<div class="card-grid card-grid--2">
+					<div class="card-grid card-grid--2" data-reveal-stagger>
 						{bundles.map((b: { name: string; darkUrl: string; lightUrl: string; image?: string }) => (
 							<ProductCard
 								href={withEtsyTracking(b.darkUrl)}
@@ -405,7 +405,7 @@ function featureIcon(text: string): string {
 			)}
 
 			{otherTemplates.length > 0 && (
-				<section class="other-templates">
+				<section class="other-templates" data-reveal>
 					<h2 class="content-block-title">More spreadsheets</h2>
 					<ProductGrid templates={otherTemplates} ctaPrefix="template_more_spreadsheets_card" />
 				</section>

@@ -165,7 +165,7 @@ import FactRow from '../components/molecules/FactRow.astro';
 	    as one forest band. */}
 	<section class="band band--forest proof" aria-labelledby="proof-heading">
 		<div class="band-inner">
-			<div class="proof-intro">
+			<div class="proof-intro" data-reveal>
 				<h2 id="proof-heading" class="proof-title">Budget spreadsheets that actually get used.</h2>
 				<ul class="proof-points">
 					<FactRow>
@@ -185,7 +185,7 @@ import FactRow from '../components/molecules/FactRow.astro';
 			{reviews.length > 0 && (
 				<div class="proof-reviews">
 					<h3 class="reviews-title">From buyers on Etsy</h3>
-					<ul class="reviews-list">
+					<ul class="reviews-list" data-reveal-stagger>
 						{reviews.map((r) => (
 							<ReviewCard
 								as="li"
@@ -207,6 +207,7 @@ import FactRow from '../components/molecules/FactRow.astro';
 		<div class="band-inner">
 			<SectionHead
 				id="spreadsheets-heading"
+				reveal
 				title="Spreadsheets built for one job each"
 				desc="A budget, a debt tracker, a savings tracker, and more: six templates, each built for one money job."
 				href="/spreadsheets/"
@@ -222,11 +223,12 @@ import FactRow from '../components/molecules/FactRow.astro';
 		<div class="band-inner">
 			<SectionHead
 				id="steps-heading"
+				reveal
 				align="center"
 				title="Set up in an afternoon. Keep it for years."
 				desc="You don't link a bank or learn an app. You get a spreadsheet you own that does the math for you."
 			/>
-			<ol class="steps">
+			<ol class="steps" data-reveal-stagger>
 				{steps.map((step, i) => (
 					<StepItem label={step.label} title={step.title} desc={step.desc} field={['sky', 'indigo-tint', 'honey'][i]} />
 				))}
@@ -239,13 +241,14 @@ import FactRow from '../components/molecules/FactRow.astro';
 		<div class="band-inner">
 			<SectionHead
 				id="tools-heading"
+				reveal
 				title="The math you keep putting off, done in a minute"
 				desc="Free calculators and quick assessments that run in your browser."
 				href="/tools/"
 				linkLabel={`All ${TOOLS.length} tools`}
 				cta="index_tools_view_all"
 			/>
-			<div class="card-grid phone-trim">
+			<div class="card-grid phone-trim" data-reveal-stagger>
 				{tools.map((tool) => (
 					<ToolCard tool={tool} cta={tool === featuredTool ? `index_tools_featured:${toolId(tool)}` : `index_tools_item:${toolId(tool)}`} />
 				))}
@@ -255,7 +258,7 @@ import FactRow from '../components/molecules/FactRow.astro';
 
 	{/* Quiz: a sky panel, a big line, and a preview of question one */}
 	<section class="band quiz-band" aria-labelledby="quiz-heading">
-		<div class="quiz-inner">
+		<div class="quiz-inner" data-reveal>
 			<div class="quiz-copy">
 				<p class="kicker">Budgeting style quiz</p>
 				<h2 id="quiz-heading" class="quiz-title">Not sure where to start?</h2>
@@ -297,7 +300,7 @@ import FactRow from '../components/molecules/FactRow.astro';
 
 	{/* Closing: a contained navy panel */}
 	<section class="band closing" aria-labelledby="closing-heading">
-		<div class="closing-card">
+		<div class="closing-card" data-reveal>
 			<h2 id="closing-heading" class="closing-title">A budget you own, for good.</h2>
 			<p class="closing-desc">Pay once and keep it. Every template works in Google Sheets and Excel, in a dark or light theme.</p>
 			<div class="closing-actions">

@@ -16,12 +16,18 @@ const { title, description, noindex } = Astro.props;
 <html lang="en">
 	<head>
 		<BaseHead title={title} description={description} noindex={noindex} />
+		<!-- Marks that scripts run, so the scroll-reveal starting state (base.css)
+		     only ever hides content a script is there to show again. -->
+		<script is:inline>document.documentElement.classList.add('js');</script>
 	</head>
 	<body>
 		<a href="#main-content" class="skip-link">Skip to content</a>
 		<Header />
 		<slot />
 		<Footer />
+		<script>
+			import '../scripts/motion';
+		</script>
 		<script>
 			// Smooth scroll is a motion effect, so honour the OS-level request
 			// for less of it. Lenis has no built-in reduced-motion handling, and

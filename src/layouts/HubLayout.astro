@@ -134,8 +134,8 @@ const breadcrumbSchema = {
 
 		<section class="band" aria-labelledby="hub-articles-heading">
 			<div class="band-inner">
-				<SectionHead id="hub-articles-heading" title={p.articlesTitle} desc={p.articlesDesc} href="/articles/" linkLabel="All articles" cta={`hub_all_articles:${p.hub}`} />
-				<div class="card-grid">
+				<SectionHead id="hub-articles-heading" reveal title={p.articlesTitle} desc={p.articlesDesc} href="/articles/" linkLabel="All articles" cta={`hub_all_articles:${p.hub}`} />
+				<div class="card-grid" data-reveal-stagger>
 					{articles.map((article) => <ArticleCard article={article} cta={`hub_article_card:${p.hub}:${article.id}`} />)}
 				</div>
 			</div>

@@ -11,6 +11,33 @@
 
 /* Every transition and animation in the codebase is gated behind this,
    including anything added later. New motion must not bypass it. */
+/* ——— Scroll reveal ———
+   src/scripts/motion.ts adds .is-revealed as a [data-reveal] element, or each
+   child of a [data-reveal-stagger] container, comes into view. Hidden only
+   under .js (set by an inline script in the head) and only when motion is
+   welcome, so no visitor is ever left with invisible content. The reveal is
+   an animation with backwards fill rather than a transition: it leaves no
+   transition or transform behind, so a card's own hover lift is untouched
+   once it has arrived. */
+@keyframes reveal-up {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.js [data-reveal]:not(.is-revealed),
+	.js [data-reveal-stagger] > :not(.is-revealed) {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+	.js [data-reveal].is-revealed,
+	.js [data-reveal-stagger] > .is-revealed {
+		animation: reveal-up var(--duration-slow) var(--ease-out) backwards;
+		animation-delay: var(--reveal-delay, 0ms);
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;

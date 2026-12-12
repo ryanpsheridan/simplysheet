@@ -150,7 +150,7 @@ const breadcrumbSchema = {
 
 					<Faq items={faq} html class="content-block" />
 
-					<section class="content-block" id="more-tools" aria-labelledby="more-tools-heading">
+					<section class="content-block" id="more-tools" aria-labelledby="more-tools-heading" data-reveal>
 						<h2 id="more-tools-heading" class="content-block-title">More free tools</h2>
 						<div class="more-tools-list">
 							{relatedTools.map((tool) => (
@@ -161,7 +161,7 @@ const breadcrumbSchema = {
 					</section>
 
 					{related.length > 0 && (
-						<aside class="content-block" id="related-articles" aria-labelledby="related-articles-heading">
+						<aside class="content-block" id="related-articles" aria-labelledby="related-articles-heading" data-reveal>
 							<h2 id="related-articles-heading" class="content-block-title">Related articles</h2>
 							<div class="card-list">
 								{related.map((r) => (
@@ -171,7 +171,7 @@ const breadcrumbSchema = {
 						</aside>
 					)}
 
-					<section class="content-block" aria-label="Recommended spreadsheet">
+					<section class="content-block" aria-label="Recommended spreadsheet" data-reveal>
 						<ProductPromo slug={productSlug} variant="interstitial" label={productLabel} />
 					</section>
 				</article>
