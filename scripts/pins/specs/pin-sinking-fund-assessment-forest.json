@@ -1,0 +1,19 @@
+{
+ "slug": "pin-sinking-fund-assessment-forest",
+ "layout": "calc",
+ "theme": "forest",
+ "headline": "Is this a sinking fund expense?",
+ "lede": "Predictable, occasional costs can be saved for a little at a time.",
+ "card_title": "Sinking fund assessment",
+ "fields": [
+  {"label": "What are you saving for?", "value": "Annual insurance"},
+  {"label": "Did you expect this expense?", "value": "Yes, I knew it was coming"},
+  {"label": "Would paying it all at once strain your budget?", "value": "Yes, it would be a stretch"}
+ ],
+ "result": {
+  "label": "Assessment result",
+  "value": "Sinking fund",
+  "rows": [{"label": "Also true", "value": "Has a date, not monthly"}]
+ },
+ "caption": "Answer five quick questions in the free assessment."
+}
