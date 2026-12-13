@@ -369,6 +369,24 @@
    "status": "scheduled",
    "board": "Net worth tracking",
    "theme": "charcoal"
+  },
+  {
+   "date": "2026-12-18",
+   "slug": "pin-sinking-fund-assessment-forest",
+   "type": "calculator",
+   "source": "sinking-fund-assessment",
+   "status": "scheduled",
+   "board": "Savings goals and sinking funds",
+   "theme": "forest"
+  },
+  {
+   "date": "2026-12-21",
+   "slug": "pin-track-before-budgeting-lavender",
+   "type": "article",
+   "source": "track-expenses-before-budgeting",
+   "status": "scheduled",
+   "board": "Budgeting tips and habits",
+   "theme": "lavender"
   }
  ]
 }
