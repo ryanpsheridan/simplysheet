@@ -5,6 +5,7 @@
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import path from 'node:path';
+import { createGzip } from 'node:zlib';
 
 const MIME = {
 	'.html': 'text/html; charset=utf-8',
@@ -39,17 +40,31 @@ function resolveFile(root, urlPath) {
 	return null;
 }
 
-export function startServer(root) {
+// Text types worth compressing, as the production host does.
+const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.json', '.xml', '.svg', '.txt']);
+
+// `gzip: true` compresses text responses for clients that accept it, so a
+// measurement sees roughly the bytes Vercel sends. Off by default: the
+// harness and fixtures only read markup and don't care about transfer size.
+export function startServer(root, { gzip = false } = {}) {
+	const send = (req, res, status, file) => {
+		const type = MIME[path.extname(file)] ?? 'application/octet-stream';
+		if (gzip && COMPRESSIBLE.has(path.extname(file)) && /\bgzip\b/.test(req.headers['accept-encoding'] ?? '')) {
+			res.writeHead(status, { 'content-type': type, 'content-encoding': 'gzip', vary: 'accept-encoding' });
+			return createReadStream(file).pipe(createGzip()).pipe(res);
+		}
+		res.writeHead(status, { 'content-type': type });
+		return createReadStream(file).pipe(res);
+	};
 	const server = createServer((req, res) => {
 		const file = resolveFile(root, req.url);
 		if (!file) {
 			const notFound = path.join(root, '404.html');
+			if (existsSync(notFound)) return send(req, res, 404, notFound);
 			res.writeHead(404, { 'content-type': MIME['.html'] });
-			if (existsSync(notFound)) return createReadStream(notFound).pipe(res);
 			return res.end('Not found');
 		}
-		res.writeHead(200, { 'content-type': MIME[path.extname(file)] ?? 'application/octet-stream' });
-		createReadStream(file).pipe(res);
+		send(req, res, 200, file);
 	});
 	return new Promise((resolve) => {
 		server.listen(0, '127.0.0.1', () => {

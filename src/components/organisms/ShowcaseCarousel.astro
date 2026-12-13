@@ -89,3 +89,96 @@ const { label, cta } = Astro.props;
 		sync();
 	});
 </script>
+
+<style is:global>
+	/* --- Showcase carousel ---
+
+	   ShowcaseCarousel.astro: one row of large product panels. The active panel
+	   sits centered and its neighbours peek in at either side at
+	   --showcase-peek-scale. The track is full-bleed (its negative margins pull
+	   it to the viewport edges) and its inline padding is half the leftover
+	   width, so the first and last slides can still come to rest on the centre.
+	   Snap points are the slide centres. Without JS every slide is full size. */
+
+	.showcase {
+		--slide: min(56rem, 84vw);
+		--showcase-bleed: max(var(--gutter-page), calc((100vw - var(--max-width-content)) / 2));
+	}
+	.showcase-track {
+		display: flex;
+		gap: clamp(0.75rem, 2vw, 1.5rem);
+		margin-inline: calc(-1 * var(--showcase-bleed));
+		padding-inline: calc((100vw - var(--slide)) / 2);
+		padding-block: var(--space-xs);
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+	}
+	.showcase-track::-webkit-scrollbar {
+		display: none;
+	}
+	.showcase-track:focus-visible {
+		outline-offset: -2px;
+		border-radius: var(--showcase-radius);
+	}
+	.showcase .showcase-track > * {
+		flex: 0 0 var(--slide);
+		scroll-snap-align: center;
+		transition:
+			transform var(--duration-slow) var(--ease-out),
+			opacity var(--duration-slow) var(--ease-out);
+	}
+	.showcase.is-ready .showcase-track > :not(.is-active) {
+		transform: scale(var(--showcase-peek-scale));
+		opacity: 0.7;
+	}
+	.showcase-controls {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: var(--space-xs);
+		margin-top: var(--space-lg);
+	}
+
+	/* A product slide: the panel is the card. No white container and no lift;
+	   the panel carries the product on its bold field, the name and line sit
+	   under it, centered. */
+	.card.card--showcase {
+		background: transparent;
+		border: 0;
+		box-shadow: none;
+		overflow: visible;
+		transform: none;
+	}
+	.card.card--showcase .card-media--contain {
+		aspect-ratio: 16 / 10;
+		border-radius: var(--showcase-radius);
+		padding: clamp(1.25rem, 5vw, 3.5rem) clamp(1.25rem, 7vw, 5rem);
+	}
+	.card.card--showcase .card-body {
+		align-items: center;
+		text-align: center;
+		padding: var(--space-md) var(--space-md) 0;
+		max-width: 36rem;
+		margin: 0 auto;
+	}
+	.card.card--showcase .card-title {
+		font-size: var(--text-h2);
+		letter-spacing: var(--tracking-section);
+	}
+	@media (hover: hover) {
+		.card.card--showcase:hover {
+			transform: none;
+			box-shadow: none;
+		}
+	}
+	@media (max-width: 600px) {
+		.card.card--showcase .card-media--contain {
+			aspect-ratio: 4 / 3;
+		}
+		.card.card--showcase .card-body {
+			padding-inline: 0;
+		}
+	}
+</style>

@@ -1,4 +1,5 @@
 ---
+import '../styles/tools.css';
 interface PollOption {
 	key: string;
 	label: string;
@@ -110,7 +111,7 @@ const id = `poll-${Math.random().toString(36).slice(2, 8)}`;
 
 	.poll-option-pct {
 		font-size: var(--text-small);
-		font-weight: var(--weight-semibold);
+		font-weight: var(--weight-medium);
 		color: var(--color-text);
 		white-space: nowrap;
 	}

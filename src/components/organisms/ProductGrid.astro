@@ -24,9 +24,12 @@ interface Props {
 	label?: string;
 	/** rail only: data-cta prefix for the previous/next buttons. */
 	railCta?: string;
+	/** grid only: the grid opens the page, so its first image loads eagerly
+	    at high priority (it is the largest paint on a phone). */
+	priorityFirst?: boolean;
 }
 
-const { templates, ctaPrefix, layout = 'grid', columns = 3, level = 'h3', label = 'Spreadsheets', railCta } = Astro.props;
+const { templates, ctaPrefix, layout = 'grid', columns = 3, level = 'h3', label = 'Spreadsheets', railCta, priorityFirst = false } = Astro.props;
 ---
 
 {layout === 'rail' ? (
@@ -44,8 +47,8 @@ const { templates, ctaPrefix, layout = 'grid', columns = 3, level = 'h3', label 
 		{ 'card-grid--4': columns === 4 },
 	]}
 >
-	{templates.map((t) => (
-		<ProductCard template={t} level={level} cta={`${ctaPrefix}:${t.id}`} />
+	{templates.map((t, i) => (
+		<ProductCard template={t} level={level} cta={`${ctaPrefix}:${t.id}`} priority={priorityFirst && i === 0} />
 	))}
 </div>
 )}

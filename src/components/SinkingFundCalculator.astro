@@ -1,4 +1,5 @@
 ---
+import '../styles/tools.css';
 interface Props {
   mode?: 'full' | 'assessment' | 'calculator';
 }
@@ -392,7 +393,7 @@ const firstQuestionCategories = [
   }
   .sfc-stat-label--primary {
     color: var(--color-text);
-    font-weight: 600;
+    font-weight: var(--weight-medium);
   }
   .sfc-stat-value {
     font-size: var(--text-h3);
@@ -402,7 +403,7 @@ const firstQuestionCategories = [
     white-space: nowrap;
   }
   .sfc-stat-value--primary {
-    font-weight: 600;
+    font-weight: var(--weight-medium);
   }
   .sfc-tip {
     font-size: var(--text-small);

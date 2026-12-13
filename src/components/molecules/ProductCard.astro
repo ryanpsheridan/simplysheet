@@ -30,6 +30,9 @@ interface Props {
 	/** A showcase field name for the media; defaults to the product's tint,
 	    or its bold panel colour in the showcase variant. */
 	field?: string;
+	/** Load the image eagerly at high priority: only for a card in the first
+	    screen, where its mockup can be the page's largest paint. */
+	priority?: boolean;
 	class?: string;
 	[attr: string]: unknown;
 }
@@ -46,6 +49,7 @@ const {
 	level = 'h3',
 	variant = 'card',
 	field,
+	priority = false,
 	class: className,
 	...rest
 } = Astro.props;
@@ -68,7 +72,7 @@ const mediaField = field ?? (variant === 'showcase' ? fields?.panel : fields?.ti
 	{...rest}
 >
 	<div class="card-media card-media--contain" data-showcase={mediaField}>
-		{src && <img src={src} alt={`${title} preview`} width="2000" height="1200" loading="lazy" />}
+		{src && <img src={src} alt={`${title} preview`} width="2000" height="1200" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />}
 		{chip && <span class="badge badge-overlay">{chip}</span>}
 	</div>
 	<div class="card-body">

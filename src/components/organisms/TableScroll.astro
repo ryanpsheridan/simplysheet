@@ -1,6 +1,6 @@
 ---
 // Wraps every .prose table in a .table-scroll-wrap and gives it the scroll
-// rail (styles in global.css). Shared by ArticleLayout and CalculatorLayout so
+// rail (styles in base.css). Shared by ArticleLayout and CalculatorLayout so
 // a table on either kind of page gets the same affordance on a phone.
 ---
 
@@ -28,6 +28,10 @@
 			const max = table.scrollWidth - table.clientWidth;
 			const scrollable = max > 4;
 			wrap.classList.toggle('is-scrollable', scrollable);
+			// A table that scrolls sideways takes focus, so a keyboard can
+			// reach its hidden columns with the arrow keys.
+			if (scrollable) table.tabIndex = 0;
+			else table.removeAttribute('tabindex');
 			if (!scrollable) return;
 
 			// Thumb width is the visible fraction, so its size states how much

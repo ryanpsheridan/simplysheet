@@ -54,6 +54,23 @@ rather than components: the card anatomy has to stay global because
 inside `.prose`; the tool frame is the root class of each tool component; the
 reviews carousel is TemplateLayout's own markup and inline script.
 
+Where the CSS lives, and why some of it left the shared layers in phase 9:
+`global.css` is inlined into every page head, so every rule in it is
+render-blocking on all 57 pages. The vitals check showed text-LCP pages 40 to
+90ms slower than the baseline under a throttled phone, and padding the old
+homepage with 12KB of unused CSS reproduced the whole gap. Two groups moved
+out, with their selectors unchanged:
+
+- `src/styles/tools.css`: the tool frame, the shared tool vocabulary, and the
+  `.calc-cta-divider` / `.calc-product-link` pair, out of `organisms.css`.
+  Each tool component imports it, so only pages with a tool carry it.
+- `<style is:global>` in the component: `ShowcaseCarousel` (from
+  `organisms.css`), `ReviewCard`, `StepItem`, `FactRow`, `StatTile` (from
+  `molecules.css`), `PillToggle` (from `atoms.css`). Each renders on the
+  homepage, the style guide, or both. The carousel's slide rule became
+  `.showcase .showcase-track > *` so it still beats `.card` wherever the
+  component CSS lands relative to `global.css`.
+
 Components that MDX articles import by relative path stay where they are:
 `ProductPromo`, `Poll`, `BudgetCalculator`, `BillSplitCalculator`,
 `DebtCalculator`, `EmergencyFundCalculator`, `ExpenseTrackingReadiness`,

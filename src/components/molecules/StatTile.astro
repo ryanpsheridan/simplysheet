@@ -12,3 +12,27 @@ const { value, label } = Astro.props;
 	<span class="stat-tile-value">{value}</span>
 	<span class="stat-tile-label">{label}</span>
 </div>
+
+<style is:global>
+	/* --- Stat tile ---
+
+	   One figure in Geist Mono over a label. */
+
+	.stat-tile {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2xs);
+	}
+	.stat-tile-value {
+		font-family: var(--font-mono);
+		font-size: var(--text-h2);
+		font-weight: var(--weight-medium);
+		letter-spacing: -0.02em;
+		font-variant-numeric: tabular-nums;
+		color: var(--color-text-heading);
+	}
+	.stat-tile-label {
+		font-size: var(--text-small);
+		color: var(--color-text-secondary);
+	}
+</style>

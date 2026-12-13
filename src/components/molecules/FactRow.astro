@@ -8,3 +8,37 @@
 	<span class="fact-row-icon"><slot name="icon" /></span>
 	<span class="fact-row-text"><slot /></span>
 </li>
+
+<style is:global>
+	/* --- Fact row ---
+
+	   A line icon and one sentence, between hairlines. */
+
+	.fact-row {
+		display: grid;
+		grid-template-columns: 2.5rem 1fr;
+		gap: var(--space-sm);
+		align-items: center;
+		padding: var(--space-md) 0;
+		border-top: 1px solid var(--fact-rule, var(--color-border));
+	}
+	.fact-row:last-child {
+		border-bottom: 1px solid var(--fact-rule, var(--color-border));
+	}
+	.fact-row-icon {
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: var(--radius-button);
+		background: var(--fact-icon-bg, var(--color-bg-emphasis));
+	}
+	.fact-row-icon svg {
+		width: 1.375rem;
+		height: 1.375rem;
+	}
+	.fact-row-text {
+		font-size: var(--text-body);
+		line-height: var(--leading-body);
+	}
+</style>

@@ -138,11 +138,11 @@
   --leading-prose:   1.7;
   --leading-normal:  var(--leading-body);
 
-  /* Headings stop at 500. A heading that needs more presence gets bigger or
-     tighter, never bolder. */
+  /* Two weights, and nothing on the site above 500 (an owner rule). Text
+     that needs more presence gets bigger, tighter or darker, never bolder.
+     A 600 semibold for small labels was removed for the same reason. */
   --weight-normal:   400;
   --weight-medium:   500;
-  --weight-semibold: 600;   /* labels only */
 
   --tracking-hero:    -0.03em;
   --tracking-display: -0.025em;

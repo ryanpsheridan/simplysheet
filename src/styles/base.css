@@ -154,6 +154,13 @@ main {
    family. Balanced wrapping keeps a headline from leaving one word alone on
    its last line. Small titles (cards, list rows, FAQ questions) set their own
    size in their own rules. */
+/* Browsers draw these bold (700). Nothing on the site goes above 500, so
+   they take the medium weight wherever they appear: prose, FAQ answers,
+   calculator results, legal pages. */
+b, strong, th, optgroup {
+	font-weight: var(--weight-medium);
+}
+
 h1, h2, h3, h4, h5, h6 {
 	margin: 0 0 0.5rem 0;
 	font-family: var(--font-heading);
@@ -263,9 +270,6 @@ hr {
 	margin-bottom: 1.4em;
 }
 
-.prose strong {
-	font-weight: var(--weight-medium);
-}
 
 .prose code {
 	padding: 2px 6px;
@@ -309,7 +313,7 @@ hr {
 
 .prose th {
 	color: var(--color-text-secondary);
-	font-weight: var(--weight-semibold);
+	font-weight: var(--weight-medium);
 	font-size: var(--text-label);
 	letter-spacing: var(--tracking-label);
 	border-bottom-color: var(--color-border-strong);

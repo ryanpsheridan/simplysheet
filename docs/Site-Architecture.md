@@ -65,7 +65,8 @@ src/
     base.css       # reset, element defaults, .prose, reveal keyframes
     atoms.css      # buttons, chips, links, form controls, the shared hit area
     molecules.css  # card anatomy, promos, action row
-    organisms.css  # bands, grids, content blocks, showcase carousel, tool frame and its vocabulary
+    organisms.css  # bands, grids, content blocks
+    tools.css      # tool frame, tool vocabulary, product CTA: imported by each tool component, not global.css
   consts.ts      # SITE_TITLE, SITE_DESCRIPTION
 public/
   images/        # article SVG art (card-v2-{slug}.svg) + product PNGs, favicons
@@ -86,7 +87,7 @@ public/
 
 - Tokens come in three tiers under `src/styles/tokens/`. Primitives are raw values named for what they are (`--navy-900`, `--sand-200`, `--space-4`). Semantic tokens are roles (`--color-text`, `--color-bg-sunken`, `--color-action`, `--field-honey`, `--text-section`, `--space-section`, `--radius-card`, `--duration-base`). Component tokens are knobs per component (`--btn-*`, `--card-*`, `--input-*`, `--tool-*`, `--showcase-*`). Components read semantic and component tokens, never a primitive, and never hard-code a hex.
 - Type is Geist for every word (`--font-sans`, `--font-heading`, `--font-body`) and Geist Mono for result figures (`--font-mono`); the wordmark keeps Aspekta (`--font-logo`). Widths: `--max-width` and `--max-width-content` 75rem, `--max-width-narrow` 42rem.
-- Shared, non-scoped classes live in the layer file for their tier (`atoms.css`, `molecules.css`, `organisms.css`), each organized under `/* --- Section name --- */` comment banners.
+- Shared, non-scoped classes live in the layer file for their tier (`atoms.css`, `molecules.css`, `organisms.css`), each organized under `/* --- Section name --- */` comment banners. `global.css` is inlined into every page head, so styles only one or two pages need stay out of it: `tools.css` is imported by the tool components, and components used on a page or two (the showcase carousel, review card, step item, fact row, stat tile, pill toggle) carry their rules in their own `<style is:global>`.
 - Each product owns a showcase color, mapped once in `PRODUCT_FIELDS` in `src/consts.ts`; an element opts in with `data-showcase="<field>"`.
 - Component-local styles live in the component's own `<style>` block and reference the same tokens — there is no CSS-in-JS or utility-class framework (no Tailwind).
 - Standard responsive breakpoints across layouts: `1100px` (TOC sticky rail), `960px`, `768px`, `600px`, `720px` (a few product-page-specific breakpoints).

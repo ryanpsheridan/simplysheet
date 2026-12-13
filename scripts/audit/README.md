@@ -78,3 +78,21 @@ Google Tag Manager (blocked by network policy in CI) and Vercel Speed Insights
   pattern are normalised to `<id>`.
 - Output lands in `.audit/` (gitignored, ~108 MB for a full baseline).
 - Chromium path defaults to the sandbox's build; override with `AUDIT_CHROME`.
+
+## Companion checks
+
+Three more scripts serve `dist/` the same way and gate different things.
+`behavior.mjs` and `a11y.mjs` build first unless given `--no-build` (with
+`npx astro build`, like the harness).
+
+| Script | Checks | Fails on |
+|---|---|---|
+| `behavior.mjs` | At 390, 768 and 1440: the mobile menu (open, focus on the dialog, focus trap both ways, Escape, outside click), header auto-hide, FAQ deep links, TOC scroll-spy, reading progress, share and Pinterest links, poll rendering, a calculator computing, article search, sort and pagination, topic tabs, the product theme toggle, the reviews pause control, the showcase carousel (buttons, keyboard, touch swipe), and the cookie banner (Decline, reopen, Accept) | any failed check or console error |
+| `a11y.mjs` | axe-core (WCAG 2.2 A and AA plus best practices) on every built page at 390 and 1440, scroll reveals forced to rest | any serious or critical violation (`--all` lists the minor ones) |
+| `vitals.mjs` | LCP, CLS and transfer at 390 on a throttled phone, for one build or a before/after pair, one build at a time | nothing: it reports |
+
+Pass `--gzip` to `vitals.mjs` to serve text compressed, as Vercel does.
+Without it every byte of the inlined stylesheet costs about four times what it
+does in production, which skews a comparison between builds whose CSS differs
+in size. Swipes in `behavior.mjs` are real touch events:
+`Input.synthesizeScrollGesture` does not scroll in headless Chromium.

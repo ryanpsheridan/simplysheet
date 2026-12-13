@@ -1,0 +1,168 @@
+/* Tools: the frame and shared vocabulary of every calculator, assessment,
+   quiz and poll, and the product CTA under them.
+
+   Imported by each tool component (src/components/*.astro, next to its own
+   scoped styles), so only a page that carries a tool pays for these rules.
+   They used to sit in organisms.css and ship on every page. */
+
+/* --- Tool frame ---
+
+   The container every calculator, assessment and poll sits in: the root
+   class of each tool component (next to its own .calc / .quiz / .poll class),
+   never a wrapper added by a page, so a tool is framed identically in an
+   article and on its tool page.
+
+   A sunken 24px surface with a hairline edge. Inputs and answer tiles are
+   white with the control edge, and the hero result is a white card on the
+   rest shadow. Any other white surface a tool draws (tracks, tiles,
+   secondary cards) reads --tool-surface, so each one names its role rather
+   than relying on a token flipped inside the frame.
+
+   The product CTA below each tool (.calc-cta-divider + .calc-product-link)
+   stays outside the frame: it is a way out of the tool, not part of it. */
+
+.tool-frame {
+	padding: var(--tool-pad);
+	background: var(--tool-bg);
+	border: 1px solid var(--color-border-hairline);
+	border-radius: var(--tool-radius);
+}
+
+/* Supporting numbers keep even digits, so a total that updates as you type
+   never shifts its neighbours. */
+.tool-frame :is(output, [class*='result-value'], [class*='-total-num'], [class*='highlight-value'], [class*='-amount']) {
+	font-variant-numeric: tabular-nums;
+}
+
+/* --- The shared tool vocabulary ---
+   Every calculator, assessment and poll keeps its own scoped styles for
+   layout. What makes them one family lives here: the field, the toggle, the
+   result card, and the figure. Each tool's scoped rule is a class plus its
+   data-astro-cid attribute (0,2,0), so these lead with `html` to land one
+   type selector above it. Only the look is set here; widths, grids and
+   spacing stay with the component. */
+
+/* Fields: white, 8px, the control border, 44px tall (48 on a phone). The
+   wrappers (.calc-field and kin) hold a borderless input, so they carry the
+   edge and the focus ring; the standalone inputs carry their own. */
+html .tool-frame :is(.calc-field, .gsc-field, .sfc-money-field, .calc-select, .calc-date, .calc-custom-input, .debt-input, .sfc-month-input) {
+	min-height: var(--input-height);
+	background: var(--input-bg);
+	border: 1px solid var(--input-border);
+	border-radius: var(--input-radius);
+	transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+/* The input inside a prefixed field fills its full height, so the whole
+   drawn field takes the tap. */
+html .tool-frame :is(.calc-field, .gsc-field, .sfc-money-field) > input {
+	align-self: stretch;
+}
+html .tool-frame :is(.calc-field, .gsc-field, .sfc-money-field, .calc-select, .calc-date, .calc-custom-input, .debt-input, .sfc-month-input):hover {
+	border-color: var(--input-border-hover);
+}
+html .tool-frame :is(.calc-field, .gsc-field, .sfc-money-field):focus-within,
+html .tool-frame :is(.calc-select, .calc-date, .calc-custom-input, .debt-input, .sfc-month-input):focus {
+	border-color: var(--input-border-focus);
+	box-shadow: 0 0 0 1px var(--input-border-focus);
+}
+
+/* Toggles: the pill-toggle atom's look on every tool's own toggle class. */
+html .tool-frame :is(.calc-split-btn, .tp-pill, .gsc-tip-btn) {
+	min-height: var(--btn-height-sm);
+	font-weight: var(--weight-medium);
+	color: var(--color-text);
+	background: var(--input-bg);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-chip);
+	transition: var(--btn-transition);
+}
+html .tool-frame :is(.calc-split-btn, .tp-pill, .gsc-tip-btn):hover {
+	border-color: var(--color-border-strong);
+}
+html .tool-frame :is(.calc-split-btn, .tp-pill, .gsc-tip-btn):is(.active, .is-active, [aria-pressed='true'], [aria-checked='true']) {
+	color: var(--color-on-action);
+	background: var(--color-action);
+	border-color: var(--color-action);
+}
+
+/* The hero result: a white card that lifts off the sunken field. */
+html .tool-frame :is(.calc-highlight, .quiz-result-tip) {
+	background: var(--tool-result-bg);
+	border: 1px solid var(--card-border);
+	border-radius: var(--radius-card);
+	box-shadow: var(--tool-result-shadow);
+}
+
+/* Result figures: Geist Mono, medium, navy. The one place mono appears in a
+   tool, so a figure reads as an answer rather than as copy. Two highlight
+   values are words, not figures (the debt-free date's month and year, the
+   three-paycheck months' names), so they keep the sans and take only the
+   weight and colour. */
+html .tool-frame :is(.calc-result-value, .calc-highlight-value, .slider-amount, .gsc-stat-value--primary, .sfc-highlight-value) {
+	font-weight: var(--weight-medium);
+	color: var(--color-text-heading);
+}
+html .tool-frame :is(.calc-result-value, .calc-highlight-value, .slider-amount, .gsc-stat-value--primary, .sfc-highlight-value):not([data-role='date'], [data-role='value']) {
+	font-family: var(--font-mono);
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Question and result titles in quizzes and assessments: heading colour,
+   balanced so a two-line question never leaves one word on its own. */
+html .tool-frame :is(.quiz-question-text, .sfc-q-text, .quiz-result-title, .sfc-rec-title) {
+	color: var(--color-text-heading);
+	text-wrap: balance;
+}
+
+/* Answer tiles in quizzes, assessments and polls: white on the field, the
+   hairline edge, 12px corners, ink once chosen. */
+html .tool-frame :is(.quiz-option, .assess-option, .sfc-opt, .poll-option) {
+	border-radius: var(--radius-button);
+}
+
+@media (max-width: 600px) {
+	.tool-frame {
+		padding: 1.25rem 1rem;
+		border-radius: var(--radius-card);
+	}
+}
+
+/* --- Calculator product CTA ---
+   The button below every calculator and assessment: the secondary outline
+   button, hugging its label and left aligned at every width, with the shared
+   trailing arrow (see atoms.css). Defined here, not in each component. */
+
+.calc-cta-divider {
+	margin-top: var(--space-lg);
+}
+
+.calc-product-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-xs);
+	box-sizing: border-box;
+	min-height: var(--btn-height-md);
+	margin-top: var(--space-md);
+	margin-bottom: var(--space-lg);
+	padding: 0 var(--btn-pad-md);
+	font-family: var(--font-sans);
+	font-size: var(--btn-size-md);
+	font-weight: var(--btn-weight);
+	line-height: 1.2;
+	color: var(--btn-secondary-fg);
+	background: transparent;
+	border: 1px solid var(--btn-secondary-border);
+	border-radius: var(--btn-radius);
+	text-decoration: none;
+	transition: var(--btn-transition);
+}
+.calc-product-link:hover {
+	color: var(--btn-secondary-fg);
+	background: var(--btn-secondary-bg-hover);
+	text-decoration: none;
+}
+.calc-product-link[hidden] {
+	display: none;
+}

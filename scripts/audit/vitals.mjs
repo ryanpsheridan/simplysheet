@@ -1,6 +1,6 @@
 // Measures Core Web Vitals for a built site under simulated mobile conditions.
 //
-//     node scripts/audit/vitals.mjs <distDir> [<distDir2>]
+//     node scripts/audit/vitals.mjs [--gzip] <distDir> [<distDir2>]
 //
 // With two directories it prints a before/after comparison.
 //
@@ -24,11 +24,17 @@
 // cross-origin request, and its benefit is invisible here by construction.
 // Judge it on the request waterfall, not on this.
 //
+// --gzip serves text compressed, as Vercel does. Without it every byte of
+// inlined CSS costs about four times what it does in production, which
+// matters when comparing two builds whose stylesheets differ in size.
+//
 // Each page is measured RUNS times and the median reported, since single
 // samples of LCP are noisy.
 import { chromium } from 'playwright-core';
 import path from 'node:path';
 import { startServer } from './serve.mjs';
+
+const GZIP = process.argv.includes('--gzip');
 
 const PAGES = [
 	['homepage', '/'],
@@ -46,7 +52,7 @@ const median = (xs) => {
 };
 
 async function measureDist(dist) {
-	const { server, port } = await startServer(dist);
+	const { server, port } = await startServer(dist, { gzip: GZIP });
 	const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
 	const results = {};
 
@@ -107,13 +113,16 @@ async function measureDist(dist) {
 	return results;
 }
 
-const dirs = process.argv.slice(2);
+const dirs = process.argv.slice(2).filter((a) => a !== '--gzip');
 if (!dirs.length) {
 	console.error('usage: node scripts/audit/vitals.mjs <distDir> [<distDir2>]');
 	process.exit(2);
 }
 
-const [a, b] = await Promise.all(dirs.map(measureDist)).then((r) => r);
+// One build at a time: measured side by side, the two runs share the CPU and
+// the throttled numbers drift with whichever finishes first.
+const a = await measureDist(dirs[0]);
+const b = dirs[1] ? await measureDist(dirs[1]) : undefined;
 
 const ms = (n) => `${Math.round(n)} ms`;
 if (!b) {
