@@ -218,12 +218,11 @@
    never a wrapper added by a page, so a tool is framed identically in an
    article and on its tool page.
 
-   A sunken 24px surface. Inputs and answer tiles are white with the control
-   edge, and the hero result is a white card on the rest shadow. Inside,
-   --color-bg-panel is re-pointed to white, so every result card and track a
-   tool draws in the panel colour becomes a white card with no component
-   edited; the field itself paints with --tool-bg, resolved on :root, so the
-   flip doesn't reach it.
+   A sunken 24px surface with a hairline edge. Inputs and answer tiles are
+   white with the control edge, and the hero result is a white card on the
+   rest shadow. Any other white surface a tool draws (tracks, tiles,
+   secondary cards) reads --tool-surface, so each one names its role rather
+   than relying on a token flipped inside the frame.
 
    The product CTA below each tool (.calc-cta-divider + .calc-product-link)
    stays outside the frame: it is a way out of the tool, not part of it. */
