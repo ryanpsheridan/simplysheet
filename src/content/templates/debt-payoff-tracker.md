@@ -69,23 +69,23 @@ faq:
 
 ## Who this debt payoff tracker is for
 
-This spreadsheet is built for people carrying more than one balance. If you have a single credit card and a clear plan for it, a note on your phone will do the job. The tracker starts earning its place once you are juggling a couple of cards, a car loan, and maybe a student loan, and you have lost track of which one to attack next or how far you have actually come.
+This spreadsheet is built for people carrying more than one balance. If you have a single credit card and a clear plan for it, a note on your phone will do the job. The tracker starts earning its place once you are juggling a couple of cards, a car loan, and maybe a student loan, and you have lost track of which one to attack next or how far you have come.
 
-It assumes you already know roughly what you owe. If you do not, that is the first job and it is a separate one. Pull every statement, write down the balance and rate for each account, and start filling in rows only once that list is complete. Guessing at balances produces a tracker that looks precise and is quietly wrong.
+It assumes you already know roughly what you owe. If you do not, that is the first job and it is a separate one. Pull every statement, write down the balance and rate for each account, and start filling in rows only once that list is complete. Guessing at balances produces a tracker that looks precise and is wrong.
 
 ## What you need before you start
 
 Each row on the Dashboard is one debt, and each row needs five things: the name, the current balance, the APR, the minimum payment, and how often you pay.
 
-The APR is the one people skip, because it reads like a detail you can fill in later. It is not. Your interest rate decides the payoff order under the avalanche method, and it is what makes the estimated payoff column mean anything at all. A tracker with balances but no rates can tell you where you are standing, never where you are heading.
+The APR is the one people skip, because it reads like a detail to fill in later. Your interest rate decides the payoff order under the avalanche method, and it is what makes the estimated payoff column mean anything at all. A tracker with balances but no rates can tell you where you are standing, never where you are heading.
 
-Take balances from your latest statement rather than your banking app, which often shows pending charges that have not settled yet. Being a few days stale is fine. Being wrong by a pending transaction is not, because you will chase the difference every month.
+Take balances from your latest statement rather than your banking app, which often shows pending charges that have not settled yet. A few days stale is fine. A balance that includes pending charges leaves you chasing the difference every month.
 
 ## Using it in Google Sheets or Excel
 
-The same file works in both, and the two versions are functionally identical. Which one to use is mostly a question of where you will actually open it.
+The same file works in both, and the two versions are functionally identical. Which one to use is mostly a question of where you will open it.
 
-Google Sheets syncs across devices without you thinking about it, which matters more than it sounds. A debt tracker only works if you update it, and the version you can open on your phone while standing at the counter is the version that stays current. Excel is the better choice if you already live in it, or if you want the file stored locally rather than in a Google account.
+Google Sheets syncs across devices on its own, and for a debt tracker that counts. A debt tracker only works if you update it, and the version you can open on your phone while standing at the counter is the version that stays current. Excel is the better choice if you already live in it, or if you want the file stored locally rather than in a Google account.
 
 Whichever you pick, make your own copy before entering anything. Working directly in the original means there is nothing to fall back on when a formula gets overwritten.
 
@@ -99,7 +99,7 @@ Avalanche wins on arithmetic every time. Snowball wins often enough on follow-th
 
 The estimated payoff column projects each debt forward from its balance, rate, and payment, so the longest one is your realistic debt free date. Two things move it: paying more than the minimum, and not adding new balances while you go.
 
-That second one is where most plans quietly come apart. Paying down a card and then spending back onto it produces months of effort and a flat line, which is dispiriting in a way that has nothing to do with the math. If your balances are not falling despite steady payments, the problem is usually upstream of the tracker, and [working out where your money is actually going](/articles/where-is-my-money-going/) will do more than any change to the payoff order.
+That second one is where most plans come apart. Paying down a card and then spending back onto it produces months of effort and a flat line, which is dispiriting in a way that has nothing to do with the math. If your balances are not falling despite steady payments, the problem is usually upstream of the tracker, and [working out where your money is going](/articles/where-is-my-money-going/) will do more than any change to the payoff order.
 
 For a projection separate from the tracker, the [debt free date calculator](/tools/debt-free-date-calculator/) shows how much a larger monthly payment pulls the date forward.
 

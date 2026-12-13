@@ -59,7 +59,7 @@ Go through last month's bank or credit card statements and pull out everything y
 - Insurance premiums
 - Minimum debt payments
 - Transportation (gas, transit, car payment)
-- Any subscriptions you genuinely need right now
+- Any subscriptions you need right now
 
 Use real numbers from your statements, not estimates. Most people underestimate groceries by 20–30% and forget about quarterly bills like car insurance or annual subscriptions that hit once a year. Total these up. This is the number that has to be covered before anything else.
 
@@ -87,13 +87,13 @@ Here's a simple framework. Say your baseline is $3,000 and you bring in $4,200 t
 | Financial goals | 30% | $360 | Debt payoff, emergency fund, whatever you're working toward |
 | Discretionary spending | 20% | $240 | Spend this without guilt, you earned it |
 
-The exact percentages don't matter as much as the habit. What matters is that you decide what happens to the surplus before it arrives. When $1,200 shows up in your account with no plan, it disappears into meals out and online orders. When it shows up with a plan, most of it actually ends up where you intended.
+The exact percentages don't matter as much as the habit. What matters is that you decide what happens to the surplus before it arrives. When $1,200 shows up in your account with no plan, it disappears into meals out and online orders. When it shows up with a plan, most of it ends up where you intended.
 
 Keep building the buffer until you have two to three months of non-negotiable expenses saved. After that, you can shift more of the surplus toward goals or quality of life.
 
 ## The part nobody talks about
 
-Irregular income isn't just a math problem. It creates a specific kind of anxiety that people with steady paychecks don't fully understand: the low hum of not knowing whether next month will be fine or terrible. Some people check their bank account three times a day. Others avoid looking at it entirely. Both reactions are normal.
+Irregular income also brings a specific kind of anxiety that people with steady paychecks don't fully understand: the low hum of not knowing whether next month will be fine or terrible. Some people check their bank account three times a day. Others avoid looking at it entirely. Both reactions are normal.
 
 A baseline budget won't make that anxiety disappear, but it changes the shape of it. Instead of a vague dread about money, you're looking at a specific number. You're either covered this month or you know exactly how much you need to close the gap. That's a much more solvable problem than "I don't know where I stand."
 
@@ -111,6 +111,6 @@ One thing that helps: keep a short list of expenses you can cut immediately when
 
 It's to stop pretending it's predictable.
 
-Most budgeting systems are built for people with a salary. If that's not your situation, you don't need a different app. You need a different starting assumption. Build from the floor, plan for the surplus, save during the good months so the bad ones don't set you back. It's not glamorous, but it works. And after a few months of it, you stop dreading the first of the month. If you want a ready-made system that handles all of this, take a look at the [Budget Spreadsheet](/spreadsheets/budget-spreadsheet/) I built for exactly this situation.
+Most budgeting systems are built for people with a salary. If that's not your situation, change the starting assumption before you change the app. Build from the floor, plan for the surplus, and save during the good months so the bad ones don't set you back. After a few months of it, you stop dreading the first of the month. If you want a ready-made system that handles all of this, take a look at the [Budget Spreadsheet](/spreadsheets/budget-spreadsheet/) I built for exactly this situation.
 
 And if your situation is the opposite (a consistent paycheck, pension, or benefit that doesn't change), [budgeting on a fixed income](/articles/how-to-make-a-budget-work-on-a-fixed-income/) covers how to make the most of a predictable but limited amount. And if your income is steady but just arrives every two weeks instead of monthly, [budgeting when you get paid every two weeks](/articles/budget-biweekly-paycheck/) covers that timing problem specifically, separate from the amount-variability this article focuses on.

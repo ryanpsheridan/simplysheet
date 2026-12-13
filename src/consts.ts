@@ -1,5 +1,5 @@
 export const SITE_TITLE = 'Simply Sheets';
-export const SITE_DESCRIPTION = 'Practical budgeting advice, simple systems, and the tools to help you understand where your money goes.';
+export const SITE_DESCRIPTION = 'Budget spreadsheets for Google Sheets and Excel, free money calculators, and plain-language guides to budgeting, paying off debt, and saving.';
 
 export const ALL_TAGS = [
 	{ slug: 'expense-tracking', label: 'Expense Tracking' },

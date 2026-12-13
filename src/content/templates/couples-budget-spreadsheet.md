@@ -1,7 +1,7 @@
 ---
 title: "Couples Budget Spreadsheet for Sheets & Excel"
 metaTitle: "Couples Budget Spreadsheet for Google Sheets & Excel"
-description: "Split bills, track shared and personal expenses, and manage savings together. Built for two incomes, one shared financial picture."
+description: "Split bills, track shared and personal expenses, and manage savings together, with every expense tagged to one partner or marked joint."
 sku: "2025JBS"
 price: 16.99
 platforms: ["google-sheets", "excel"]
@@ -40,7 +40,7 @@ howItWorks:
   - heading: "Built-in categories"
     body: >-
       Pre-filled with common categories for couples (joint bills, shared expenses, individual
-      spending), but fully customizable. Add or remove rows to match how you actually split
+      spending), but fully customizable. Add or remove rows to match how you split
       things.
   - heading: "Available in dark and light themes"
     body: >-
@@ -53,7 +53,7 @@ tags: ["couples-budgeting"]
 order: 2
 faq:
   - question: "Can we customize the income split?"
-    answer: "Yes. You manually enter each partner's expected and actual amounts for every category, so you have full control over how costs are divided. There's no preset ratio to select; you simply allocate whatever amount makes sense for each person."
+    answer: "Yes. You manually enter each partner's expected and actual amounts for every category, so you have full control over how costs are divided. There's no preset ratio to select; you enter whatever amount makes sense for each person."
   - question: "Is this easy to share with a partner?"
     answer: "Yes. Google Sheets is the easiest option since it's browser-based, so both partners can view and edit the same sheet in real time from any device. The Excel version works too, but sharing requires emailing the file or syncing through OneDrive."
   - question: "Does each person get their own view?"
@@ -78,7 +78,7 @@ reviews:
 
 This is for two people who have decided to look at their money together. It does not require merged accounts, and it does not assume you split everything evenly. What it does assume is that you are both willing to see the same numbers, because a shared sheet only one person opens is just a solo budget with extra fields.
 
-Have the conversation before you buy the template. Whether you are pooling everything, splitting proportionally, or keeping separate money with a shared pot for bills is a decision the spreadsheet records rather than makes. [Budgeting as a couple](/articles/couples-budgeting/) covers the versions people actually land on and the friction each one produces.
+Have the conversation before you buy the template. Whether you are pooling everything, splitting proportionally, or keeping separate money with a shared pot for bills is a decision the spreadsheet records rather than makes. [Budgeting as a couple](/articles/couples-budgeting/) covers the versions people land on and the friction each one produces.
 
 If you are managing money alone, the [budget spreadsheet](/spreadsheets/budget-spreadsheet/) is the same tool without the partner fields, and cheaper.
 
@@ -94,7 +94,7 @@ Then agree on where the line sits between shared and personal. The template supp
 
 Google Sheets is the clearer choice for two people, and this is the one case where it is not close. Two of you need to open the same file from different phones, and Excel means a file living on someone's machine and a second person waiting for it. Sheets means both of you see the same numbers without anyone forwarding anything.
 
-Use Excel only if you both already work in it and have a shared drive that genuinely works. Whichever you choose, make your own copy first, and put it somewhere you both can find without asking.
+Use Excel only if you both already work in it and have a shared drive that works for both of you. Whichever you choose, make your own copy first, and put it somewhere you both can find without asking.
 
 ## Splitting the bills
 
@@ -102,13 +102,13 @@ Fifty-fifty is the default and it is the right answer when incomes are close. It
 
 Proportional splitting fixes that: each person covers the share of joint costs that matches their share of joint income. Someone earning sixty percent of the household total covers sixty percent of the bills. The [bill split calculator](/tools/bill-split-calculator/) runs both versions on your actual numbers and shows what each person pays either way, which is a much better conversation starter than arguing about the principle in the abstract. [Splitting bills with different incomes](/articles/how-to-split-bills-with-different-incomes/) covers the middle-ground approaches too, since the choice is not only between the two extremes.
 
-Whatever you pick, write it down in the sheet and revisit it when either income changes. Splits that made sense two jobs ago quietly stop making sense, and nobody raises it because raising it feels like a bigger conversation than it is.
+Whatever you pick, write it down in the sheet and revisit it when either income changes. Splits that made sense two jobs ago stop making sense, and nobody raises it because raising it feels like a bigger conversation than it is.
 
 ## Logging who spent what
 
 The expense tracker adds a Partner field to the usual four. Each entry is tagged to one of you or marked Joint, and names are color coded so you can scan a month's spending at a glance.
 
-The purpose of that field is proportion, not surveillance. Seeing that one person covered most of the groceries in a month is useful, because it says the agreed split is not what actually happened. Using it to audit each other's personal spending is how a shared budget becomes a source of arguments, and personal categories exist precisely so that money does not need justifying.
+The purpose of that field is proportion, not surveillance. Seeing that one person covered most of the groceries in a month is useful, because it says the agreed split is not what happened. Using it to audit each other's personal spending is how a shared budget becomes a source of arguments, and personal categories exist precisely so that money does not need justifying.
 
 Agree on one rule up front: who logs a joint purchase. The most common mistake is the same grocery run entered twice, because you each assumed the other had forgotten.
 

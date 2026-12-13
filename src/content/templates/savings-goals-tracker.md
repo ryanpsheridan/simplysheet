@@ -1,9 +1,9 @@
 ---
 title: "Savings Goals Tracker for Sheets & Excel"
-description: "Set multiple savings goals, track contributions, and watch your progress toward each one. Perfect for emergency funds, sinking funds, and any savings target."
+description: "Set multiple savings goals, track contributions, and watch your progress toward each one. Use it for an emergency fund, sinking funds, or any other savings target."
 metaTitle: "Savings Tracker Spreadsheet: Goals for Sheets & Excel"
 metaDescription: "Track multiple savings goals side by side. Set a target amount and date for each one, log deposits, and see it all on one dashboard. Google Sheets or Excel."
-intro: "Set a target amount and date for each goal, an emergency fund, a house down payment, a sinking fund for something predictable, and track them all side by side."
+intro: "Set a target amount and date for each goal (an emergency fund, a house down payment, a sinking fund for something predictable) and track them all side by side."
 sku: "2026SFT"
 price: 9.99
 platforms: ["google-sheets", "excel"]
@@ -80,7 +80,7 @@ If you are saving for exactly one thing and know the amount, a note on your phon
 
 Per goal: a name, a target amount, whatever you have already put aside, and optionally a target date.
 
-The target amount is where most of the thinking goes, and vagueness there is what makes a goal quietly stall. "Save for a car" is not a target. "Four thousand by next March" is, because it divides into a monthly number you can check against reality.
+The target amount is where most of the thinking goes, and vagueness there is what makes a goal stall. "Save for a car" is not a target. "Four thousand by next March" is, because it divides into a monthly number you can check against reality.
 
 For the emergency fund specifically, the target is not a matter of taste. It depends on how stable your income is and what your actual monthly costs are, and the common three-to-six-months advice hides a wide range. The [emergency fund calculator](/tools/emergency-fund-calculator/) works out the number for your situation, and [how big an emergency fund should be](/articles/emergency-fund-sizing/) covers why the answer differs so much between a salaried job and freelance income.
 
@@ -104,7 +104,7 @@ After that, sequence the rest rather than running them in parallel. Two goals fu
 
 Every movement goes in the Transaction Log: date, fund, amount, type, optional note. The Dashboard recalculates your total saved, the remaining amount, the percentage, and the progress bar. A fund switches from In progress to Funded at 100%, and the remaining column never shows a negative number.
 
-Log withdrawals as honestly as deposits. This is the one place a savings tracker gets quietly falsified, because taking money out feels like failure and leaving it unlogged keeps the bar looking good. But a fund you have spent from and not recorded will tell you it is ready for something it cannot cover, which is exactly when you find out.
+Log withdrawals as honestly as deposits. This is the one place a savings tracker gets falsified, because taking money out feels like failure and leaving it unlogged keeps the bar looking good. But a fund you have spent from and not recorded will tell you it is ready for something it cannot cover, which is exactly when you find out.
 
 Withdrawing from a sinking fund is not failure in any case. The car repair fund existing so it can be spent on a car repair is the fund working. What matters is that the sheet says so afterwards.
 
@@ -114,6 +114,6 @@ Check it monthly, when you log the contribution. Two questions: does the total m
 
 The first drifts, usually because a transfer was made and not logged, or made twice. Reconciling against the real balance once a month keeps the sheet trustworthy, and a savings tracker you do not fully trust gets ignored within a quarter.
 
-The second matters more than it seems. A target date that has quietly become impossible is worth adjusting, not ignoring, because the point of a deadline is that it converts a goal into a monthly number, and a monthly number you are not hitting needs either a later date or a bigger contribution.
+The second matters more than it seems. A target date that has become impossible is worth adjusting, because the point of a deadline is that it converts a goal into a monthly number, and a monthly number you are not hitting needs either a later date or a bigger contribution.
 
 Where the contribution comes from is a budget question, not a savings one. A [budget spreadsheet](/spreadsheets/budget-spreadsheet/) is what creates the surplus this tracker records, and if the surplus is the thing that keeps not appearing, [where is my money going](/articles/where-is-my-money-going/) is a better use of an evening than rearranging goals. If your income varies month to month, [budgeting with irregular income](/articles/budgeting-with-irregular-income/) covers funding goals from an amount that is different every time.

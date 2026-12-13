@@ -75,11 +75,11 @@ faq:
   - question: "Does this work with Google Sheets and Excel?"
     answer: "Yes. You get both versions: a Google Sheets file you can copy directly into your Drive, and an Excel (.xlsx) file you can download and use offline."
   - question: "Can I customize the budget categories?"
-    answer: "Absolutely. The template comes with common categories pre-filled, but you can rename, add, or remove any category to match how you actually spend."
+    answer: "Yes. The template comes with common categories pre-filled, and you can rename, add, or remove any of them to match how you spend."
   - question: "How is this different from a budgeting app?"
-    answer: "You own your data, with no subscriptions, no ads, no company shutting down. Spreadsheets give you full control and visibility into every formula and calculation."
+    answer: "You own the file and everything in it, and you pay once instead of every month. Your history doesn't depend on an app staying in business, and you can see every formula doing the math."
   - question: "Do I need to know how to use spreadsheets?"
-    answer: "No. The template is ready to use out of the box. Just enter your income and start logging expenses. The formulas and progress bars handle everything else."
+    answer: "No. The template is ready to use out of the box. Enter your income and start logging expenses, and the formulas and progress bars handle the rest."
 reviews:
   - name: "Melissa"
     text: "Overall, exactly what I was looking for. The fact it came in both google sheets and excel was great, the instructions were clear, and the fact that it was set as a dark mode was good. All the features I wanted with none of the complicated or bloated functionality"
@@ -126,15 +126,15 @@ It suits one person with a reasonably regular income. Two people sharing money w
 
 You need a rough idea of what you currently spend, not a perfect one. The template asks for an expected amount per category, and the expected amounts are where most first budgets go wrong: people fill them in with what they wish they spent, then abandon the sheet in week three when reality disagrees.
 
-If you have never tracked before, the honest move is to spend a few weeks recording expenses without budgeting at all, then set your expected amounts from what you actually find. That is slower and it works far better. [Tracking expenses before budgeting](/articles/track-expenses-before-budgeting/) makes the case, and the [expense tracking readiness check](/tools/expense-tracking-readiness/) will tell you which of the two you should be doing right now.
+If you have never tracked before, the honest move is to spend a few weeks recording expenses without budgeting at all, then set your expected amounts from what you find. That is slower and it works far better. [Tracking expenses before budgeting](/articles/track-expenses-before-budgeting/) makes the case, and the [expense tracking readiness check](/tools/expense-tracking-readiness/) will tell you which of the two you should be doing right now.
 
 You also need your fixed costs to hand: rent or mortgage, utilities, insurance, subscriptions, loan payments. Those go in Bills and barely change, which makes them the easiest part of the sheet and the part worth getting exactly right.
 
 ## Using it in Google Sheets or Excel
 
-The two versions are functionally identical, so pick based on where you will actually open it.
+The two versions are functionally identical, so pick based on where you will open it.
 
-Google Sheets syncs to your phone without any thought, and that matters more than it sounds. A manual budget only works if entries go in near the moment you spend, and the version you can open at the counter is the version that stays honest. Excel is the better choice if you already work in it daily, or if you would rather the file lived on your machine than in a Google account.
+Google Sheets syncs to your phone on its own, and for a budget that counts. A manual budget only works if entries go in near the moment you spend, and the version you can open at the counter is the version that stays honest. Excel is the better choice if you already work in it daily, or if you would rather the file lived on your machine than in a Google account.
 
 Make your own copy before you enter anything, whichever you choose. Working in the original leaves you nothing to fall back on when a formula gets pasted over, and it will get pasted over eventually.
 
@@ -158,6 +158,6 @@ You will miss days. Missing days is fine and normal, and [tracking without burni
 
 A budget shows you the gap. It does not close it, and it is worth being clear about which one you have.
 
-If you overspend the same category every month by roughly the same amount, the expected amount is set wrong. Change the number. If the total is short no matter how you distribute it, no arrangement of categories fixes that, and the work is upstream of the sheet: [where the money is actually going](/articles/where-is-my-money-going/) is the first place to look, and [why most budgets fail](/articles/why-most-budgets-fail/) covers the more common reasons a sheet like this gets abandoned in month two.
+If you overspend the same category every month by roughly the same amount, the expected amount is set wrong. Change the number. If the total is short no matter how you distribute it, no arrangement of categories fixes that, and the work is upstream of the sheet: [where the money is going](/articles/where-is-my-money-going/) is the first place to look, and [why most budgets fail](/articles/why-most-budgets-fail/) covers the more common reasons a sheet like this gets abandoned in month two.
 
 Two things pair naturally with this one. If a chunk of your income goes to balances, the [debt payoff tracker](/spreadsheets/debt-payoff-tracker/) handles the payoff order and projected dates that a budget's Debt section deliberately does not. If your savings line is really several goals stacked together, the [savings goals tracker](/spreadsheets/savings-goals-tracker/) splits them apart so the holiday fund and the emergency fund stop competing for one number. And if you are not sure a detailed monthly sheet suits how you think about money at all, the [budgeting style quiz](/quiz/budgeting-style/) is five minutes and may point you somewhere simpler.
