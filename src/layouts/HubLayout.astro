@@ -116,7 +116,7 @@ const breadcrumbSchema = {
 
 		<section class="band band--flush-top" aria-labelledby="hub-tools-heading">
 			<div class="band-inner">
-				<SectionHead id="hub-tools-heading" title={p.toolsTitle} desc={p.toolsDesc} href="/tools/" linkLabel="All free tools" cta={`hub_all_tools:${p.hub}`} />
+				<SectionHead id="hub-tools-heading" align="start" title={p.toolsTitle} desc={p.toolsDesc} href="/tools/" linkLabel="All free tools" cta={`hub_all_tools:${p.hub}`} />
 				<div class="card-grid">
 					{tools.map((tool) => <ToolCard tool={tool} cta={`hub_tool_card:${p.hub}:${toolId(tool)}`} />)}
 				</div>
@@ -134,7 +134,7 @@ const breadcrumbSchema = {
 
 		<section class="band" aria-labelledby="hub-articles-heading">
 			<div class="band-inner">
-				<SectionHead id="hub-articles-heading" reveal title={p.articlesTitle} desc={p.articlesDesc} href="/articles/" linkLabel="All articles" cta={`hub_all_articles:${p.hub}`} />
+				<SectionHead id="hub-articles-heading" align="start" reveal title={p.articlesTitle} desc={p.articlesDesc} href="/articles/" linkLabel="All articles" cta={`hub_all_articles:${p.hub}`} />
 				<div class="card-grid" data-reveal-stagger>
 					{articles.map((article) => <ArticleCard article={article} cta={`hub_article_card:${p.hub}:${article.id}`} />)}
 				</div>
@@ -143,7 +143,7 @@ const breadcrumbSchema = {
 
 		<section class="band band--surface" aria-labelledby="hub-templates-heading">
 			<div class="band-inner">
-				<SectionHead id="hub-templates-heading" title={p.templatesTitle} desc={p.templatesDesc} href="/spreadsheets/" linkLabel="All spreadsheets" cta={`hub_all_spreadsheets:${p.hub}`} />
+				<SectionHead id="hub-templates-heading" align="start" title={p.templatesTitle} desc={p.templatesDesc} href="/spreadsheets/" linkLabel="All spreadsheets" cta={`hub_all_spreadsheets:${p.hub}`} />
 				<ProductGrid templates={templates} columns={2} ctaPrefix={`hub_product_card:${p.hub}`} />
 			</div>
 		</section>
@@ -160,7 +160,6 @@ const breadcrumbSchema = {
 	.hub-ctas {
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: center;
 		gap: var(--space-sm);
 		margin-top: var(--space-lg);
 	}
@@ -172,10 +171,5 @@ const breadcrumbSchema = {
 	}
 	.hub-guide h2 {
 		margin-top: 0;
-	}
-	@media (max-width: 600px) {
-		.hub-ctas {
-			justify-content: flex-start;
-		}
 	}
 </style>

@@ -73,7 +73,7 @@ const templates = (await getCollection('templates'))
 			desc="Straightforward writing about budgeting, spreadsheets, and managing your money without the stress."
 			crumbs={crumbs}
 		>
-			<TopicFilterTabs tags={visibleTags} activeSlug="all" centered />
+			<TopicFilterTabs tags={visibleTags} activeSlug="all" hero />
 		</PageHero>
 
 		<section class="band band--flush-top">
@@ -87,6 +87,7 @@ const templates = (await getCollection('templates'))
 			<div class="band-inner">
 				<SectionHead
 					id="resources-heading"
+					align="start"
 					title="Spreadsheets to put the reading to work"
 					desc="The templates these articles are built around, for Google Sheets and Excel."
 					href="/spreadsheets/"

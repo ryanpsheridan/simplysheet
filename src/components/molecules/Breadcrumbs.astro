@@ -6,14 +6,14 @@ interface Crumb {
 
 interface Props {
 	crumbs: Crumb[];
-	/** Centered, with less space below, for use inside PageHero. */
-	centered?: boolean;
+	/** The trail inside PageHero: spaced from the title, kept on one line on phones. */
+	hero?: boolean;
 }
 
-const { crumbs, centered = false } = Astro.props;
+const { crumbs, hero = false } = Astro.props;
 ---
 
-<nav class:list={['breadcrumbs', { 'breadcrumbs--centered': centered }]} aria-label="Breadcrumb">
+<nav class:list={['breadcrumbs', { 'breadcrumbs--hero': hero }]} aria-label="Breadcrumb">
 	<ol>
 		<li><a href="/">Home</a></li>
 		{crumbs.map((crumb, i) => (
@@ -69,22 +69,15 @@ const { crumbs, centered = false } = Astro.props;
 		font-size: var(--text-xs);
 		color: var(--color-text-muted);
 	}
-	/* Inside PageHero. Centered from 601px up only: below that the hero
-	   left-aligns whenever it has crumbs, so the trail does too. */
-	.breadcrumbs--centered {
+	/* Inside PageHero, which reads from the left edge whenever it has crumbs. */
+	.breadcrumbs--hero {
 		margin-bottom: var(--space-md);
-	}
-	@media (min-width: 601px) {
-		.breadcrumbs--centered ol,
-		.breadcrumbs--centered li {
-			justify-content: center;
-		}
 	}
 	/* Hero trails are short (hub pages, one or two crumbs), so the mobile
 	   rule above that drops the last crumb onto its own truncating row would
 	   only split "Home / Articles" across two lines. Keep it inline. */
 	@media (max-width: 600px) {
-		.breadcrumbs--centered li:last-child {
+		.breadcrumbs--hero li:last-child {
 			flex: 0 1 auto;
 		}
 	}

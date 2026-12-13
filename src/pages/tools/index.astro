@@ -46,7 +46,7 @@ const itemListSchema = {
 
 		<section class="band band--flush-top" aria-labelledby="calculators-heading">
 			<div class="band-inner">
-				<SectionHead id="calculators-heading" title="Calculators" desc="Run your own numbers: budget splits, paychecks, debt payoff, savings targets, and splitting bills." />
+				<SectionHead id="calculators-heading" align="start" title="Calculators" desc="Run your own numbers: budget splits, paychecks, debt payoff, savings targets, and splitting bills." />
 				<div class="card-grid">
 					{calculators.map((tool) => <ToolCard tool={tool} />)}
 				</div>
@@ -55,7 +55,7 @@ const itemListSchema = {
 
 		<section class="band band--surface" aria-labelledby="assessments-heading">
 			<div class="band-inner">
-				<SectionHead id="assessments-heading" title="Assessments" desc="A few quick questions, and a straight answer about where you stand." />
+				<SectionHead id="assessments-heading" align="start" title="Assessments" desc="A few quick questions, and a straight answer about where you stand." />
 				<div class="card-grid">
 					{assessments.map((tool) => <ToolCard tool={tool} />)}
 				</div>

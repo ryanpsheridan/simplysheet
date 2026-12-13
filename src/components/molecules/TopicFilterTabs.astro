@@ -2,14 +2,14 @@
 interface Props {
 	tags: { slug: string; label: string }[];
 	activeSlug: string;
-	/** Center the row (inside PageHero). Still scrolls when it overflows. */
-	centered?: boolean;
+	/** The row inside PageHero: wraps on wide screens, one scrolling row on phones. */
+	hero?: boolean;
 }
 
-const { tags, activeSlug, centered = false } = Astro.props;
+const { tags, activeSlug, hero = false } = Astro.props;
 ---
 
-<nav class:list={['filter-tabs', { 'filter-tabs--centered': centered }]} aria-label="Filter articles by topic">
+<nav class:list={['filter-tabs', { 'filter-tabs--hero': hero }]} aria-label="Filter articles by topic">
 	<a href="/articles/" class={`filter-tab ${activeSlug === 'all' ? 'active' : ''}`} data-cta="topic_filter_tab:all">All articles</a>
 	{tags.map((tag) => (
 		<a href={`/articles/tag/${tag.slug}/`} class={`filter-tab ${activeSlug === tag.slug ? 'active' : ''}`} data-cta={`topic_filter_tab:${tag.slug}`}>{tag.label}</a>
@@ -28,13 +28,12 @@ const { tags, activeSlug, centered = false } = Astro.props;
 	.filter-tabs::-webkit-scrollbar {
 		display: none;
 	}
-	/* Centered (inside PageHero): wraps onto centered lines wherever there is
-	   room, so no tab is ever clipped. On a phone it becomes one left-aligned
+	/* Inside PageHero: wraps onto lines from the hero's left edge wherever
+	   there is room, so no tab is ever clipped. On a phone it becomes one
 	   scrolling row (see the 600px block). */
-	.filter-tabs--centered {
+	.filter-tabs--hero {
 		align-self: stretch;
 		flex-wrap: wrap;
-		justify-content: center;
 		margin-top: var(--space-md);
 		margin-bottom: 0;
 	}
@@ -73,13 +72,11 @@ const { tags, activeSlug, centered = false } = Astro.props;
 			min-height: 2.75rem;
 		}
 		/* One scrolling row, starting at the left edge like the rest of the
-		   hero, which left-aligns on a phone whenever it has breadcrumbs (and
-		   the tabs only ever appear under a breadcrumbed hero). Never
-		   justify-content: center here: a centered row that overflows clips its
-		   first tabs off the left edge, out of scroll reach. */
-		.filter-tabs--centered {
+		   hero. Never justify-content: center here: a centered row that
+		   overflows clips its first tabs off the left edge, out of scroll
+		   reach. */
+		.filter-tabs--hero {
 			flex-wrap: nowrap;
-			justify-content: flex-start;
 		}
 		.filter-tabs {
 			margin-left: calc(-1 * var(--gutter-page));

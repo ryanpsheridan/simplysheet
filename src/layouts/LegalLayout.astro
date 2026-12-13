@@ -27,7 +27,7 @@ const breadcrumbSchema = {
 <BaseLayout title={metaTitle} description={description}>
 	<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 	<main id="main-content" class="band-main">
-		<PageHero title={title} desc={`Last updated ${updated}`} crumbs={[{ label: title }]} />
+		<PageHero title={title} desc={`Last updated ${updated}`} crumbs={[{ label: title }]} width="narrow" />
 		<article class="band band--flush-top">
 			<div class="prose legal-prose">
 				<slot />
