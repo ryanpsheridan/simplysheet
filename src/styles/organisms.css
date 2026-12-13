@@ -51,6 +51,12 @@
 .band--flush-top {
 	padding-top: 0;
 }
+/* Two plain bands in a row share one gap. White on white has no edge to
+   pad against, so stacking both paddings read as a hole in the page. */
+.band:not(.band--sunken, .band--surface, .band--wash, .band--inverse, .band--forest)
+	+ .band:not(.band--sunken, .band--surface, .band--wash, .band--inverse, .band--forest) {
+	padding-top: 0;
+}
 .band-inner {
 	max-width: var(--max-width-content);
 	margin: 0 auto;
@@ -252,6 +258,11 @@ html .tool-frame :is(.calc-field, .gsc-field, .sfc-money-field, .calc-select, .c
 	border: 1px solid var(--input-border);
 	border-radius: var(--input-radius);
 	transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+/* The input inside a prefixed field fills its full height, so the whole
+   drawn field takes the tap. */
+html .tool-frame :is(.calc-field, .gsc-field, .sfc-money-field) > input {
+	align-self: stretch;
 }
 html .tool-frame :is(.calc-field, .gsc-field, .sfc-money-field, .calc-select, .calc-date, .calc-custom-input, .debt-input, .sfc-month-input):hover {
 	border-color: var(--input-border-hover);

@@ -367,3 +367,41 @@ button:hover > .arrow {
 	border-top: 1px solid var(--color-border);
 	margin: var(--space-lg) 0;
 }
+
+/* --- Hit area ---
+   Small standalone links and controls keep their drawn size but answer a
+   tap anywhere in a box of at least 44 x 44px: a transparent layer centered
+   on the element. Nothing moves. ::before, because .btn-arrow draws its
+   glyph with ::after. Inline links inside running text are exempt. */
+
+:where(
+	.breadcrumbs a,
+	.text-link,
+	.footer-logo-link,
+	.review-card-product,
+	.hero-pill,
+	.btn-sm,
+	.pill-toggle,
+	.tool-frame :is(.calc-split-btn, .tp-pill, .gsc-tip-btn)
+) {
+	position: relative;
+}
+
+:where(
+	.breadcrumbs a,
+	.text-link,
+	.footer-logo-link,
+	.review-card-product,
+	.hero-pill,
+	.btn-sm,
+	.pill-toggle,
+	.tool-frame :is(.calc-split-btn, .tp-pill, .gsc-tip-btn)
+)::before {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: max(100%, 2.75rem);
+	height: max(100%, 2.75rem);
+	transform: translate(-50%, -50%);
+}

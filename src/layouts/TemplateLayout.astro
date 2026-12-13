@@ -361,6 +361,10 @@ function featureIcon(text: string): string {
 						<div class="reviews-name-col">
 							<span class="eyebrow eyebrow-badge reviews-eyebrow">What people are saying</span>
 							<div class="reviews-nav">
+								<button type="button" class="reviews-nav-btn" data-review-pause aria-label="Pause reviews">
+									<svg class="reviews-icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+									<svg class="reviews-icon-play" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>
+								</button>
 								<button type="button" class="reviews-nav-btn" data-review-prev aria-label="Previous review">
 									<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
 								</button>
@@ -450,13 +454,25 @@ function featureIcon(text: string): string {
 				const countEl = reviewsSection.querySelector('[data-review-count]');
 				const prevBtn = reviewsSection.querySelector('[data-review-prev]');
 				const nextBtn = reviewsSection.querySelector('[data-review-next]');
+				const pauseBtn = reviewsSection.querySelector('[data-review-pause]');
 				const mobileQuery = window.matchMedia('(max-width: 720px)');
 				const DURATION = 6500;
 				let activeIndex = 0;
 				let elapsed = 0;
 				let lastTick = performance.now();
-				let manualMode = false;
+				// Rotation starts stopped under reduced motion; the play button
+				// still starts it on request.
+				let manualMode = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				// A pointer over the reviews, or focus inside them, holds the
+				// current quote without stopping the rotation for good.
+				let held = false;
 				let inView = false;
+
+				function syncPauseBtn() {
+					if (!pauseBtn) return;
+					pauseBtn.toggleAttribute('data-paused', manualMode);
+					pauseBtn.setAttribute('aria-label', manualMode ? 'Play reviews' : 'Pause reviews');
+				}
 
 				function syncStackHeight() {
 					if (mobileQuery.matches) return;
@@ -478,11 +494,12 @@ function featureIcon(text: string): string {
 					if (countEl) {
 						countEl.textContent = `${activeIndex + 1} of ${entryEls.length}`;
 					}
+					syncPauseBtn();
 					entryEls.forEach((el, i) => el.classList.toggle('is-active', i === activeIndex));
 				}
 
 				function tick(now) {
-					if (!manualMode && inView && !mobileQuery.matches) {
+					if (!manualMode && !held && inView && !mobileQuery.matches) {
 						elapsed += now - lastTick;
 						const progress = Math.min(1, elapsed / DURATION);
 						if (progressFill) {
@@ -504,6 +521,23 @@ function featureIcon(text: string): string {
 				nextBtn?.addEventListener('click', () => {
 					manualMode = true;
 					setActive(activeIndex + 1);
+				});
+				pauseBtn?.addEventListener('click', () => {
+					manualMode = !manualMode;
+					setActive(activeIndex);
+				});
+
+				reviewsSection.addEventListener('pointerenter', (e) => {
+					if (e.pointerType === 'mouse') held = true;
+				});
+				reviewsSection.addEventListener('pointerleave', () => {
+					held = reviewsSection.contains(document.activeElement);
+				});
+				reviewsSection.addEventListener('focusin', () => {
+					held = true;
+				});
+				reviewsSection.addEventListener('focusout', (e) => {
+					if (!reviewsSection.contains(e.relatedTarget)) held = reviewsSection.matches(':hover');
 				});
 
 				const observer = new IntersectionObserver((entries) => {
@@ -917,8 +951,11 @@ function featureIcon(text: string): string {
 	.product-reviews.is-single {
 		grid-template-columns: 1fr;
 	}
+	/* The side column hangs off the card's two edges: the controls level
+	   with its top, the Etsy link level with its bottom. */
 	.product-reviews.is-multi {
 		grid-template-areas: "quote nav" "quote cta";
+		grid-template-rows: auto 1fr;
 	}
 	.product-reviews.is-multi .reviews-quote-col {
 		grid-area: quote;
@@ -928,8 +965,7 @@ function featureIcon(text: string): string {
 	}
 	.product-reviews.is-multi .reviews-etsy-link {
 		grid-area: cta;
-		align-self: start;
-		margin-top: var(--space-xl);
+		align-self: end;
 	}
 	.reviews-quote-col {
 		position: relative;
@@ -1042,6 +1078,12 @@ function featureIcon(text: string): string {
 	.reviews-nav-btn:active {
 		transform: scale(0.95);
 	}
+	/* The pause control shows the action it will take: pause while the
+	   quotes rotate, play once they've stopped. */
+	.reviews-nav-btn[data-paused] .reviews-icon-pause,
+	.reviews-nav-btn:not([data-paused]) .reviews-icon-play {
+		display: none;
+	}
 	.reviews-etsy-link {
 		width: fit-content;
 	}
@@ -1058,6 +1100,7 @@ function featureIcon(text: string): string {
 		}
 		.product-reviews.is-multi {
 			grid-template-areas: "quote" "cta";
+			grid-template-rows: none;
 		}
 		.reviews-name-col {
 			display: none;
@@ -1069,6 +1112,7 @@ function featureIcon(text: string): string {
 			gap: clamp(2.5rem, 8vw, 3.5rem);
 		}
 		.product-reviews.is-multi .reviews-etsy-link {
+			align-self: start;
 			margin-top: var(--space-lg);
 		}
 		.product-reviews.is-multi .review-entry {

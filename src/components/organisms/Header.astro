@@ -213,6 +213,10 @@ const MENU_LINKS = [
 		max-width: 100%;
 		min-width: 0;
 		overflow: hidden;
+		/* A 44px tall tap target. The bar is taller and the content stays
+		   centered, so nothing moves; the overflow above rules out the
+		   transparent hit layer the other small links use. */
+		min-height: 2.75rem;
 	}
 
 	:global(.site-logo-mark) {
