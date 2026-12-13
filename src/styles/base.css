@@ -11,7 +11,7 @@
 
 /* Every transition and animation in the codebase is gated behind this,
    including anything added later. New motion must not bypass it. */
-/* ——— Scroll reveal ———
+/* --- Scroll reveal ---
    src/scripts/motion.ts adds .is-revealed as a [data-reveal] element, or each
    child of a [data-reveal-stagger] container, comes into view. Hidden only
    under .js (set by an inline script in the head) and only when motion is
@@ -71,7 +71,7 @@ body {
 	color: var(--color-text-heading);
 }
 
-/* ——— Status bar shield ———
+/* --- Status bar shield ---
 
    A page-coloured band pinned over the safe-area strip at the top of the
    screen, so nothing ever scrolls up behind the system clock and battery.
@@ -95,7 +95,7 @@ body::before {
 	pointer-events: none;
 }
 
-/* ——— Focus ———
+/* --- Focus ---
 
    One visible ring for every focusable thing, keyboard only. Dark fields
    (navy and forest sections, the footer) re-point --focus-ring-color to
@@ -147,7 +147,7 @@ main {
 	padding: var(--space-xl) var(--gutter-page);
 }
 
-/* ——— Headings ———
+/* --- Headings ---
 
    Medium weight, never heavier: a heading that needs more presence gets
    bigger or tighter. Navy, so headings carry the brand without a second
@@ -186,7 +186,6 @@ p {
 
 /* Numbers that change or line up (results, stats, prices) never jitter. */
 output,
-.tabular,
 table {
 	font-variant-numeric: tabular-nums;
 }
@@ -208,7 +207,7 @@ hr {
 	border-width: 0;
 }
 
-/* ——— Prose ———
+/* --- Prose ---
 
    Reading copy: article bodies, calculator intros, legal pages. --text-read
    steps up on a phone; --leading-prose gives paragraphs more air than UI. */
@@ -353,7 +352,7 @@ hr {
 	}
 }
 
-/* ——— Table scroll affordance ———
+/* --- Table scroll affordance ---
 
    TableScroll.astro wraps every .prose table (not .calc-table) in a
    .table-scroll-wrap and appends one element: a scroll rail. Inert without

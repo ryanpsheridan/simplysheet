@@ -102,7 +102,7 @@ const { articles, all } = Astro.props;
 </script>
 
 <style>
-	/* ——— Toolbar (search + sort) ——— */
+	/* --- Toolbar (search + sort) --- */
 
 	.article-grid-toolbar {
 		display: flex;
@@ -140,7 +140,7 @@ const { articles, all } = Astro.props;
 	}
 	.filter-search:focus-within {
 		border-color: var(--input-border-focus);
-		box-shadow: 0 0 0 3px rgba(var(--shadow-rgb), 0.12);
+		box-shadow: var(--shadow-focus-halo);
 	}
 	.filter-search svg {
 		flex-shrink: 0;

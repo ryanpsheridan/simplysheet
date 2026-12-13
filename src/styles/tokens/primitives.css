@@ -5,7 +5,7 @@
    Contrast ratios in the comments were measured with the WCAG 2 formula. */
 
 :root {
-  /* ——— Neutrals ——— */
+  /* --- Neutrals --- */
 
   --white:        #FFFFFF;
   --ink-900:      #222222;   /* body text, 15.91:1 on white */
@@ -14,7 +14,6 @@
      the footer. */
   --navy-900:     #1B2737;   /* 15.09:1 with white */
   --navy-800:     #283849;   /* 11.99:1 with white, 10.79:1 on cream */
-  --navy-700:     #34485D;
   --slate-700:    #4B5767;   /* 7.35:1 on white, 5.45:1 at worst on a tint */
   --slate-600:    #56606E;   /* 6.38:1 on white, 4.73:1 at worst on a tint */
   --slate-500:    #858F9D;   /* 3.27:1 on white: input edges, not text */
@@ -26,12 +25,11 @@
   --cream-100:    #FBF2E2;
   --sand-50:      #F7F5F1;
   --sand-100:     #EFEBE4;
-  --sand-150:     #E6E1D8;
   --sand-200:     #E2DED6;
   --sand-250:     #EDEAE4;
   --sand-300:     #C9C4BA;
 
-  /* ——— Showcase fields ———
+  /* --- Showcase fields ---
 
      The bold panels behind product imagery. The mockups are a dark laptop, so
      only light or mid fields carry them; the dark ones are for bands. */
@@ -52,7 +50,7 @@
   --oxblood-300:  #EDB3A4;   /* clay, navy 6.61:1 (navy text only) */
   --oxblood-100:  #F0D9D3;   /* navy 8.89:1 */
 
-  /* ——— Signal colours (calculators and assessments only) ——— */
+  /* --- Signal colours (calculators and assessments only) --- */
 
   --green-700:    #1E6845;   /* 6.73:1 on white, 5.76:1 on sand-100 */
   --green-100:    #E3F2EA;
@@ -66,13 +64,13 @@
   --rose-700:     #B8336A;   /* 5.65:1 on white */
   --slate-650:    #56637A;   /* 6.07:1 on white */
 
-  /* ——— Type ——— */
+  /* --- Type --- */
 
   --family-geist:      "Geist", "Geist Fallback", system-ui, -apple-system, sans-serif;
   --family-geist-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, SFMono-Regular, Menlo, monospace;
   --family-aspekta:    "Aspekta Variable", system-ui, -apple-system, sans-serif;
 
-  /* ——— Spacing: a 4px base ——— */
+  /* --- Spacing: a 4px base --- */
 
   --space-1:  0.25rem;   /*   4px */
   --space-2:  0.5rem;    /*   8px */
@@ -85,7 +83,7 @@
   --space-9:  6rem;      /*  96px */
   --space-10: 8rem;      /* 128px */
 
-  /* ——— Radius ——— */
+  /* --- Radius --- */
 
   --radius-8:   0.5rem;
   --radius-12:  0.75rem;
@@ -93,13 +91,13 @@
   --radius-24:  1.5rem;
   --radius-pill: 999px;
 
-  /* ——— Elevation ——— */
+  /* --- Elevation --- */
 
   /* Navy-tinted rather than grey, so a lifted card picks up the brand's
      coolness instead of a smudge. */
   --shadow-rgb: 27, 39, 55;
 
-  /* ——— Motion ——— */
+  /* --- Motion --- */
 
   --ms-150: 150ms;
   --ms-250: 250ms;

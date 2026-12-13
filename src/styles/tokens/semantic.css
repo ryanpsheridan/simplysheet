@@ -7,7 +7,7 @@
    showcase tints. Check a new text colour against all of them. */
 
 :root {
-  /* ——— Text ——— */
+  /* --- Text --- */
 
   --color-text:           var(--ink-900);    /* 15.91:1 on white */
   --color-text-heading:   var(--navy-800);   /* 10.79:1 on cream */
@@ -16,7 +16,7 @@
   --color-link:           var(--navy-800);
   --color-link-hover:     var(--navy-900);
 
-  /* ——— Surfaces ———
+  /* --- Surfaces ---
 
      A layering vocabulary. `bg` is the page and `surface` a card on it.
      `sunken` recesses a band or a tool below the page; `emphasis` is the next
@@ -25,7 +25,6 @@
   --color-bg-surface:     var(--white);
   --color-bg-sunken:      var(--sand-50);
   --color-bg-emphasis:    var(--sand-100);
-  --color-bg-emphasis-hover: var(--sand-150);
   --color-bg-wash:        var(--cream-100);
   --color-bg-inverse:     var(--navy-900);
 
@@ -42,7 +41,7 @@
   --color-forest:               var(--forest-900);
   --color-on-forest-secondary:  var(--forest-200);
 
-  /* ——— Borders ——— */
+  /* --- Borders --- */
 
   --color-border-hairline: var(--sand-250);
   --color-border:          var(--sand-200);
@@ -51,7 +50,7 @@
      on white, which clears the 3:1 that WCAG asks of a component boundary. */
   --color-border-control:  var(--slate-500);
 
-  /* ——— Action ——— */
+  /* --- Action --- */
 
   --color-action:          var(--navy-800);
   --color-action-hover:    var(--navy-900);
@@ -63,7 +62,7 @@
   --color-brand-hover:    var(--sky-350);
   --color-brand-contrast: var(--navy-800);
 
-  /* ——— Showcase fields ———
+  /* --- Showcase fields ---
 
      Bold panels carry navy text only (the clay is 4.05:1 with secondary
      text), except indigo, forest and oxblood, which carry white. */
@@ -82,7 +81,7 @@
   --field-oxblood:     var(--oxblood-900);
   --field-oxblood-tint: var(--oxblood-100);
 
-  /* ——— Signal colours ———
+  /* --- Signal colours ---
 
      Calculators and assessments only, and never to rank two equally valid
      choices. Positive is favourable, caution is flexible, critical needs
@@ -103,7 +102,7 @@
   --color-debt-avalanche: var(--color-accent-info);
   --color-debt-snowball:  var(--slate-650);
 
-  /* ——— Type ——— */
+  /* --- Type --- */
 
   --font-sans:    var(--family-geist);
   --font-heading: var(--font-sans);
@@ -143,7 +142,6 @@
   --weight-normal:   400;
   --weight-medium:   500;
   --weight-semibold: 600;   /* labels only */
-  --weight-bold:     700;
 
   --tracking-hero:    -0.03em;
   --tracking-display: -0.025em;
@@ -153,7 +151,7 @@
   --tracking-xs:      0.005em;
   --tracking-label:   0.035em;   /* 0.5px at 14px; sentence case, never caps */
 
-  /* ——— Space ——— */
+  /* --- Space --- */
 
   --space-2xs: var(--space-1);   /*  4 */
   --space-xs:  var(--space-2);   /*  8 */
@@ -166,7 +164,7 @@
   /* A section's vertical padding. */
   --space-section: clamp(4rem, 10vw, 8rem);
 
-  /* ——— Layout ——— */
+  /* --- Layout --- */
 
   --max-width:         75rem;
   --max-width-content: 75rem;
@@ -176,7 +174,7 @@
      scroll-margin-top on anchor targets. */
   --header-offset:     4.5rem;
 
-  /* ——— Radius ——— */
+  /* --- Radius --- */
 
   --radius-input:  var(--radius-8);
   --radius-chip:   var(--radius-8);
@@ -185,7 +183,7 @@
   --radius-panel:  var(--radius-24);
   --radius-full:   var(--radius-pill);
 
-  /* ——— Elevation ——— */
+  /* --- Elevation --- */
 
   --shadow-rest:
     0 1px 2px rgba(var(--shadow-rgb), 0.05),
@@ -196,8 +194,12 @@
   --shadow-overlay:
     0 4px 12px rgba(var(--shadow-rgb), 0.08),
     0 24px 56px rgba(var(--shadow-rgb), 0.16);
+  /* A soft halo outside a focused field, and the hairline drawn inside an
+     image so a pale photo keeps its edge on a white card. */
+  --shadow-focus-halo: 0 0 0 3px rgba(var(--shadow-rgb), 0.12);
+  --shadow-image-edge: inset 0 0 0 1px rgba(var(--shadow-rgb), 0.06);
 
-  /* ——— Motion ——— */
+  /* --- Motion --- */
 
   --duration-fast: var(--ms-150);
   --duration-base: var(--ms-250);
@@ -207,7 +209,7 @@
   --ease-in:     var(--curve-in);
 }
 
-/* ——— Mobile type ———
+/* --- Mobile type ---
 
    A phone is held further from the eye than its screen size suggests, and its
    column is a third the width, so the reading and small ends of the scale come

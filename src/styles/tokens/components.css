@@ -4,13 +4,13 @@
    without touching a component. */
 
 :root {
-  /* ——— Focus ——— */
+  /* --- Focus --- */
 
   --focus-ring-width:  2px;
   --focus-ring-offset: 2px;
   --focus-ring-color:  var(--color-focus);
 
-  /* ——— Button ——— */
+  /* --- Button --- */
 
   --btn-radius:      var(--radius-button);
   --btn-weight:      var(--weight-medium);
@@ -40,13 +40,13 @@
   --btn-inverse-bg-hover:  var(--color-on-inverse-hover);
   --btn-inverse-fg:        var(--color-text-heading);
 
-  /* ——— Icon button ——— */
+  /* --- Icon button --- */
 
   --icon-btn-size:  2.75rem;   /* 44 */
   --icon-btn-ring:  inset 0 0 0 1px var(--color-border);
   --icon-btn-ring-hover: inset 0 0 0 1px var(--color-border-strong);
 
-  /* ——— Chips: badge, tag, pill toggle ——— */
+  /* --- Chips: badge, tag, pill toggle --- */
 
   --chip-radius:   var(--radius-chip);
   --chip-bg:       var(--color-bg-emphasis);
@@ -54,7 +54,7 @@
   --chip-size:     0.8125rem;
   --chip-pad:      0.25rem 0.625rem;
 
-  /* ——— Inputs ——— */
+  /* --- Inputs --- */
 
   --input-height:       2.75rem;   /* 44, 48 on a phone */
   --input-radius:       var(--radius-input);
@@ -63,7 +63,7 @@
   --input-border-hover: var(--color-text-secondary);
   --input-border-focus: var(--color-focus);
 
-  /* ——— Card ——— */
+  /* --- Card --- */
 
   --card-bg:           var(--color-bg-surface);
   --card-border:       var(--color-border-hairline);
@@ -77,11 +77,11 @@
   /* The stage behind a tool's white line art. */
   --card-art-bg:       var(--color-bg-inverse);
 
-  /* ——— Sections ——— */
+  /* --- Sections --- */
 
   --section-pad: var(--space-section);
 
-  /* ——— Header and footer ——— */
+  /* --- Header and footer --- */
 
   --header-height:      4rem;
   --header-bg:          rgba(255, 255, 255, 0);
@@ -89,20 +89,21 @@
   --header-border:      var(--color-border-hairline);
   --footer-bg:          var(--color-bg-inverse);
 
-  /* ——— Tool frame ——— */
+  /* --- Tool frame --- */
 
   --tool-bg:            var(--color-bg-sunken);
   --tool-radius:        var(--radius-panel);
   --tool-pad:           clamp(1.25rem, 3vw, 2.5rem);
-  --tool-result-bg:     var(--color-bg-surface);
+  --tool-surface:       var(--color-bg-surface);  /* any white surface on the sunken field: result cards, tracks, tiles */
+  --tool-result-bg:     var(--tool-surface);
   --tool-result-shadow: var(--shadow-rest);
 
-  /* ——— Showcase carousel ——— */
+  /* --- Showcase carousel --- */
 
   --showcase-radius:     var(--radius-panel);
   --showcase-peek-scale: 0.92;
 
-  /* ——— Table of contents ——— */
+  /* --- Table of contents --- */
 
   --toc-active:  var(--color-text-heading);
 }

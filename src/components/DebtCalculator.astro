@@ -88,7 +88,7 @@ const DEBTS = [
 	.debt-title {
 		font-size: var(--text-h3);
 		font-weight: var(--weight-semibold);
-		letter-spacing: var(--tracking-tight);
+		letter-spacing: var(--tracking-section);
 		color: var(--color-text);
 		margin: 0 0 var(--space-xs);
 	}
@@ -128,7 +128,7 @@ const DEBTS = [
 		font-size: clamp(2rem, 5vw, 2.75rem);
 		font-weight: var(--weight-normal);
 		color: var(--color-text);
-		letter-spacing: var(--tracking-tight);
+		letter-spacing: var(--tracking-section);
 		margin-bottom: var(--space-md);
 	}
 
@@ -138,7 +138,7 @@ const DEBTS = [
 		height: 6px;
 		-webkit-appearance: none;
 		appearance: none;
-		background: var(--color-bg-panel);
+		background: var(--tool-surface);
 		border-radius: 3px;
 		outline: none;
 		cursor: pointer;
@@ -154,7 +154,7 @@ const DEBTS = [
 		border-radius: 50%;
 		background: radial-gradient(
 			circle,
-			var(--color-btn) 0 9px,
+			var(--color-action) 0 9px,
 			var(--color-bg-surface) 9px 11px,
 			transparent 11px 100%
 		);
@@ -168,7 +168,7 @@ const DEBTS = [
 		border-radius: 50%;
 		background: radial-gradient(
 			circle,
-			var(--color-btn) 0 9px,
+			var(--color-action) 0 9px,
 			var(--color-bg-surface) 9px 11px,
 			transparent 11px 100%
 		);
@@ -225,9 +225,9 @@ const DEBTS = [
 		font-size: 0.8125rem;
 		font-weight: var(--weight-normal);
 		color: var(--color-text);
-		background: var(--color-bg-panel);
+		background: var(--tool-surface);
 		border: 1px solid var(--color-border);
-		border-radius: var(--radius-sm);
+		border-radius: var(--radius-input);
 		padding: 0.125rem 0.5rem;
 	}
 
@@ -240,9 +240,9 @@ const DEBTS = [
 		font-size: 0.8125rem;
 		font-weight: var(--weight-semibold);
 		color: var(--color-text);
-		background: var(--color-bg-panel);
+		background: var(--tool-surface);
 		border: 1px solid var(--color-border);
-		border-radius: var(--radius-sm);
+		border-radius: var(--radius-input);
 		padding: 0.125rem 0.5rem;
 	}
 	.compare-best[hidden] {
@@ -251,7 +251,7 @@ const DEBTS = [
 
 	.compare-track {
 		height: 6px;
-		background: var(--color-bg-panel);
+		background: var(--tool-surface);
 		border-radius: 3px;
 		overflow: hidden;
 	}

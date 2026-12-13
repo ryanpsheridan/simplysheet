@@ -91,7 +91,7 @@ const breadcrumbSchema = {
 		margin-top: var(--space-xl);
 		padding: var(--space-md);
 		background: var(--color-bg-emphasis);
-		border-radius: var(--radius-md);
+		border-radius: var(--radius-card);
 	}
 	.quiz-callout-text {
 		font-size: var(--text-small);
@@ -105,19 +105,22 @@ const breadcrumbSchema = {
 	.quiz-article-link {
 		margin-top: var(--space-xl);
 	}
+	/* The same white card as every card on the site: hairline, rest shadow,
+	   a 4px lift on hover. */
 	.quiz-article-link a {
 		display: block;
-		background: var(--color-bg-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-md);
+		background: var(--card-bg);
+		border: 1px solid var(--card-border);
+		border-radius: var(--card-radius);
+		box-shadow: var(--card-shadow);
 		overflow: hidden;
 		text-decoration: none;
 		color: inherit;
-		transition: border-color 0.15s, background 0.15s;
+		transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
 	}
 	.quiz-article-link a:hover {
-		border-color: var(--color-text-muted);
-		background: var(--color-bg-panel);
+		transform: translateY(var(--card-lift));
+		box-shadow: var(--card-shadow-hover);
 	}
 	.quiz-article-link img {
 		width: 100%;

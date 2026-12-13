@@ -4,7 +4,7 @@
    everything visual belongs here, because Astro's scoped styles outrank a
    global class and a restated colour or radius silently forks the atom. */
 
-/* ——— Button ———
+/* --- Button ---
 
    .btn plus one variant and an optional size. 12px corners, medium weight,
    and a quick ease-in on colour. Every button hugs its label at every width.
@@ -111,7 +111,7 @@
 	color: var(--color-brand-contrast);
 }
 
-/* ——— Arrow ———
+/* --- Arrow ---
 
    One plain trailing arrow for anything that takes you to another page on
    the site: .btn-arrow on a button, and .calc-product-link below every tool.
@@ -154,7 +154,7 @@ button:hover > .arrow {
 	transform: translateX(3px);
 }
 
-/* ——— Icon button ———
+/* --- Icon button ---
 
    A 44px round control holding one glyph (carousel arrows, the menu button,
    the autoplay pause). The ring is an inset box-shadow, never a border: a
@@ -191,7 +191,7 @@ button:hover > .arrow {
 	height: 1.125rem;
 }
 
-/* ——— Text link ———
+/* --- Text link ---
 
    The quiet "All articles →" link in a section head or under a list. A button
    would outweigh the heading it belongs to. */
@@ -215,7 +215,7 @@ button:hover > .arrow {
 	text-decoration-color: currentColor;
 }
 
-/* ——— Badge ———
+/* --- Badge ---
 
    The one chip for every short factual label: product badges ("Best
    Seller"), article tags, platform tags. Add a new one only if it is
@@ -244,7 +244,7 @@ button:hover > .arrow {
 	box-shadow: var(--shadow-rest);
 }
 
-/* ——— Eyebrow ———
+/* --- Eyebrow ---
 
    An editorial pointer above a heading on a card or promo ("Built for two
    incomes"). Always .eyebrow (layout: it owns its line and hugs its text in
@@ -271,7 +271,7 @@ button:hover > .arrow {
 	border-radius: var(--chip-radius);
 }
 
-/* ——— Label ———
+/* --- Label ---
 
    Small semibold sentence-case text in the secondary tone, with a little
    tracking: form labels, the kicker above a display heading, table heads.
@@ -291,7 +291,7 @@ button:hover > .arrow {
 	margin: 0 0 var(--space-sm);
 }
 
-/* ——— Inputs ———
+/* --- Inputs ---
 
    44px tall (48px on a phone), 8px corners, a control-strength edge that
    clears 3:1, navy on focus. The calculators carry their own field classes
@@ -318,7 +318,7 @@ button:hover > .arrow {
 .select:focus {
 	outline: none;
 	border-color: var(--input-border-focus);
-	box-shadow: 0 0 0 3px rgba(var(--shadow-rgb), 0.12);
+	box-shadow: var(--shadow-focus-halo);
 }
 .select {
 	appearance: none;
@@ -329,7 +329,7 @@ button:hover > .arrow {
 	background-size: 1rem;
 }
 
-/* ——— Pill toggle ———
+/* --- Pill toggle ---
 
    A segmented choice (months, split method). Unselected: white with the
    control edge. Selected: navy fill. 8px corners like every chip. */
@@ -360,7 +360,7 @@ button:hover > .arrow {
 	color: var(--color-on-action);
 }
 
-/* ——— Divider ——— */
+/* --- Divider --- */
 
 .divider {
 	border: 0;
