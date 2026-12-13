@@ -816,6 +816,10 @@ function featureIcon(text: string): string {
 		line-height: var(--leading-normal);
 		color: var(--color-text-secondary);
 		margin: 0;
+		/* The column is wide enough for the screenshots; the copy above
+		   them stops near 72 characters. In em, not ch: Geist's "0" is far
+		   wider than its average letter, so 68ch still ran to 99. */
+		max-width: 33em;
 	}
 
 	.howto-content img {

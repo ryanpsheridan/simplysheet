@@ -19,7 +19,7 @@
   --slate-500:    #858F9D;   /* 3.27:1 on white: input edges, not text */
   --slate-300:    #C3CCD7;   /* 9.30:1 on navy-900 */
   --slate-400:    #A9B4C2;   /* 7.18:1 on navy-900 */
-  --slate-850:    #3A4A5E;   /* the unlit words of the homepage note, on navy */
+  --slate-550:    #6B7686;   /* 3.28:1 on navy-900: the unlit words of the homepage note */
 
   /* Warm paper: the cream hero wash and the sunken surfaces. */
   --cream-100:    #FBF2E2;
