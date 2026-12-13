@@ -67,7 +67,7 @@ body {
 }
 
 ::selection {
-	background: var(--field-sky);
+	background: var(--color-brand);
 	color: var(--color-text-heading);
 }
 

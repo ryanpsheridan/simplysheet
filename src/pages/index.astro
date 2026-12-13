@@ -230,7 +230,7 @@ import FactRow from '../components/molecules/FactRow.astro';
 			/>
 			<ol class="steps" data-reveal-stagger>
 				{steps.map((step, i) => (
-					<StepItem label={step.label} title={step.title} desc={step.desc} field={['sky', 'indigo-tint', 'honey'][i]} />
+					<StepItem label={step.label} title={step.title} desc={step.desc} field={['sky-tint', 'indigo-tint', 'honey-tint'][i]} />
 				))}
 			</ol>
 		</div>
@@ -256,7 +256,7 @@ import FactRow from '../components/molecules/FactRow.astro';
 		</div>
 	</section>
 
-	{/* Quiz: a sky panel, a big line, and a preview of question one */}
+	{/* Quiz: a light sky panel, a big line, and a preview of question one */}
 	<section class="band quiz-band" aria-labelledby="quiz-heading">
 		<div class="quiz-inner" data-reveal>
 			<div class="quiz-copy">
@@ -440,7 +440,7 @@ import FactRow from '../components/molecules/FactRow.astro';
 		margin: 0 auto;
 		padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 4rem);
 		border-radius: var(--radius-panel);
-		background: var(--field-sky);
+		background: var(--field-sky-tint);
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: var(--space-xl);

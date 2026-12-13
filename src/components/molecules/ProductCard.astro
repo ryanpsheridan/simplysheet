@@ -25,10 +25,9 @@ interface Props {
 	cta: string;
 	level?: 'h2' | 'h3';
 	/** card: a white card (default). showcase: a slide in ShowcaseCarousel,
-	    the media a large panel in the product's bold field. */
+	    the media a large panel in the product's tint. */
 	variant?: 'card' | 'showcase';
-	/** A showcase field name for the media; defaults to the product's tint,
-	    or its bold panel colour in the showcase variant. */
+	/** A showcase field name for the media; defaults to the product's tint. */
 	field?: string;
 	/** Load the image eagerly at high priority: only for a card in the first
 	    screen, where its mockup can be the page's largest paint. */
@@ -61,8 +60,7 @@ const src = image ?? d?.midImage;
 const text = desc === false ? undefined : (desc ?? d?.description);
 const chip = badge ?? d?.badge;
 const Title = level;
-const fields = template ? PRODUCT_FIELDS[template.id] : undefined;
-const mediaField = field ?? (variant === 'showcase' ? fields?.panel : fields?.tint);
+const mediaField = field ?? (template ? PRODUCT_FIELDS[template.id] : undefined);
 ---
 
 <a

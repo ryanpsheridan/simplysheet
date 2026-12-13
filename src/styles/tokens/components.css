@@ -116,19 +116,12 @@
   --showcase-bg: var(--color-bg-sunken);
   --showcase-on: var(--color-text-heading);
 }
-[data-showcase="honey"]       { --showcase-bg: var(--field-honey); }
 [data-showcase="honey-tint"]  { --showcase-bg: var(--field-honey-tint); }
-[data-showcase="chartreuse"]  { --showcase-bg: var(--field-chartreuse); }
 [data-showcase="chartreuse-tint"] { --showcase-bg: var(--field-chartreuse-tint); }
-[data-showcase="sky"]         { --showcase-bg: var(--field-sky); }
 [data-showcase="sky-tint"]    { --showcase-bg: var(--field-sky-tint); }
-[data-showcase="clay"]        { --showcase-bg: var(--field-clay); }
 [data-showcase="indigo-tint"] { --showcase-bg: var(--field-indigo-tint); }
 [data-showcase="forest-tint"] { --showcase-bg: var(--field-forest-tint); }
 [data-showcase="oxblood-tint"] { --showcase-bg: var(--field-oxblood-tint); }
-[data-showcase="indigo"]      { --showcase-bg: var(--field-indigo); --showcase-on: var(--color-on-inverse); }
-[data-showcase="forest"]      { --showcase-bg: var(--field-forest); --showcase-on: var(--color-on-inverse); }
-[data-showcase="oxblood"]     { --showcase-bg: var(--field-oxblood); --showcase-on: var(--color-on-inverse); }
 
 @media (max-width: 600px) {
   :root {

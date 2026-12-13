@@ -340,10 +340,10 @@ Section order, top to bottom (the redesign kept the order, the DOM order and eve
 1. **Hero**: `PageHero size="hero"` on the cream wash (`tone="wash"`, the default), with no image: the pill above (`index_hero_pill:tools`), the H1 in `--text-hero` (56px max), a standfirst, and two CTAs that hug their labels and wrap on a phone (a primary button with the internal arrow to `/spreadsheets/`, a secondary outline button to `/tools/`). The owner asked for the hero centered and alone; an earlier two-column version with a laptop stage read as unprofessional. The page's own CSS drops the hero's bottom padding, because the articles band follows directly and brings its own top padding.
 2. **Articles**: straight under the hero, at the owner's request. `SectionHead` + an even `.card-grid` of six `ArticleCard`s, the pinned article first, then the five newest (keep the total a multiple of 3): rounded photo tiles that lift on hover.
 3. **Proof**: one `band--forest` band. Top, two halves of the content column: the `--text-section` statement ("Budget spreadsheets that actually get used.") on the left, three `FactRow`s with line icons on the right between hairline rules (stacks below 960px). Beneath, a quiet "From buyers on Etsy" label over three real Etsy reviews as white `ReviewCard`s on the green. The owner chose forest for this band; the about note further down stays navy. The reviews are picked from the templates collection by their opening words (`REVIEW_PICKS`), never hand-typed; a pick that stops matching drops out (and if none match, the band is just the statement and facts). Each links its product page (`index_review_product:<slug>`).
-4. **Spreadsheets**: `SectionHead` + `ProductGrid layout="rail"`, which renders the `ShowcaseCarousel`, the page's signature moment: each product on its own showcase-color panel (24px radius) with its mockup centered and the name and description under it, the active slide centered at full size, its neighbors peeking in from both edges a step smaller and a little lower. Round previous/next buttons sit under the row (`index_spreadsheets_rail:prev` / `:next`). No autoplay.
-5. **How it works**: a centered `SectionHead` and three `StepItem` cards on a sunken band, each with a tinted label chip (sky, indigo tint, honey).
+4. **Spreadsheets**: `SectionHead` + `ProductGrid layout="rail"`, which renders the `ShowcaseCarousel`, the page's signature moment: each product on its own light showcase tint (24px radius) with its mockup centered and the name and description under it, the active slide centered at full size, its neighbors peeking in from both edges a step smaller and a little lower. Round previous/next buttons sit under the row (`index_spreadsheets_rail:prev` / `:next`). No autoplay.
+5. **How it works**: a centered `SectionHead` and three `StepItem` cards on a sunken band, each with a tinted label chip (sky, indigo and honey tints).
 6. **Free tools**: a plain `SectionHead`, then an even `.card-grid` of six `ToolCard variant="card"` (the tool's white line art on the navy stage, name, two-line description), the pinned tool first (`featuredToolUrl`, currently the 50/30/20 calculator, tagged `index_tools_featured:<toolId>`), then the next five (`index_tools_item:<toolId>`). Keep the total a multiple of 3.
-7. **Quiz band**: a contained sky panel (`--field-sky`, 24px radius) with a `kicker`, a display heading, the quiz CTA (`index_quiz_banner_cta`), and a static, `aria-hidden` card previewing question one.
+7. **Quiz band**: a contained light sky panel (`--field-sky-tint`, 24px radius) with a `kicker`, a display heading, the quiz CTA (`index_quiz_banner_cta`), and a static, `aria-hidden` card previewing question one.
 8. **About note**: centered on `band--inverse` (navy), with the scroll-lit word effect: unlit words in `--color-on-inverse-dim` (3.28:1, the large-text floor, so a reader who stops mid-scroll can still read them), lit words white. A `btn-inverse` under it.
 9. **FAQ**: `Faq layout="split"`; it emits the page's FAQPage JSON-LD. Keep the answers consistent with the template pages' own FAQs.
 10. **Closing**: a contained navy panel (`.closing-card`, the same look as `CtaBanner`): a centered white display heading and two CTAs, `inverse` and `inverse-outline` (`index_closing_cta:spreadsheets`, `index_closing_cta:tools`).
@@ -384,18 +384,19 @@ One anatomy for every card: `.card` > `.card-media` (+ `--contain` for product m
 
 ### Showcase fields
 
-Each product owns one identity color, mapped in one place: `PRODUCT_FIELDS` in `src/consts.ts`, with a `panel` (the bold field, for big panels) and a `tint` (the soft field, for product cards and promos). An element opts in with `data-showcase="<field>"`, which sets `--showcase-bg` and `--showcase-on` (its paired text color) for everything inside it (`tokens/components.css`). The same color appears everywhere that product is shown as a panel: the homepage showcase, the product page hero, product cards, bundles, and in-article promos.
+Each product owns one identity color, a light tint, mapped in one place: `PRODUCT_FIELDS` in `src/consts.ts`. An element opts in with `data-showcase="<field>"`, which sets `--showcase-bg` and `--showcase-on` (its paired text color) for everything inside it (`tokens/components.css`). The same tint appears everywhere that product is shown: the homepage carousel, the product page hero, product cards, bundles, and in-article promos.
 
-| Template | Panel | Tint |
-|---|---|---|
-| `budget-spreadsheet` | honey | honey-tint |
-| `couples-budget-spreadsheet` | indigo | indigo-tint |
-| `debt-payoff-tracker` | clay | oxblood-tint |
-| `savings-goals-tracker` | chartreuse | chartreuse-tint |
-| `net-worth-tracker` | sky | sky-tint |
-| `credit-card-tracker` | forest | forest-tint |
+| Template | Field |
+|---|---|
+| `budget-spreadsheet` | honey-tint |
+| `couples-budget-spreadsheet` | indigo-tint |
+| `debt-payoff-tracker` | oxblood-tint |
+| `savings-goals-tracker` | chartreuse-tint |
+| `net-worth-tracker` | sky-tint |
+| `credit-card-tracker` | forest-tint |
 
-- A showcase color is a field, never text color or small decoration. Saturated or tint was picked per product so its laptop mockup reads clearly against it.
+- **Light tints only.** The redesign shipped a second, saturated panel color per product (honey, indigo, clay, chartreuse, sky, forest) for the carousel slides and product heroes. The owner didn't like the darker, saturated colors next to the light ones, so they and their tokens were removed. Don't bring them back. The homepage step chips and the quiz band use tints too.
+- A showcase color is a field, never text color or small decoration.
 - A new template adds one line to `PRODUCT_FIELDS`; nothing else needs wiring.
 
 ### Components (`src/components`)

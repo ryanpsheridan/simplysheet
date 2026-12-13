@@ -70,19 +70,31 @@ const Title = level;
 		--card-media-width: 8.5rem;
 	}
 	/* Stays a row on a phone: a compact card is a list item, and stacking it
-	   would turn four related links into four full-width thumbnails. */
+	   would turn four related links into four full-width thumbnails. The
+	   photo fills the full height of the card, cropping to fit, as it does on
+	   desktop; a 16:9 thumbnail floating in a taller row left white bands
+	   above and below it. */
 	@media (max-width: 600px) {
 		.card--article-compact {
 			flex-direction: row;
-			align-items: center;
-			gap: var(--space-sm);
+			align-items: stretch;
+			min-height: 7rem;
 			--card-media-width: 6.5rem;
 		}
 		.card--article-compact > .card-media {
 			flex: 0 0 var(--card-media-width);
+			aspect-ratio: auto;
+		}
+		.card--article-compact > .card-media > img {
+			position: absolute;
+			inset: 0;
 		}
 		.card--article-compact > .card-body {
-			padding-top: 0;
+			justify-content: center;
+			padding: var(--space-sm);
+		}
+		.card--article-compact .card-title {
+			font-size: var(--text-h4);
 		}
 	}
 </style>

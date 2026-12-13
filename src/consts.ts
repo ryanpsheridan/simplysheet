@@ -70,17 +70,18 @@ export const CONTACT_EMAIL = 'simplysheetdesign@gmail.com';
 // page's substance changes.
 export const LEGAL_UPDATED = new Date('2026-10-15');
 
-// Each product's showcase colours, named after the fields in
-// src/styles/tokens/components.css ([data-showcase="..."]). `panel` is the bold
-// field behind the product on the homepage carousel and its own page hero;
-// `tint` is the quiet version behind its card in a grid. Every mockup is a dark
-// laptop, so a panel has to be light or mid: the deep oxblood and forest fields
-// swallow its edges. A slug missing here falls back to the sunken surface.
-export const PRODUCT_FIELDS: Record<string, { panel: string; tint: string }> = {
-	'budget-spreadsheet': { panel: 'honey', tint: 'honey-tint' },
-	'couples-budget-spreadsheet': { panel: 'indigo', tint: 'indigo-tint' },
-	'debt-payoff-tracker': { panel: 'clay', tint: 'oxblood-tint' },
-	'savings-goals-tracker': { panel: 'chartreuse', tint: 'chartreuse-tint' },
-	'net-worth-tracker': { panel: 'sky', tint: 'sky-tint' },
-	'credit-card-tracker': { panel: 'forest', tint: 'forest-tint' },
+// Each product's showcase colour, named after the fields in
+// src/styles/tokens/components.css ([data-showcase="..."]): the light tint
+// behind its laptop mockup everywhere it appears, from the homepage carousel
+// and its own page hero to every card and in-article promo. The bold panel
+// colours that once sat behind the carousel slides and product heroes were
+// removed at the owner's request: only the light tints. A slug missing here
+// falls back to the sunken surface.
+export const PRODUCT_FIELDS: Record<string, string> = {
+	'budget-spreadsheet': 'honey-tint',
+	'couples-budget-spreadsheet': 'indigo-tint',
+	'debt-payoff-tracker': 'oxblood-tint',
+	'savings-goals-tracker': 'chartreuse-tint',
+	'net-worth-tracker': 'sky-tint',
+	'credit-card-tracker': 'forest-tint',
 };

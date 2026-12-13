@@ -26,7 +26,7 @@ const TOTAL_QUESTIONS = 7;
 		<span class="quiz-result-label">Your budgeting style</span>
 		<h2 class="quiz-result-title" id={`${id}-style`}></h2>
 		<p class="quiz-result-desc" id={`${id}-desc`}></p>
-		<h3 class="quiz-tip-label">Your Pro-Tip for Growth 💡</h3>
+		<h3 class="quiz-tip-label">One habit to try</h3>
 		<div class="quiz-result-tip" id={`${id}-tip`}></div>
 		<p class="quiz-result-rec" id={`${id}-rec`}></p>
 		<div class="quiz-result-actions">
@@ -139,6 +139,9 @@ const TOTAL_QUESTIONS = 7;
 	:global(.quiz-result-icon svg) {
 		display: block;
 	}
+	/* The result is the payoff of seven questions, so its copy reads in the
+	   body and heading inks, not the secondary grey: on the sunken frame the
+	   grey cleared AA but read as faint. */
 	.quiz-result-label {
 		font-size: var(--text-small);
 		font-weight: var(--weight-medium);
@@ -148,23 +151,26 @@ const TOTAL_QUESTIONS = 7;
 	.quiz-result-title {
 		font-size: var(--text-h2);
 		letter-spacing: var(--tracking-section);
-		color: var(--color-text);
+		color: var(--color-text-heading);
 		margin-bottom: var(--space-sm);
 	}
+	.quiz-result-desc,
+	.quiz-result-tip,
+	.quiz-result-rec {
+		font-size: var(--text-read);
+	}
 	.quiz-result-desc {
-		font-size: var(--text-body);
 		line-height: var(--leading-normal);
-		color: var(--color-text-secondary);
+		color: var(--color-text);
 		margin: 0 0 var(--space-md);
 		max-width: 36rem;
 	}
 	.quiz-tip-label {
 		font-size: var(--text-body);
-		color: var(--color-text);
+		color: var(--color-text-heading);
 		margin: 0 0 var(--space-xs);
 	}
 	.quiz-result-tip {
-		font-size: var(--text-body);
 		line-height: var(--leading-normal);
 		color: var(--color-text);
 		background: var(--tool-surface);
@@ -175,15 +181,17 @@ const TOTAL_QUESTIONS = 7;
 		max-width: 36rem;
 	}
 	.quiz-result-rec {
-		font-size: var(--text-body);
 		line-height: var(--leading-normal);
-		color: var(--color-text-secondary);
+		color: var(--color-text);
 		margin: 0 0 var(--space-md);
 		max-width: 36rem;
 	}
+	/* Buttons hug their labels at every width (see CLAUDE.md, Buttons); the
+	   pair wraps onto two lines on a narrow phone. */
 	.quiz-result-actions {
 		display: flex;
-		flex-direction: column;
+		flex-wrap: wrap;
+		align-items: flex-start;
 		gap: var(--space-xs);
 		max-width: 36rem;
 	}
@@ -195,9 +203,6 @@ const TOTAL_QUESTIONS = 7;
 	@media (max-width: 767px) {
 		.quiz {
 			margin-top: calc(var(--space-md) * 2);
-		}
-		.quiz-result-title {
-			font-size: var(--text-h3);
 		}
 	}
 
@@ -259,17 +264,17 @@ const TOTAL_QUESTIONS = 7;
 			opts: [
 				{ text: "I track every dollar regularly", style: "planner" },
 				{ text: "Keep it simple: spend less than I earn", style: "saver" },
-				{ text: "I have tried budgets but they never stick", style: "spender" },
-				{ text: "I do not really have a budget", style: "avoider" }
+				{ text: "I've tried budgets, but they never stick", style: "spender" },
+				{ text: "I don't really have a budget", style: "avoider" }
 			]
 		},
 		{
 			q: "A friend invites you on a last-minute trip. How do you decide?",
 			opts: [
 				{ text: "Check if my budget can handle it", style: "planner" },
-				{ text: "Say no unless it is really cheap", style: "saver" },
+				{ text: "Say no unless it's really cheap", style: "saver" },
 				{ text: "Say yes, worry about cost later", style: "spender" },
-				{ text: "Say I will think about it, then never reply", style: "avoider" }
+				{ text: "Say I'll think about it, then never reply", style: "avoider" }
 			]
 		},
 		{
@@ -278,15 +283,15 @@ const TOTAL_QUESTIONS = 7;
 				{ text: "Clear goals with timelines and amounts", style: "planner" },
 				{ text: "My main goal is always to save more", style: "saver" },
 				{ text: "I set goals but get sidetracked", style: "spender" },
-				{ text: "I know I should set goals but have not yet", style: "avoider" }
+				{ text: "I know I should set goals, but I haven't yet", style: "avoider" }
 			]
 		},
 		{
 			q: "You see a sale on something you want but do not need. You usually...",
 			opts: [
 				{ text: "Check if it fits the budget first", style: "planner" },
-				{ text: "Skip it. A deal is not a deal if I was not buying it", style: "saver" },
-				{ text: "Grab it, it is on sale!", style: "spender" },
+				{ text: "Skip it. A sale doesn't count if I wasn't going to buy it", style: "saver" },
+				{ text: "Grab it while it's on sale", style: "spender" },
 				{ text: "Leave the tab open for a week", style: "avoider" }
 			]
 		}
@@ -299,8 +304,8 @@ const TOTAL_QUESTIONS = 7;
 			color: "#6D3FCC",
 			iconBg: "#EDE4FF",
 			desc: "You like having a system and knowing exactly where your money goes. Structure gives you confidence, and you feel most at ease when every dollar has a job. Your strength is discipline, and your challenge is staying flexible when plans change.",
-			tip: "Tip: Schedule a monthly \"budget review\" to adjust your plan based on real spending. A budget that adapts is one that lasts.",
-			rec: "You would get the most out of a detailed budget spreadsheet with category tracking and monthly review dashboards.",
+			tip: "Tip: Set a monthly budget review, and adjust next month's plan to what you spent.",
+			rec: "You'd get the most out of a detailed budget spreadsheet with category tracking and a monthly review dashboard.",
 			cta: "Browse budget templates",
 			url: "https://simplysheetdesign.etsy.com/listing/1854773368/budget-spreadsheet-for-google-excel?utm_source=simplysheetdesign.com&utm_medium=referral"
 		},
@@ -309,9 +314,9 @@ const TOTAL_QUESTIONS = 7;
 			icon: "savings",
 			color: "#17916B",
 			iconBg: "#D9F5E7",
-			desc: "You are naturally frugal and feel best when your savings are growing. You are great at saying no to impulse buys, but sometimes you might hold back too much on things that would genuinely improve your life.",
-			tip: "Tip: Set a small \"fun money\" line item in your budget so you can enjoy spending guilt-free. Saving is the goal, not the whole picture.",
-			rec: "A savings goals tracker can help you channel your saving instincts into clear targets with visible progress.",
+			desc: "You're frugal by nature and feel best when your savings are growing. You're good at saying no to impulse buys, but you may hold back on things that would make your life better.",
+			tip: "Tip: Add a small \"fun money\" line to your budget, so some of your spending is planned and guilt-free.",
+			rec: "A savings goals tracker gives each goal a target and a progress bar you can watch fill.",
 			cta: "View savings tracker",
 			url: "https://simplysheetdesign.etsy.com/listing/4483664616/sinking-funds-tracker-google-sheets?utm_source=simplysheetdesign.com&utm_medium=referral"
 		},
@@ -320,9 +325,9 @@ const TOTAL_QUESTIONS = 7;
 			icon: "shopping_bag",
 			color: "#DE5411",
 			iconBg: "#FFE8D1",
-			desc: "You enjoy the present and believe money is meant to be used. You are generous and spontaneous, which makes life fun. Your challenge is building habits that balance today's enjoyment with tomorrow's security.",
+			desc: "You enjoy the present and think money is there to be used. You're generous and spontaneous. The hard part is building habits that leave something for later.",
 			tip: "Tip: Try the 24-hour rule for non-essential purchases over $50. If you still want it tomorrow, go for it.",
-			rec: "A simple daily expense tracker can help you see patterns without feeling restricted. Awareness is the first step.",
+			rec: "A simple expense tracker shows you where your money goes, so you can spot patterns before you set any limits.",
 			cta: "View budget spreadsheet",
 			url: "https://simplysheetdesign.etsy.com/listing/1854773368/budget-spreadsheet-for-google-excel?utm_source=simplysheetdesign.com&utm_medium=referral"
 		},
@@ -331,9 +336,9 @@ const TOTAL_QUESTIONS = 7;
 			icon: "visibility_off",
 			color: "#0E63E0",
 			iconBg: "#DCEDFF",
-			desc: "Money stresses you out, so you tend to put off financial decisions. This is more common than you think, and the good news is that even small steps can build big momentum. You do not need to overhaul everything at once.",
-			tip: "Tip: Start with just one habit: check your bank balance every morning. That is it. Familiarity reduces anxiety over time.",
-			rec: "A straightforward budget spreadsheet with minimal setup can make the first step feel approachable instead of overwhelming.",
+			desc: "Money stresses you out, so you tend to put off financial decisions. That's common, and you don't have to fix everything at once. One small habit is enough to start.",
+			tip: "Tip: Check your bank balance every morning. The more often you look, the less stressful it gets.",
+			rec: "A straightforward budget spreadsheet with very little setup keeps the first step small.",
 			cta: "View simple budget template",
 			url: "https://simplysheetdesign.etsy.com/listing/1854773368/budget-spreadsheet-for-google-excel?utm_source=simplysheetdesign.com&utm_medium=referral"
 		}
@@ -398,7 +403,7 @@ const TOTAL_QUESTIONS = 7;
 		var s = styles[winner];
 		iconEl.innerHTML = iconSvg(s.icon, s.color);
 		iconEl.style.background = s.iconBg;
-		styleEl.textContent = 'Your Budgeting Style: ' + s.name;
+		styleEl.textContent = s.name;
 		descEl.textContent = s.desc;
 		tipEl.innerHTML = s.tip.replace(/^Tip:\s*/, '');
 		recEl.textContent = s.rec;

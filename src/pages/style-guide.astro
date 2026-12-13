@@ -127,19 +127,13 @@ const colorGroups: { name: string; note: string; items: Swatch[] }[] = [
 	},
 	{
 		name: 'Showcase fields',
-		note: 'One bold panel and one light tint per product (PRODUCT_FIELDS in consts.ts): the panel behind its carousel slide and product hero, the tint behind every card of it. The mockups are a dark laptop, so the panels stay light or mid-tone.',
+		note: 'One light tint per product (PRODUCT_FIELDS in consts.ts), behind its mockup everywhere: the carousel slide, its product hero, every card and promo. The mockups are a dark laptop, so the fields stay light.',
 		items: [
-			swatch('--field-honey', 'Honey'),
 			swatch('--field-honey-tint', 'Honey tint'),
-			swatch('--field-indigo', 'Indigo'),
 			swatch('--field-indigo-tint', 'Indigo tint'),
-			swatch('--field-clay', 'Clay'),
 			swatch('--field-oxblood-tint', 'Clay tint'),
-			swatch('--field-chartreuse', 'Chartreuse'),
 			swatch('--field-chartreuse-tint', 'Chartreuse tint'),
-			swatch('--field-sky', 'Sky'),
 			swatch('--field-sky-tint', 'Sky tint'),
-			swatch('--field-forest', 'Forest'),
 			swatch('--field-forest-tint', 'Forest tint'),
 		],
 	},
@@ -472,7 +466,7 @@ const toolThumbnails = [
 				</div>
 
 				<h3 class="guide-label">ProductCard</h3>
-				<p class="guide-note">The uncropped <code>midImage</code>, centered on the product's own tint. The <code>showcase</code> variant (the homepage carousel) puts it on the bold panel. Any field can be overridden, as the template page's bundle cards do.</p>
+				<p class="guide-note">The uncropped <code>midImage</code>, centered on the product's own tint. The <code>showcase</code> variant (the homepage carousel) makes it a large panel in the same tint. Any field can be overridden, as the template page's bundle cards do.</p>
 				<div class="demo card-grid">
 					{templates.slice(0, 3).map((t) => <ProductCard template={t} cta="style_guide" />)}
 				</div>
@@ -491,7 +485,7 @@ const toolThumbnails = [
 				<div class="demo card-grid">
 					{sampleReview && <ReviewCard text={sampleReview.text} name={sampleReview.name} product={templateName(sampleReview.product.data.title)} href={`/spreadsheets/${sampleReview.product.id}/`} cta="style_guide" />}
 					<ol class="demo-steps">
-						<StepItem label="Step 1" title="Pick a spreadsheet" desc="One file for Google Sheets and Excel." field="sky" />
+						<StepItem label="Step 1" title="Pick a spreadsheet" desc="One file for Google Sheets and Excel." field="sky-tint" />
 					</ol>
 					<div class="demo-stack">
 						<ul class="fact-list">
@@ -523,7 +517,7 @@ const toolThumbnails = [
 				<p class="guide-note">The centered opener on every top-level page. <code>tone="wash"</code> (the default) runs the cream wash up under the transparent header; <code>tone="plain"</code> sits on white. <code>size="hero"</code> on the homepage, <code>size="page"</code> elsewhere. With breadcrumbs, the hero left-aligns below 600px. The top of this page is one, minus the wash.</p>
 
 				<h3 class="guide-label">ShowcaseCarousel</h3>
-				<p class="guide-note">Built from the old CardRail: the active slide centered, its neighbors at 0.92 scale, each product on its bold panel. Native scroll with snap, so swipe, trackpad and keyboard all work; round previous and next buttons disable at either end.</p>
+				<p class="guide-note">Built from the old CardRail: the active slide centered, its neighbors at 0.92 scale, each product on its own light tint. Native scroll with snap, so swipe, trackpad and keyboard all work; round previous and next buttons disable at either end.</p>
 				<div class="demo demo--bleed">
 					<ProductGrid templates={templates} layout="rail" ctaPrefix="style_guide" label="example spreadsheets" railCta="style_guide" />
 				</div>
@@ -888,7 +882,7 @@ const toolThumbnails = [
 		display: block;
 		height: 0.75rem;
 		border-radius: var(--radius-full);
-		background: var(--field-sky);
+		background: var(--color-brand);
 	}
 
 	.radii {

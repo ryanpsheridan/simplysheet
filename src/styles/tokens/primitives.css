@@ -31,8 +31,9 @@
 
   /* --- Showcase fields ---
 
-     The bold panels behind product imagery. The mockups are a dark laptop, so
-     only light or mid fields carry them; the dark ones are for bands. */
+     The hues behind product imagery and bands. Panels behind a product use
+     only the -100 tints (see semantic.css); the deeper steps are for the
+     brand fill, the forest band and signals. */
   --indigo-600:   #4A4A9C;   /* white 7.63:1 */
   --indigo-100:   #E6E1F7;   /* navy 9.40:1 */
   --honey-300:    #EFCF86;   /* navy 7.96:1 */

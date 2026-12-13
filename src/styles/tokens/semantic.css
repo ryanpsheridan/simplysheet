@@ -65,21 +65,15 @@
 
   /* --- Showcase fields ---
 
-     Bold panels carry navy text only (the clay is 4.05:1 with secondary
-     text), except indigo, forest and oxblood, which carry white. */
+     Light tints only, behind the dark laptop mockups. Every one carries
+     navy text. The bold panel colours were removed at the owner's request:
+     next to the tints they read as heavy, so don't bring them back. */
 
-  --field-indigo:      var(--indigo-600);
   --field-indigo-tint: var(--indigo-100);
-  --field-honey:       var(--honey-300);
   --field-honey-tint:  var(--honey-100);
-  --field-chartreuse:  var(--chartreuse-300);
   --field-chartreuse-tint: var(--chartreuse-100);
-  --field-sky:         var(--sky-300);
   --field-sky-tint:    var(--sky-100);
-  --field-clay:        var(--oxblood-300);
-  --field-forest:      var(--forest-700);
   --field-forest-tint: var(--forest-100);
-  --field-oxblood:     var(--oxblood-900);
   --field-oxblood-tint: var(--oxblood-100);
 
   /* --- Signal colours ---
