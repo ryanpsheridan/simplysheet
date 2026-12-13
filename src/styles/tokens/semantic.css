@@ -3,14 +3,13 @@
    heading colour and a button fill without the two being coupled by accident.
 
    Every text role clears WCAG AA (4.5:1) on every surface it can sit on: the
-   page, the sunken and emphasis surfaces, the cream wash, and the light
-   showcase tints. Check a new text colour against all of them. */
+   page, the sunken and emphasis surfaces, and the light showcase tints. Check a new text colour against all of them. */
 
 :root {
   /* --- Text --- */
 
   --color-text:           var(--ink-900);    /* 15.91:1 on white */
-  --color-text-heading:   var(--navy-800);   /* 10.79:1 on cream */
+  --color-text-heading:   var(--navy-800);   /* 11.99:1 on white */
   --color-text-secondary: var(--slate-700);  /* 5.45:1 at worst */
   --color-text-muted:     var(--slate-600);  /* 4.73:1 at worst */
   --color-link:           var(--navy-800);
@@ -20,12 +19,12 @@
 
      A layering vocabulary. `bg` is the page and `surface` a card on it.
      `sunken` recesses a band or a tool below the page; `emphasis` is the next
-     step down (chips, soft buttons). `wash` is the cream behind a hero. */
+     step down (chips, soft buttons). There is no hero wash: heroes sit on
+     white (the cream wash was removed at the owner's request). */
   --color-bg:             var(--white);
   --color-bg-surface:     var(--white);
   --color-bg-sunken:      var(--sand-50);
   --color-bg-emphasis:    var(--sand-100);
-  --color-bg-wash:        var(--cream-100);
   --color-bg-inverse:     var(--navy-900);
 
   /* Text on the navy fields: body 15.09:1, secondary 9.30:1, muted 7.18:1. */

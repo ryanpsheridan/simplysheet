@@ -13,7 +13,7 @@
   /* Navy, the brand's dark: headings, primary buttons, the closing band and
      the footer. */
   --navy-900:     #1B2737;   /* 15.09:1 with white */
-  --navy-800:     #283849;   /* 11.99:1 with white, 10.79:1 on cream */
+  --navy-800:     #283849;   /* 11.99:1 with white */
   --slate-700:    #4B5767;   /* 7.35:1 on white, 5.45:1 at worst on a tint */
   --slate-600:    #56606E;   /* 6.38:1 on white, 4.73:1 at worst on a tint */
   --slate-500:    #858F9D;   /* 3.27:1 on white: input edges, not text */
@@ -21,8 +21,7 @@
   --slate-400:    #A9B4C2;   /* 7.18:1 on navy-900 */
   --slate-550:    #6B7686;   /* 3.28:1 on navy-900: the unlit words of the homepage note */
 
-  /* Warm paper: the cream hero wash and the sunken surfaces. */
-  --cream-100:    #FBF2E2;
+  /* Warm paper: the sunken surfaces. */
   --sand-50:      #F7F5F1;
   --sand-100:     #EFEBE4;
   --sand-200:     #E2DED6;

@@ -9,7 +9,6 @@
 
      plain    the white page (no modifier)
      sunken   .band--sunken (or its older name .band--surface), warm off-white
-     wash     .band--wash, the cream that opens a page
      inverse  .band--inverse, deep navy
      forest   .band--forest, deep green
      flush    .band--flush-top drops the top padding to continue the band above
@@ -23,9 +22,6 @@
 .band--surface,
 .band--sunken {
 	background: var(--color-bg-sunken);
-}
-.band--wash {
-	background: linear-gradient(180deg, var(--color-bg-wash) 0%, var(--color-bg) 100%);
 }
 .band--inverse {
 	--focus-ring-color: var(--color-on-inverse);
@@ -53,8 +49,8 @@
 }
 /* Two plain bands in a row share one gap. White on white has no edge to
    pad against, so stacking both paddings read as a hole in the page. */
-.band:not(.band--sunken, .band--surface, .band--wash, .band--inverse, .band--forest)
-	+ .band:not(.band--sunken, .band--surface, .band--wash, .band--inverse, .band--forest) {
+.band:not(.band--sunken, .band--surface, .band--inverse, .band--forest)
+	+ .band:not(.band--sunken, .band--surface, .band--inverse, .band--forest) {
 	padding-top: 0;
 }
 .band-inner {

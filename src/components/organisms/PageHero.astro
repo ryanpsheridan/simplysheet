@@ -5,10 +5,9 @@ import Breadcrumbs from '../molecules/Breadcrumbs.astro';
 //
 //   size="hero"   the homepage only: --text-hero headline, larger standfirst
 //   size="page"   every other page: --text-display headline
-//   tone="wash"   the cream wash fading to white (default). It starts under
-//                 the sticky header, which is transparent until the page
-//                 scrolls, so the wash runs to the top of the screen.
-//   tone="plain"  the white page
+//
+// It sits on the white page. The cream wash that once faded down from the top
+// of every hero was removed at the owner's request (it read as too yellow).
 //
 // Slots:
 //   before   above the title (a badge, the 404 glyph)
@@ -31,14 +30,13 @@ interface Props {
 	title: string;
 	desc?: string;
 	size?: 'hero' | 'page';
-	tone?: 'wash' | 'plain';
 	crumbs?: Crumb[];
 }
 
-const { title, desc, size = 'page', tone = 'wash', crumbs } = Astro.props;
+const { title, desc, size = 'page', crumbs } = Astro.props;
 ---
 
-<section class:list={['page-hero', `page-hero--${size}`, `page-hero--${tone}`, { 'page-hero--has-crumbs': Boolean(crumbs) }]}>
+<section class:list={['page-hero', `page-hero--${size}`, { 'page-hero--has-crumbs': Boolean(crumbs) }]}>
 	<div class="page-hero-inner">
 		{crumbs && <Breadcrumbs crumbs={crumbs} centered />}
 		<slot name="before" />
@@ -59,15 +57,6 @@ const { title, desc, size = 'page', tone = 'wash', crumbs } = Astro.props;
 	.page-hero--hero {
 		--hero-pad-top: clamp(4rem, 9vw, 7rem);
 		padding-bottom: clamp(4rem, 8vw, 6rem);
-	}
-	/* The wash slides up under the transparent header (its height plus any
-	   status-bar inset) and takes that much back as padding, so the copy
-	   stays where it was and the cream reaches the top of the screen. */
-	.page-hero--wash {
-		--under-header: calc(var(--header-height) + env(safe-area-inset-top, 0px));
-		margin-top: calc(-1 * var(--under-header));
-		padding-top: calc(var(--hero-pad-top) + var(--under-header));
-		background: linear-gradient(180deg, var(--color-bg-wash) 0%, var(--color-bg-wash) 35%, var(--color-bg) 100%);
 	}
 	.page-hero-inner {
 		max-width: 52rem;

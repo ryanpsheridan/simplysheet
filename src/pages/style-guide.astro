@@ -102,12 +102,11 @@ const colorGroups: { name: string; note: string; items: Swatch[] }[] = [
 	},
 	{
 		name: 'Surfaces',
-		note: 'Depth, not taste: the page and cards are white, a recessed band or tool is sunken, chips sit on emphasis, a page hero opens on the cream wash. Each ratio is the faintest text role that sits on it.',
+		note: 'Depth, not taste: the page and cards are white, a recessed band or tool is sunken, chips sit on emphasis. Each ratio is the faintest text role that sits on it.',
 		items: [
 			swatch('--color-bg', 'Page', '--color-text-muted', 'muted text'),
 			swatch('--color-bg-sunken', 'Sunken', '--color-text-muted', 'muted text'),
 			swatch('--color-bg-emphasis', 'Emphasis', '--color-text-muted', 'muted text'),
-			swatch('--color-bg-wash', 'Wash', '--color-text-muted', 'muted text'),
 			swatch('--color-bg-inverse', 'Inverse', '--color-on-inverse-muted', 'muted text'),
 			swatch('--color-forest', 'Forest', '--color-on-forest-secondary', 'secondary text'),
 		],
@@ -504,17 +503,16 @@ const toolThumbnails = [
 				<SectionHead align="start" title="Organisms" desc="Whole sections, in src/components/organisms/ with the layout primitives in src/styles/organisms.css. A new page or section should need no new card, grid or section CSS of its own." />
 
 				<h3 class="guide-label">Section</h3>
-				<p class="guide-note">A page is a stack of full-bleed <code>.band</code> sections, each with a <code>.band-inner</code> held to the content width. Plain and sunken bands alternate; the wash opens a page; inverse (navy) and forest carry the statement bands. <code>.band--flush-top</code> continues the band above it.</p>
+				<p class="guide-note">A page is a stack of full-bleed <code>.band</code> sections, each with a <code>.band-inner</code> held to the content width. Plain and sunken bands alternate; inverse (navy) and forest carry the statement bands. <code>.band--flush-top</code> continues the band above it.</p>
 				<div class="band-samples">
 					<div class="band-sample">Plain</div>
 					<div class="band-sample band--sunken">Sunken</div>
-					<div class="band-sample band--wash">Wash</div>
 					<div class="band-sample band--inverse">Inverse</div>
 					<div class="band-sample band--forest">Forest</div>
 				</div>
 
 				<h3 class="guide-label">PageHero</h3>
-				<p class="guide-note">The centered opener on every top-level page. <code>tone="wash"</code> (the default) runs the cream wash up under the transparent header; <code>tone="plain"</code> sits on white. <code>size="hero"</code> on the homepage, <code>size="page"</code> elsewhere. With breadcrumbs, the hero left-aligns below 600px. The top of this page is one, minus the wash.</p>
+				<p class="guide-note">The centered opener on every top-level page, on the white page. <code>size="hero"</code> on the homepage, <code>size="page"</code> elsewhere. With breadcrumbs, the hero left-aligns below 600px. The top of this page is one.</p>
 
 				<h3 class="guide-label">ShowcaseCarousel</h3>
 				<p class="guide-note">Built from the old CardRail: the active slide centered, its neighbors at 0.92 scale, each product on its own light tint. Native scroll with snap, so swipe, trackpad and keyboard all work; round previous and next buttons disable at either end.</p>
@@ -543,7 +541,7 @@ const toolThumbnails = [
 				</div>
 
 				<h3 class="guide-label">Header, Footer, Toc and CookieConsent</h3>
-				<p class="guide-note">The header is a sticky bar, transparent over the wash and white once the page scrolls: logo left, links centered, the primary CTA right; below 860px, the logo and a ringed menu button. The footer is deep navy. The Toc marks the current section in navy with a dot. The cookie banner is a white overlay panel. Each appears on this page in its real place.</p>
+				<p class="guide-note">The header is a sticky bar, transparent at the top of the page and white with a hairline once it scrolls: logo left, links centered, the primary CTA right; below 860px, the logo and a ringed menu button. The footer is deep navy. The Toc marks the current section in navy with a dot. The cookie banner is a white overlay panel. Each appears on this page in its real place.</p>
 			</div>
 		</section>
 
