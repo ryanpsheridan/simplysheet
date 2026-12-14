@@ -37,6 +37,11 @@ try {
 		}),
 	});
 	console.log(`[indexnow] Submitted ${urlList.length} URLs — status ${response.status}`);
+	if (!response.ok) {
+		// IndexNow puts the rejection reason in the body (e.g. why a key failed).
+		const body = (await response.text()).slice(0, 500);
+		console.log(`[indexnow] Rejected: ${body || '(empty response body)'}`);
+	}
 } catch (err) {
 	console.log(`[indexnow] Skipping — request failed: ${err.message}`);
 }
