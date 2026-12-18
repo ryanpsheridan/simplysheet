@@ -7,15 +7,17 @@ interface Props {
 	title: string;
 	description: string;
 	noindex?: boolean;
+	/** Share image (og:image). Defaults to the site-wide og-default.png. */
+	image?: string;
 }
 
-const { title, description, noindex } = Astro.props;
+const { title, description, noindex, image } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} noindex={noindex} />
+		<BaseHead title={title} description={description} noindex={noindex} image={image} />
 		<!-- Marks that scripts run, so the scroll-reveal starting state (base.css)
 		     only ever hides content a script is there to show again. -->
 		<script is:inline>document.documentElement.classList.add('js');</script>

@@ -39,7 +39,8 @@ The primary goal of this site is organic Google discovery. Every change — new 
 - Article titles (which become the JSON-LD `headline`) should be optimized for both SEO (search engines) and AEO (AI engines / answer engines). Use natural question-style or how-to phrasing that matches what people actually search for.
 - Article slugs should match high-volume search phrases when possible (e.g. `how-to-pay-off-debt` instead of `debt-payoff`).
 - The site already has a sitemap (`/sitemap-index.xml`), canonical URLs, and Open Graph tags — these are handled automatically by `BaseHead.astro`.
-- Social crawlers (Facebook, iMessage, Slack, etc.) can't render SVG for link previews, so `BaseHead.astro` points `og:image`/`twitter:image` at a PNG counterpart when an article's image is an SVG (`.svg` swapped for `.png`). Article photos are JPEGs, which crawlers read as they are, so they need no counterpart. `prebuild` runs `scripts/generate-og-images.mjs`, which still rasterizes `og-default.svg` and the archived `card-v4-*.svg` set.
+- Share images (`og:image`/`twitter:image`, set in `BaseHead.astro`) are always the page's own image, and image only: no text on them, since the platform already prints the title and description under the preview. An article shares its photo; a template page its product mockup; a tool or the quiz its own card, `public/images/og/tool-{toolId}.png` (the tool's line illustration on the navy stage, as on its `ToolCard`; `CalculatorLayout` picks it by URL, the quiz page passes it through `BaseLayout`'s `image` prop); every other page the site-wide `public/images/og-default.png` (the budget template mockup on its honey field). The tool cards and the default are drawn by `node --experimental-strip-types scripts/generate-share-images.mjs` (Playwright, 1200x630) and committed, not built: rerun it when a tool is added or its illustration changes, or a new tool page shares a missing image.
+- Social crawlers can't render SVG for link previews, so `BaseHead.astro` swaps an SVG image for its PNG counterpart (`.svg` to `.png`). `prebuild` runs `scripts/generate-og-images.mjs`, which rasterizes the archived `card-v4-*.svg` set for that.
 
 ## Click Tracking — `data-cta`
 
@@ -316,7 +317,7 @@ The articles hub is statically paginated for SEO/AEO crawlability — there is n
 
 Every article and tool page has a "Pinterest" pill in its action row (`.action-row` / `.action-btn` in `molecules.css`, shared by `ArticleLayout` and `CalculatorLayout`), from `src/components/PinterestSave.astro`. It is a plain link to Pinterest's save page with the URL, image, and description prefilled: no Pinterest script, no cookies, so nothing to add to the CSP, the consent banner, or `privacy.astro`. Keep it that way; Pinterest's own widget script would need all three.
 
-- The image is the page's own pin when `scripts/pins/queue.json` has a non-product entry whose `source` is the article id or tool slug (`pinImageFor()` in `src/utils/pins.ts`; a video pin uses its PNG still). Otherwise articles fall back to their photo and tools to `og-default.png`. So queueing a pin for a page upgrades its Save image automatically.
+- The image is the page's own pin when `scripts/pins/queue.json` has a non-product entry whose `source` is the article id or tool slug (`pinImageFor()` in `src/utils/pins.ts`; a video pin uses its PNG still). Otherwise articles fall back to their photo and tools to their share card (`/images/og/tool-{toolId}.png`). So queueing a pin for a page upgrades its Save image automatically.
 - Article audio narration was removed in November 2026 (component, MP3s, generator script). Don't bring it back without usage data that says people played it.
 
 ## Topic Hubs (`/guides/`)
