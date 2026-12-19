@@ -7,6 +7,9 @@ How Claude Code, Codex and ChatGPT share work across Ryan's website projects, fr
 | `AGENTS.md`, `PROJECT_STATUS.md` | each repo's root, committed | shared by all three agents, cloud and local |
 | `skills/ai-collab-setup/` | your account's custom skills (cloud), and `~/.claude/skills/` (local) | run once per repo to create those two files |
 | `global-CLAUDE.md` | `~/.claude/CLAUDE.md` | local Claude Code only |
+| `agents-workflow-block.md` | pasted into every site's `AGENTS.md`, between the `ai-workflow` markers | the shared "Working with Codex and ChatGPT" section |
+
+Sites set up so far: `simplysheet`, `ryansheridan`, `unexpected-detail`, `adoggie4you`, `west-oaks-design`, `client-site-starter` (so every new client site starts with it). To change the shared section, edit `agents-workflow-block.md`, then ask a session with those repos to paste the new version into each one between the markers.
 
 The workflow rules travel inside each repo's `AGENTS.md`, which `CLAUDE.md` imports. That is what makes the cloud route work: a cloud session starts from a fresh container with no home-folder settings, but it always has the repo.
 

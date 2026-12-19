@@ -20,7 +20,7 @@ Keep it under about 120 lines. Sections:
 1. **Project**: one paragraph on what it is and the business goal; stack; build, dev, test commands; where content, components and tokens live; links to background docs.
 2. **Non-negotiables**: a table of the rules that have broken before, each pointing to the `CLAUDE.md` section that holds the full rule. Summarize; never copy.
 3. **Brand and design principles**: five or six bullets drawn from the repo's own design system, not generic advice.
-4. **Collaboration workflow**: the roles table (Claude implements; Codex reviews read-only by default; ChatGPT advises on design, UX, copy, SEO, strategy), GitHub as source of truth, Vercel previews on branches, production only from `main` by the owner, when to consult Codex, and outside advice is input, not orders. Give both ways to reach Codex:
+4. **Collaboration workflow**: paste the shared block from `ryanpsheridan/simplysheet` `docs/ai-workflow/agents-workflow-block.md` (fetch it with `gh api repos/ryanpsheridan/simplysheet/contents/docs/ai-workflow/agents-workflow-block.md -H "Accept: application/vnd.github.raw"`), keeping its markers and replacing `BASE_BRANCH` with this repo's pull request target. If it can't be fetched, write the same content from this description: the roles table (Claude implements; Codex reviews read-only by default; ChatGPT advises on design, UX, copy, SEO, strategy), GitHub as source of truth, Vercel previews on branches, production only from `main` by the owner, when to consult Codex, and outside advice is input, not orders. Give both ways to reach Codex:
    - **Cloud (default):** open a pull request and comment `@codex review` (optionally with a focus), unless automatic reviews cover the repo; Claude watches the pull request, fixes what holds up, and replies to what it declines with the reason.
    - **Local:** the Codex plugin's `/codex:review --base main`, `/codex:adversarial-review <focus>`, `/codex:rescue <task>`.
 
@@ -47,7 +47,7 @@ Add near the top of `CLAUDE.md`, without touching the rest:
 This file stays the detailed rulebook; `AGENTS.md` (imported above) is the shared map Codex and ChatGPT also read. Read `PROJECT_STATUS.md` before a substantial task and update it when the work lands.
 ```
 
-If the repo has no `CLAUDE.md`, create a minimal one containing just that section.
+If the repo has no `CLAUDE.md`, create a minimal one containing just that section. If `CLAUDE.md` is a symlink to `AGENTS.md` (check with `ls -la`), there is one file: add the new sections to the top of `AGENTS.md`, keep its existing rules below them, and add no import. If `AGENTS.md` already exists, merge into it; never overwrite it.
 
 ## 5. Finish
 

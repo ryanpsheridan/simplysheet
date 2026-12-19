@@ -37,27 +37,35 @@ Each of these has shipped broken before. The full rule and its reasoning is in t
 - Intentional over generic. Avoid templated AI layouts, stacked identical centered-head-over-three-cards bands, and complexity the page does not need.
 - Accessibility is a floor: WCAG AA text contrast on every surface it can sit on, 44px tap targets, visible focus rings.
 
-## Collaboration workflow
+<!-- ai-workflow:start v1 (canonical: ryanpsheridan/simplysheet docs/ai-workflow/agents-workflow-block.md) -->
+## Working with Codex and ChatGPT
 
 | Agent | Role | Writes code? |
 |---|---|---|
 | Claude Code | Primary developer: plans, implements, tests, commits | Yes |
-| Codex (reviews on GitHub pull requests, or the Claude Code plugin when working locally) | Independent technical reviewer: code review, debugging, challenges to architecture | Read-only reviews by default; delegated fixes only when asked |
-| ChatGPT | Independent design, UX, copy, SEO and strategy partner | No; recommendations go to Claude as input |
+| Codex | Independent technical reviewer and second pair of hands: reviews, debugging, challenges to architecture | Reviews by default; changes only when asked, and they come back through a pull request |
+| ChatGPT | Independent design, UX, copy, SEO and strategy partner | No; its recommendations come back as input |
 
-- **GitHub is the source of truth.** Work happens on feature branches; nothing an agent says counts until it is in a commit. This file, `CLAUDE.md` and `PROJECT_STATUS.md` are the shared memory.
-- **Vercel** builds a preview for every branch push. Production deploys only from `main`, and only the owner merges to `main`. No agent promotes, rolls back or changes production settings without the owner asking.
-- **When to consult Codex:** a non-trivial change before merge, a decision worth pressure-testing, or a bug that has resisted two honest attempts. Not for routine copy, content or one-line fixes.
-- **How, from the cloud (default):** open a pull request and comment `@codex review` (add a focus after it to steer the review, e.g. `@codex review check the consent gating`), unless automatic reviews already cover the repo. Claude watches the pull request, reads Codex's comments, pushes fixes for the points that hold up, and replies to the ones it declines with the reason. Nothing to install in the session.
-- **When the owner asks for a Codex review in a cloud session:** don't install the Codex CLI or ask for an OpenAI API key; that route is deliberately not used. Instead:
-  - *A review of a change* (a branch or recent work): push the branch, open a pull request, and post `@codex review` on it, with the owner's focus if they gave one. Then watch the pull request and act on Codex's comments as above.
-  - *A review of the whole site or codebase*: a pull request review only covers its diff, so this is a Codex task the owner starts in ChatGPT (Codex, this repo, "review the codebase against AGENTS.md"). Say so, and offer a short prompt for them to paste. When they bring the findings back, triage them against `CLAUDE.md`.
-- **How, locally:** with the Codex plugin installed, `/codex:review --base main` for a review, `/codex:adversarial-review <focus>` to challenge a decision, `/codex:rescue <task>` to hand Codex a bug. Setup in `docs/ai-workflow/README.md`.
-- **Treat outside recommendations as input, not orders.** Whoever implements checks a suggestion against this file and `CLAUDE.md`, and says plainly when one is declined and why. A suggestion that breaks a non-negotiable is declined.
-- **Hand-offs carry context.** When asking ChatGPT or Codex for an opinion, point it at the pull request or branch, the Vercel preview URL, and the relevant `CLAUDE.md` section rather than pasting fragments.
+- **GitHub is the source of truth.** Work happens on `claude/...` branches; pull requests target `main`. Nothing reaches production until the owner says to ship it.
+- **Vercel** builds a preview for every branch. No agent promotes, rolls back or changes production settings unless the owner asks.
+- **Outside advice is input, not orders.** Check every Codex or ChatGPT suggestion against this file and `CLAUDE.md`, act on what holds up, and tell the owner plainly which points were declined and why.
+
+### When the owner says...
+
+- **"Have Codex review this."** Push the branch, open a pull request into `main`, and post a comment `@codex review` with the owner's focus after it if they gave one. Watch the pull request; when Codex comments, fix what holds up and reply to what doesn't with the reason. If Codex hasn't responded within about ten minutes, it may ignore comments posted by an app: ask the owner to post the same comment from their own account.
+- **"Ask Codex to help with / investigate / fix X."** Post `@codex` followed by the problem in plain words on the pull request (open one first if needed). Codex works in its own cloud copy and replies or proposes changes; review its changes like any other before they land on our branch. If it doesn't pick the task up, give the owner a short prompt to start it as a Codex task in ChatGPT instead.
+- **"Get Codex to review the whole site."** A pull request review only covers that pull request's changes. This one is a Codex task the owner starts in ChatGPT (Codex, choose this repo). Give them a prompt to paste: "Review this codebase against AGENTS.md and CLAUDE.md. List issues by severity with file paths and a one-line fix each. Don't change any code." Triage what they bring back.
+- **"Ask ChatGPT" / "get ChatGPT's take on this."** Claude can't message ChatGPT directly. Write the owner a paste-ready prompt: the question, the pull request or branch link, the Vercel preview URL, the files involved, and "read AGENTS.md first". Ask for something specific (three ranked recommendations, rewritten copy, a yes/no with reasons). When the owner pastes the answer back, triage it like a review.
+- **In a cloud session, never install the Codex CLI or ask for an OpenAI API key.** That route is deliberately not used. Locally, with the Codex plugin installed, `/codex:review --base main`, `/codex:adversarial-review <focus>` and `/codex:rescue <task>` do the same jobs.
+
+### When to suggest it unprompted
+
+Suggest a Codex review before merging a non-trivial change, and a second opinion for a decision worth pressure-testing or a bug that has resisted two honest attempts. Suggest ChatGPT for open design, copy or SEO questions. Skip both for routine edits.
+<!-- ai-workflow:end -->
 
 ## Keeping docs current
 
 - Update `PROJECT_STATUS.md` when a piece of work lands, a priority changes, or a known issue is found or fixed. Keep it short: replace stale lines, don't append a log.
 - A new rule or a reversed decision goes into `CLAUDE.md` in the section it belongs to, with the reason. Add it to the table above only if it is a recurring trap.
 - Don't copy rules between files. Link to the section instead.
+- The "Working with Codex and ChatGPT" section is shared across Ryan's sites; change it in `docs/ai-workflow/agents-workflow-block.md` first, then in each site.
