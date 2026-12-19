@@ -4,6 +4,12 @@
 
 Astro-based personal finance content site. Articles in `src/content/articles/` (`.md` or `.mdx`). Design tokens in `src/styles/tokens.css`. Fonts are self-hosted (`src/styles/fonts.css`), preloaded in `src/components/BaseHead.astro`.
 
+## Shared Context With Codex and ChatGPT
+
+@AGENTS.md
+
+This file stays the detailed rulebook; `AGENTS.md` (imported above) is the short shared map that Codex and ChatGPT also read, and it holds the collaboration workflow. Read `PROJECT_STATUS.md` before starting a substantial task, and update it when the work lands. When the Codex plugin is available, follow "When to consult Codex" in `AGENTS.md`; weigh its findings and ChatGPT's recommendations against this file before acting on them.
+
 ## Product Images — Right-Aligned Hero vs. Centered Thumbnails
 
 There are two product image assets per template, and they are **not interchangeable**:
