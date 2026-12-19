@@ -11,7 +11,7 @@ Goal: one short shared map (`AGENTS.md`) that Codex and ChatGPT read natively, o
 
 - Read `CLAUDE.md`, any existing `AGENTS.md`, `README.md`, `package.json`, deploy config (`vercel.json`, `netlify.toml`), and `docs/`.
 - `git log --since="6 weeks ago" --oneline` for recent work; grep for TODO/FIXME; note any doc that contradicts the code.
-- Check whether Codex is reachable here: `command -v codex && codex login status`. In a cloud session it usually isn't; that is fine, the docs still help.
+- Note whether this is a cloud or local session (`command -v codex && codex login status` succeeds only where the local plugin route is set up). Either way the docs are the same; only the closing instructions to the owner differ.
 
 ## 2. AGENTS.md (create, or merge into an existing one)
 
@@ -20,7 +20,11 @@ Keep it under about 120 lines. Sections:
 1. **Project**: one paragraph on what it is and the business goal; stack; build, dev, test commands; where content, components and tokens live; links to background docs.
 2. **Non-negotiables**: a table of the rules that have broken before, each pointing to the `CLAUDE.md` section that holds the full rule. Summarize; never copy.
 3. **Brand and design principles**: five or six bullets drawn from the repo's own design system, not generic advice.
-4. **Collaboration workflow**: the roles table (Claude implements; Codex reviews read-only by default; ChatGPT advises on design, UX, copy, SEO, strategy), GitHub as source of truth, Vercel previews on branches, production only from `main` by the owner, when to consult Codex, and outside advice is input, not orders.
+4. **Collaboration workflow**: the roles table (Claude implements; Codex reviews read-only by default; ChatGPT advises on design, UX, copy, SEO, strategy), GitHub as source of truth, Vercel previews on branches, production only from `main` by the owner, when to consult Codex, and outside advice is input, not orders. Give both ways to reach Codex:
+   - **Cloud (default):** open a pull request and comment `@codex review` (optionally with a focus), unless automatic reviews cover the repo; Claude watches the pull request, fixes what holds up, and replies to what it declines with the reason.
+   - **Local:** the Codex plugin's `/codex:review --base main`, `/codex:adversarial-review <focus>`, `/codex:rescue <task>`.
+
+   This section must stand on its own: cloud sessions have no `~/.claude/CLAUDE.md`, so the repo's `AGENTS.md` is the only place they learn the workflow.
 5. **Keeping docs current**: when to update which file.
 
 If an `AGENTS.md` already exists, keep its content and fold these sections in; don't rewrite what is still true.
@@ -47,4 +51,4 @@ If the repo has no `CLAUDE.md`, create a minimal one containing just that sectio
 
 - Check the new files for em dashes and remove them.
 - Commit on a feature branch with a message like "Shared agent context: AGENTS.md and PROJECT_STATUS.md", push, and do not merge.
-- Tell the owner what you inferred versus what you verified, and what they still need to do on their own machine (Codex plugin install and sign-in).
+- Tell the owner what you inferred versus what you verified, and the one step only they can do: turn on Codex code review for this repo in ChatGPT's Codex settings. Mention the local plugin only if they work locally on this repo.

@@ -1,27 +1,49 @@
 # AI workflow kit
 
-How Claude Code, Codex and ChatGPT share work across Ryan's website projects. This folder is the canonical copy; nothing here is specific to SimplySheet except this repo's own `AGENTS.md` and `PROJECT_STATUS.md` at the root.
+How Claude Code, Codex and ChatGPT share work across Ryan's website projects, from the cloud (the default) or locally. This folder is the canonical copy; nothing here is specific to SimplySheet except this repo's own `AGENTS.md` and `PROJECT_STATUS.md` at the root.
 
 | File | Goes where | Scope |
 |---|---|---|
-| `global-CLAUDE.md` | append to `~/.claude/CLAUDE.md` | every repo, every Claude Code session on that machine |
-| `skills/ai-collab-setup/` | copy to `~/.claude/skills/ai-collab-setup/` | run once per repo to create `AGENTS.md` and `PROJECT_STATUS.md` |
-| `AGENTS.md`, `PROJECT_STATUS.md` | each repo's root, committed | shared by all three agents for that repo |
+| `AGENTS.md`, `PROJECT_STATUS.md` | each repo's root, committed | shared by all three agents, cloud and local |
+| `skills/ai-collab-setup/` | your account's custom skills (cloud), and `~/.claude/skills/` (local) | run once per repo to create those two files |
+| `global-CLAUDE.md` | `~/.claude/CLAUDE.md` | local Claude Code only |
 
-Why this split: always-on rules belong in the global `CLAUDE.md`; a skill is for an action you take occasionally (bootstrapping a repo); per-project facts belong in the repo, where Codex and ChatGPT can read them too.
+The workflow rules travel inside each repo's `AGENTS.md`, which `CLAUDE.md` imports. That is what makes the cloud route work: a cloud session starts from a fresh container with no home-folder settings, but it always has the repo.
 
-## 1. Install the Codex plugin (on your Mac, once)
+## Cloud route (default): Codex reviews on GitHub
 
-The plugin runs your local Codex CLI with your ChatGPT sign-in, so it belongs in Claude Code on your own machine, not in a cloud session. Requires Node 18.18+.
+Codex's cloud version (in ChatGPT, under Codex) connects to GitHub and reviews pull requests on your ChatGPT plan. Nothing is installed in the Claude Code session.
+
+**One-time setup, in ChatGPT:**
+
+1. Open Codex and connect your GitHub account, if it isn't already.
+2. In Codex's settings, add each repo and turn on code review for it. Optionally turn on automatic reviews so every pull request gets one without asking.
+
+**Each change:**
+
+1. In a cloud Claude Code session, Claude builds on a branch and opens a pull request when you ask. Vercel posts a preview link on it.
+2. Comment `@codex review` on the pull request (skip this if automatic reviews are on). Add a focus to steer it: `@codex review question whether the consent gating covers the new embed`.
+3. Ask Claude to watch the pull request. It reads Codex's comments as they arrive, pushes fixes for the points that hold up, and replies to the ones it declines with the reason.
+4. For design, UX, copy or SEO, give ChatGPT the pull request and the preview URL and ask it to read `AGENTS.md` first. Paste its recommendations back to Claude; they are input, not orders.
+5. You merge to `main` when you're happy. That is the only path to production.
+
+**New repo:** in a cloud session on that repo, ask "set up this repo for Codex and ChatGPT" and the `ai-collab-setup` skill drafts `AGENTS.md` and `PROJECT_STATUS.md` on a branch. For the skill to be there in cloud sessions, add `skills/ai-collab-setup/` to your account's custom skills, where your other custom skills live (zip the folder if the upload asks for one). Then turn on Codex review for the new repo as in step 2 of the setup.
+
+## Local route (optional): the Codex plugin in Claude Code
+
+For when you are working on your Mac and want Codex inside the session itself. It runs your local Codex CLI with your ChatGPT sign-in. Requires Node 18.18+.
 
 In a terminal:
 
 ```bash
 npm install -g @openai/codex
 codex login            # choose "Sign in with ChatGPT"; opens the browser
+mkdir -p ~/.claude/skills
+cat docs/ai-workflow/global-CLAUDE.md >> ~/.claude/CLAUDE.md
+cp -R docs/ai-workflow/skills/ai-collab-setup ~/.claude/skills/
 ```
 
-Then inside Claude Code (any repo):
+Then inside Claude Code:
 
 ```text
 /plugin marketplace add openai/codex-plugin-cc
@@ -30,38 +52,21 @@ Then inside Claude Code (any repo):
 /codex:setup
 ```
 
-`/codex:setup` should report Codex as installed and signed in. Usage counts against your ChatGPT plan's Codex limits. Leave the review gate off (it is off by default); it can loop and drain limits.
+`/codex:setup` should report Codex installed and signed in. Usage counts against your ChatGPT plan's Codex limits. Leave the review gate off (the default); it can loop and drain limits.
 
-First run, on any branch with changes:
+| Command | Use |
+|---|---|
+| `/codex:review --base main --background` | read-only review of the branch |
+| `/codex:adversarial-review <focus>` | challenge a design decision |
+| `/codex:rescue <task>` | hand Codex a bug or task |
+| `/codex:status`, `/codex:result` | check on background jobs |
 
-```text
-/codex:review --base main --background
-/codex:status
-/codex:result
-```
-
-Optional per-repo defaults go in `.codex/config.toml` (only loaded once you trust the project in Codex):
+Optional per-repo defaults go in `.codex/config.toml`, loaded once you trust the project in Codex:
 
 ```toml
 model_reasoning_effort = "high"
 ```
 
-## 2. Install the global rules and the skill (on your Mac, once)
+## Why not the plugin in the cloud
 
-From a checkout of this repo:
-
-```bash
-mkdir -p ~/.claude/skills
-cat docs/ai-workflow/global-CLAUDE.md >> ~/.claude/CLAUDE.md
-cp -R docs/ai-workflow/skills/ai-collab-setup ~/.claude/skills/
-```
-
-Restart Claude Code. In any other website repo, ask "set up this repo for Codex and ChatGPT" (or `/ai-collab-setup`), and it will inspect the repo and draft `AGENTS.md` and `PROJECT_STATUS.md` on a branch.
-
-## 3. ChatGPT
-
-ChatGPT is already connected to GitHub and Vercel. When asking it for design, UX, copy or SEO feedback, give it the repo, the branch, and the Vercel preview URL, and ask it to read `AGENTS.md` first. Bring its recommendations back to Claude Code as input; Claude checks them against `CLAUDE.md` and says what it declines.
-
-## Cloud sessions
-
-Claude Code on the web runs in a fresh container that can't reach OpenAI by default and has no Codex sign-in, so the `/codex:*` commands work only in local Claude Code. Cloud sessions still read `AGENTS.md` and `PROJECT_STATUS.md`, so the shared context holds either way.
+It can be done, but it costs more than it gives. The cloud container can't reach OpenAI by default, Codex would need installing at the start of every session, and a ChatGPT sign-in doesn't survive between sessions, so it would mean an OpenAI API key, billed separately from your ChatGPT plan. Pull request reviews give the same second opinion on your existing plan.

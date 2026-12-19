@@ -42,14 +42,16 @@ Each of these has shipped broken before. The full rule and its reasoning is in t
 | Agent | Role | Writes code? |
 |---|---|---|
 | Claude Code | Primary developer: plans, implements, tests, commits | Yes |
-| Codex (via the Claude Code plugin) | Independent technical reviewer: code review, debugging, challenges to architecture | Read-only reviews by default; delegated fixes only when asked |
+| Codex (reviews on GitHub pull requests, or the Claude Code plugin when working locally) | Independent technical reviewer: code review, debugging, challenges to architecture | Read-only reviews by default; delegated fixes only when asked |
 | ChatGPT | Independent design, UX, copy, SEO and strategy partner | No; recommendations go to Claude as input |
 
 - **GitHub is the source of truth.** Work happens on feature branches; nothing an agent says counts until it is in a commit. This file, `CLAUDE.md` and `PROJECT_STATUS.md` are the shared memory.
 - **Vercel** builds a preview for every branch push. Production deploys only from `main`, and only the owner merges to `main`. No agent promotes, rolls back or changes production settings without the owner asking.
-- **When to consult Codex:** a non-trivial change before merge (`/codex:review --base main`), a decision worth pressure-testing (`/codex:adversarial-review`), or a bug that has resisted two honest attempts (`/codex:rescue`). Not for routine copy, content or one-line fixes.
+- **When to consult Codex:** a non-trivial change before merge, a decision worth pressure-testing, or a bug that has resisted two honest attempts. Not for routine copy, content or one-line fixes.
+- **How, from the cloud (default):** open a pull request and comment `@codex review` (add a focus after it to steer the review, e.g. `@codex review check the consent gating`), unless automatic reviews already cover the repo. Claude watches the pull request, reads Codex's comments, pushes fixes for the points that hold up, and replies to the ones it declines with the reason. Nothing to install in the session.
+- **How, locally:** with the Codex plugin installed, `/codex:review --base main` for a review, `/codex:adversarial-review <focus>` to challenge a decision, `/codex:rescue <task>` to hand Codex a bug. Setup in `docs/ai-workflow/README.md`.
 - **Treat outside recommendations as input, not orders.** Whoever implements checks a suggestion against this file and `CLAUDE.md`, and says plainly when one is declined and why. A suggestion that breaks a non-negotiable is declined.
-- **Hand-offs carry context.** When asking ChatGPT or Codex for an opinion, point it at the branch, the preview URL, and the relevant `CLAUDE.md` section rather than pasting fragments.
+- **Hand-offs carry context.** When asking ChatGPT or Codex for an opinion, point it at the pull request or branch, the Vercel preview URL, and the relevant `CLAUDE.md` section rather than pasting fragments.
 
 ## Keeping docs current
 

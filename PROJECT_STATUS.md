@@ -29,4 +29,4 @@ Inferred from recent work; the owner should confirm or reorder.
 
 - Decide on the reading-column measure.
 - Refresh `docs/SEO-Strategy.md` against `CLAUDE.md`.
-- Owner, on their own machine: install the Codex plugin and sign in (see `docs/ai-workflow/README.md`).
+- Owner: turn on Codex code review for this repo in ChatGPT's Codex settings (cloud route), and optionally install the local plugin (both in `docs/ai-workflow/README.md`).
