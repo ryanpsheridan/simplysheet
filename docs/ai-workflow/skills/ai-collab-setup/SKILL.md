@@ -24,6 +24,8 @@ Keep it under about 120 lines. Sections:
    - **Cloud (default):** open a pull request and comment `@codex review` (optionally with a focus), unless automatic reviews cover the repo; Claude watches the pull request, fixes what holds up, and replies to what it declines with the reason.
    - **Local:** the Codex plugin's `/codex:review --base main`, `/codex:adversarial-review <focus>`, `/codex:rescue <task>`.
 
+   Include the explicit rule for a cloud session asked for "a Codex review": no CLI install or OpenAI key; a change gets a pull request with `@codex review`, a whole-codebase review is a Codex task the owner starts in ChatGPT. Without it, a session improvises.
+
    This section must stand on its own: cloud sessions have no `~/.claude/CLAUDE.md`, so the repo's `AGENTS.md` is the only place they learn the workflow.
 5. **Keeping docs current**: when to update which file.
 
@@ -50,5 +52,5 @@ If the repo has no `CLAUDE.md`, create a minimal one containing just that sectio
 ## 5. Finish
 
 - Check the new files for em dashes and remove them.
-- Commit on a feature branch with a message like "Shared agent context: AGENTS.md and PROJECT_STATUS.md", push, and do not merge.
+- Commit on a feature branch with a message like "Shared agent context: AGENTS.md and PROJECT_STATUS.md", push, and do not merge. Tell the owner the docs only reach new cloud sessions once merged to the default branch.
 - Tell the owner what you inferred versus what you verified, and the one step only they can do: turn on Codex code review for this repo in ChatGPT's Codex settings. Mention the local plugin only if they work locally on this repo.

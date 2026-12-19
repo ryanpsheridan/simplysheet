@@ -27,6 +27,12 @@ Codex's cloud version (in ChatGPT, under Codex) connects to GitHub and reviews p
 4. For design, UX, copy or SEO, give ChatGPT the pull request and the preview URL and ask it to read `AGENTS.md` first. Paste its recommendations back to Claude; they are input, not orders.
 5. You merge to `main` when you're happy. That is the only path to production.
 
+Shortcut: in a cloud session you can just say "get a Codex review of this." Claude opens the pull request and posts `@codex review` for you.
+
+**Whole-site review:** a pull request review only looks at that pull request's changes. For a review of the whole codebase, start a task in Codex in ChatGPT on the repo (for example "Review this codebase against AGENTS.md and CLAUDE.md; list issues by severity with file paths; don't change code"), then paste the findings into a Claude session to triage and fix.
+
+**Docs must be on `main`.** New cloud sessions start from the default branch, so `AGENTS.md` and the `CLAUDE.md` import only take effect once they're merged.
+
 **New repo:** in a cloud session on that repo, ask "set up this repo for Codex and ChatGPT" and the `ai-collab-setup` skill drafts `AGENTS.md` and `PROJECT_STATUS.md` on a branch. For the skill to be there in cloud sessions, add `skills/ai-collab-setup/` to your account's custom skills, where your other custom skills live (zip the folder if the upload asks for one). Then turn on Codex review for the new repo as in step 2 of the setup.
 
 ## Local route (optional): the Codex plugin in Claude Code

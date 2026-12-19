@@ -8,7 +8,7 @@ Astro-based personal finance content site. Articles in `src/content/articles/` (
 
 @AGENTS.md
 
-This file stays the detailed rulebook; `AGENTS.md` (imported above) is the short shared map that Codex and ChatGPT also read, and it holds the collaboration workflow. Read `PROJECT_STATUS.md` before starting a substantial task, and update it when the work lands. When the Codex plugin is available, follow "When to consult Codex" in `AGENTS.md`; weigh its findings and ChatGPT's recommendations against this file before acting on them.
+This file stays the detailed rulebook; `AGENTS.md` (imported above) is the short shared map that Codex and ChatGPT also read, and it holds the collaboration workflow. Read `PROJECT_STATUS.md` before starting a substantial task, and update it when the work lands. For anything involving Codex, follow the Codex bullets under "Collaboration workflow" in `AGENTS.md` (in a cloud session that means a pull request with `@codex review`, never installing the CLI or asking for an OpenAI key); weigh its findings and ChatGPT's recommendations against this file before acting on them.
 
 ## Product Images — Right-Aligned Hero vs. Centered Thumbnails
 
