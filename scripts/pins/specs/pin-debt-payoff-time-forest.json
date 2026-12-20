@@ -1,0 +1,38 @@
+{
+ "slug": "pin-debt-payoff-time-forest",
+ "layout": "calc",
+ "theme": "forest",
+ "headline": "Pay $100 more, finish 8 months sooner",
+ "lede": "Enter a balance, a rate and a monthly payment.",
+ "card_title": "Debt-free date calculator",
+ "fields": [
+  {
+   "label": "Balance",
+   "value": "$6,000"
+  },
+  {
+   "label": "Interest rate",
+   "value": "22%"
+  },
+  {
+   "label": "Monthly payment",
+   "value": "$300"
+  }
+ ],
+ "result": {
+  "label": "Total interest paid",
+  "value": "$1,542.87",
+  "rows": [
+   {
+    "label": "Payoff time",
+    "value": "2 years 2 months"
+   },
+   {
+    "label": "At $400 a month",
+    "value": "18 months"
+   }
+  ]
+ },
+ "caption": "$400 a month cuts interest by $461.62.",
+ "video_seconds": 9
+}

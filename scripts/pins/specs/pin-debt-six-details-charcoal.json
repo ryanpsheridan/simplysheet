@@ -1,0 +1,9 @@
+{
+ "slug": "pin-debt-six-details-charcoal",
+ "layout": "product",
+ "theme": "charcoal",
+ "image": "scripts/pins/assets/mockups/debt-dark.png",
+ "headline": "One row for every debt you owe",
+ "lede": "Enter the name, balance, APR, minimum payment, payment frequency and a color. Each debt gets its own progress bar.",
+ "caption": "Every debt, one dashboard."
+}

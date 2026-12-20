@@ -1,0 +1,9 @@
+{
+ "slug": "pin-budget-progress-bars-sky",
+ "layout": "product",
+ "theme": "sky",
+ "image": "scripts/pins/assets/mockups/budget-dark.png",
+ "headline": "See how much of each category is left",
+ "lede": "Progress bars fill as you log spending. The overview shows the time left in your budget period, income against spending, and the difference.",
+ "caption": "One tab. Every dollar."
+}
