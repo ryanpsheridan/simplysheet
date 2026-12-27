@@ -1,0 +1,9 @@
+{
+ "slug": "pin-travel-budget-tracker-forest",
+ "layout": "product",
+ "theme": "forest",
+ "image": "scripts/pins/assets/mockups/travel-dark.png",
+ "headline": "See what is left to spend each day of your trip",
+ "lede": "Type your budget and dates, then add each purchase in one row. The daily amount updates by itself.",
+ "caption": "Your whole trip on one page."
+}

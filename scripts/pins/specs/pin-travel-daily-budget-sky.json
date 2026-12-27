@@ -1,0 +1,53 @@
+{
+ "slug": "pin-travel-daily-budget-sky",
+ "layout": "compare",
+ "theme": "sky",
+ "headline": "How much can you spend per day on a trip?",
+ "lede": "An example with a $3,000 budget and 10 days. Take off the big costs first, then divide.",
+ "columns": [
+  {
+   "name": "Budget ÷ days",
+   "tint": "sand",
+   "rows": [
+    {
+     "k": "Trip budget",
+     "v": "$3,000"
+    },
+    {
+     "k": "Flights and hotel",
+     "v": "Not counted"
+    },
+    {
+     "k": "Days",
+     "v": "10"
+    },
+    {
+     "k": "Looks like per day",
+     "v": "$300"
+    }
+   ]
+  },
+  {
+   "name": "Big costs first",
+   "tint": "sky",
+   "rows": [
+    {
+     "k": "Trip budget",
+     "v": "$3,000"
+    },
+    {
+     "k": "Flights and hotel",
+     "v": "$1,500"
+    },
+    {
+     "k": "Days",
+     "v": "10"
+    },
+    {
+     "k": "Really per day",
+     "v": "$150"
+    }
+   ]
+  }
+ ]
+}

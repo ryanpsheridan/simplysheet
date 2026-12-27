@@ -1,0 +1,43 @@
+{
+ "note": "Pins for a new product. Do not schedule until ready is true. It is set to true only after Ryan says the Etsy listing is live. Replace LISTING_ID with the dark listing's ID first.",
+ "product": "travel-budget-tracker",
+ "ready": false,
+ "pins": [
+  {
+   "slug": "pin-travel-budget-tracker-forest",
+   "theme": "forest",
+   "board": "Monthly budget templates",
+   "type": "product",
+   "title": "Travel Budget Tracker Spreadsheet for Google Sheets and Excel",
+   "description": "Type your trip budget and dates, then add each purchase in one row. The top of the page shows what is left to spend per day and in total. Works in Google Sheets and Excel.",
+   "alt": "Travel budget spreadsheet on a laptop showing $180 left per day with 6 days to go, $1,080 left in total, and a list of trip purchases.",
+   "source": "travel-budget-tracker",
+   "link": "https://simplysheetdesign.etsy.com/listing/LISTING_ID?utm_source=pinterest&utm_medium=social&utm_campaign=pin-travel-budget-tracker-forest&utm_content=pin-1",
+   "status": "waiting-for-listing"
+  },
+  {
+   "slug": "pin-travel-spending-list-sand",
+   "theme": "sand",
+   "board": "Budgeting tips and habits",
+   "type": "product",
+   "title": "How to Keep Track of Travel Expenses in One Simple Spreadsheet",
+   "description": "List flights, hotel, food and tickets in one place. See what you planned, what you spent and what is left for each category. Works in Google Sheets and Excel.",
+   "alt": "Trip expense spreadsheet on a laptop with a list of purchases on the right and planned, spent and left amounts for each category on the left.",
+   "source": "travel-budget-tracker",
+   "link": "https://simplysheetdesign.etsy.com/listing/LISTING_ID?utm_source=pinterest&utm_medium=social&utm_campaign=pin-travel-spending-list-sand&utm_content=pin-1",
+   "status": "waiting-for-listing"
+  },
+  {
+   "slug": "pin-travel-daily-budget-sky",
+   "theme": "sky",
+   "board": "Budgeting tips and habits",
+   "type": "product",
+   "title": "How Much Can You Spend Per Day on Vacation? A Simple Example",
+   "description": "In this example the trip budget is $3,000 for 10 days, so it looks like $300 a day. Flights and hotel take $1,500, which leaves $150 a day. The tracker works this out for you, in Google Sheets or Excel.",
+   "alt": "Two ways to work out a daily trip budget from $3,000 over 10 days. Dividing the full budget suggests $300 per day. Taking off $1,500 for flights and hotel first leaves $150 per day.",
+   "source": "travel-budget-tracker",
+   "link": "https://simplysheetdesign.etsy.com/listing/LISTING_ID?utm_source=pinterest&utm_medium=social&utm_campaign=pin-travel-daily-budget-sky&utm_content=pin-1",
+   "status": "waiting-for-listing"
+  }
+ ]
+}
