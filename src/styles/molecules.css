@@ -67,7 +67,7 @@
 	transition: transform var(--duration-slow) var(--ease-out);
 }
 
-/* Product mockups: the uncropped midImage, centered, on the product's tint.
+/* Product mockups: the uncropped midImage, centered, on the product's color.
    Never the right-positioned hero crop (see CLAUDE.md). */
 .card .card-media--contain {
 	background: var(--showcase-bg, var(--card-media-bg));

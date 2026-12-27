@@ -116,15 +116,18 @@
   --showcase-bg: var(--color-bg-sunken);
   --showcase-on: var(--color-text-heading);
 }
+[data-showcase="sage"] { --showcase-bg: var(--field-sage); }
+[data-showcase="lilac"] { --showcase-bg: var(--field-lilac); }
+[data-showcase="clay"] { --showcase-bg: var(--field-clay); }
+[data-showcase="ochre"] { --showcase-bg: var(--field-ochre); }
+[data-showcase="blue"] { --showcase-bg: var(--field-blue); }
+[data-showcase="slate"] { --showcase-bg: var(--field-slate); }
+[data-showcase="apricot"] { --showcase-bg: var(--field-apricot); }
+[data-showcase="rose"] { --showcase-bg: var(--field-rose); }
+[data-showcase="lagoon"] { --showcase-bg: var(--field-lagoon); }
 [data-showcase="honey-tint"]  { --showcase-bg: var(--field-honey-tint); }
-[data-showcase="chartreuse-tint"] { --showcase-bg: var(--field-chartreuse-tint); }
 [data-showcase="sky-tint"]    { --showcase-bg: var(--field-sky-tint); }
 [data-showcase="indigo-tint"] { --showcase-bg: var(--field-indigo-tint); }
-[data-showcase="forest-tint"] { --showcase-bg: var(--field-forest-tint); }
-[data-showcase="oxblood-tint"] { --showcase-bg: var(--field-oxblood-tint); }
-[data-showcase="peach-tint"] { --showcase-bg: var(--field-peach-tint); }
-[data-showcase="rose-tint"] { --showcase-bg: var(--field-rose-tint); }
-[data-showcase="aqua-tint"] { --showcase-bg: var(--field-aqua-tint); }
 
 @media (max-width: 600px) {
   :root {

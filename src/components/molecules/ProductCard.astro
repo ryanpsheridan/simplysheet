@@ -3,7 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { templateName, PRODUCT_FIELDS } from '../../consts';
 
 // The one product card: a white card holding the uncropped midImage centered
-// on the product's own tint (PRODUCT_FIELDS in consts.ts), an optional overlay
+// on the product's own color (PRODUCT_FIELDS in consts.ts), an optional overlay
 // badge, a name, and a description.
 //
 // Pass `template` (a templates collection entry) and everything is read from
@@ -25,9 +25,9 @@ interface Props {
 	cta: string;
 	level?: 'h2' | 'h3';
 	/** card: a white card (default). showcase: a slide in ShowcaseCarousel,
-	    the media a large panel in the product's tint. */
+	    the media a large panel in the product's color. */
 	variant?: 'card' | 'showcase';
-	/** A showcase field name for the media; defaults to the product's tint. */
+	/** A showcase field name for the media; defaults to the product's color. */
 	field?: string;
 	/** Load the image eagerly at high priority: only for a card in the first
 	    screen, where its mockup can be the page's largest paint. */

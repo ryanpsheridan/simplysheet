@@ -71,20 +71,20 @@ export const CONTACT_EMAIL = 'simplysheetdesign@gmail.com';
 export const LEGAL_UPDATED = new Date('2026-10-15');
 
 // Each product's showcase colour, named after the fields in
-// src/styles/tokens/components.css ([data-showcase="..."]): the light tint
+// src/styles/tokens/components.css ([data-showcase="..."]): the soft colour
 // behind its laptop mockup everywhere it appears, from the homepage carousel
-// and its own page hero to every card and in-article promo. The bold panel
-// colours that once sat behind the carousel slides and product heroes were
-// removed at the owner's request: only the light tints. A slug missing here
-// falls back to the sunken surface.
+// and its own page hero to every card and in-article promo. The same colours
+// are on the product's Etsy images, video and PDFs, so change both together.
+// A slug missing here falls back to the sunken surface.
 export const PRODUCT_FIELDS: Record<string, string> = {
-	'budget-spreadsheet': 'honey-tint',
-	'couples-budget-spreadsheet': 'indigo-tint',
-	'debt-payoff-tracker': 'oxblood-tint',
-	'savings-goals-tracker': 'chartreuse-tint',
-	'net-worth-tracker': 'sky-tint',
-	'credit-card-tracker': 'forest-tint',
-	'biweekly-paycheck-planner': 'peach-tint',
-	'wedding-budget-tracker': 'rose-tint',
-	'travel-budget-tracker': 'aqua-tint',
+	'budget-spreadsheet': 'sage',
+	'couples-budget-spreadsheet': 'lilac',
+	'debt-payoff-tracker': 'clay',
+	'savings-goals-tracker': 'ochre',
+	'sinking-funds-tracker': 'ochre', // the same spreadsheet, on its own page
+	'net-worth-tracker': 'blue',
+	'credit-card-tracker': 'slate',
+	'biweekly-paycheck-planner': 'apricot',
+	'wedding-budget-tracker': 'rose',
+	'travel-budget-tracker': 'lagoon',
 };

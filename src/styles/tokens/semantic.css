@@ -3,7 +3,7 @@
    heading colour and a button fill without the two being coupled by accident.
 
    Every text role clears WCAG AA (4.5:1) on every surface it can sit on: the
-   page, the sunken and emphasis surfaces, and the light showcase tints. Check a new text colour against all of them. */
+   page, the sunken and emphasis surfaces, and the showcase fields. Check a new text colour against all of them. */
 
 :root {
   /* --- Text --- */
@@ -64,19 +64,24 @@
 
   /* --- Showcase fields ---
 
-     Light tints only, behind the dark laptop mockups. Every one carries
-     navy text. The bold panel colours were removed at the owner's request:
-     next to the tints they read as heavy, so don't bring them back. */
+     One soft color per product, behind its laptop mockup, matching its Etsy
+     listing (the owner picked this set in December 2026 over lighter pastels
+     and a deeper set). All carry heading ink. The three tints are for the
+     homepage steps and the quiz band. */
+
+  --field-sage:    var(--product-sage);
+  --field-lilac:   var(--product-lilac);
+  --field-clay:    var(--product-clay);
+  --field-ochre:   var(--product-ochre);
+  --field-blue:    var(--product-blue);
+  --field-slate:   var(--product-slate);
+  --field-apricot: var(--product-apricot);
+  --field-rose:    var(--product-rose);
+  --field-lagoon:  var(--product-lagoon);
 
   --field-indigo-tint: var(--indigo-100);
   --field-honey-tint:  var(--honey-100);
-  --field-chartreuse-tint: var(--chartreuse-100);
   --field-sky-tint:    var(--sky-100);
-  --field-forest-tint: var(--forest-100);
-  --field-oxblood-tint: var(--oxblood-100);
-  --field-peach-tint:  var(--peach-100);
-  --field-rose-tint:   var(--rose-100);
-  --field-aqua-tint:   var(--aqua-100);
 
   /* --- Signal colours ---
 

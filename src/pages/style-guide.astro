@@ -126,17 +126,20 @@ const colorGroups: { name: string; note: string; items: Swatch[] }[] = [
 	},
 	{
 		name: 'Showcase fields',
-		note: 'One light tint per product (PRODUCT_FIELDS in consts.ts), behind its mockup everywhere: the carousel slide, its product hero, every card and promo. The mockups are a dark laptop, so the fields stay light.',
+		note: 'One soft color per product (PRODUCT_FIELDS in consts.ts), behind its mockup everywhere: the carousel slide, its product hero, every card and promo. The same colors are on its Etsy listing. The three tints are for the homepage steps and the quiz band.',
 		items: [
-			swatch('--field-honey-tint', 'Honey tint'),
-			swatch('--field-indigo-tint', 'Indigo tint'),
-			swatch('--field-oxblood-tint', 'Clay tint'),
-			swatch('--field-chartreuse-tint', 'Chartreuse tint'),
+			swatch('--field-sage', 'Sage'),
+			swatch('--field-lilac', 'Lilac'),
+			swatch('--field-clay', 'Clay'),
+			swatch('--field-ochre', 'Ochre'),
+			swatch('--field-blue', 'Blue'),
+			swatch('--field-slate', 'Slate'),
+			swatch('--field-apricot', 'Apricot'),
+			swatch('--field-rose', 'Rose'),
+			swatch('--field-lagoon', 'Lagoon'),
 			swatch('--field-sky-tint', 'Sky tint'),
-			swatch('--field-forest-tint', 'Forest tint'),
-			swatch('--field-peach-tint', 'Peach tint'),
-			swatch('--field-rose-tint', 'Rose tint'),
-			swatch('--field-aqua-tint', 'Aqua tint'),
+			swatch('--field-indigo-tint', 'Indigo tint'),
+			swatch('--field-honey-tint', 'Honey tint'),
 		],
 	},
 	{
@@ -417,7 +420,7 @@ const toolThumbnails = [
 					<Badge>Google Sheets</Badge>
 					<Tag>Debt Payoff</Tag>
 					<TagPills tags={['expense-tracking', 'savings-goals']} tagMap={TAG_MAP} />
-					<span class="overlay-demo" data-showcase="honey-tint"><Badge overlay>Overlay badge</Badge></span>
+					<span class="overlay-demo" data-showcase="sage"><Badge overlay>Overlay badge</Badge></span>
 				</div>
 				<div class="demo">
 					<p class="eyebrow eyebrow-badge">Recommended template</p>
@@ -468,7 +471,7 @@ const toolThumbnails = [
 				</div>
 
 				<h3 class="guide-label">ProductCard</h3>
-				<p class="guide-note">The uncropped <code>midImage</code>, centered on the product's own tint. The <code>showcase</code> variant (the homepage carousel) makes it a large panel in the same tint. Any field can be overridden, as the template page's bundle cards do.</p>
+				<p class="guide-note">The uncropped <code>midImage</code>, centered on the product's own color. The <code>showcase</code> variant (the homepage carousel) makes it a large panel in the same color. Any field can be overridden, as the template page's bundle cards do.</p>
 				<div class="demo card-grid">
 					{templates.slice(0, 3).map((t) => <ProductCard template={t} cta="style_guide" />)}
 				</div>
@@ -518,7 +521,7 @@ const toolThumbnails = [
 				<p class="guide-note">The centered opener on every top-level page, on the white page. <code>size="hero"</code> on the homepage, <code>size="page"</code> elsewhere. With breadcrumbs, the hero left-aligns below 600px. The top of this page is one.</p>
 
 				<h3 class="guide-label">ShowcaseCarousel</h3>
-				<p class="guide-note">Built from the old CardRail: the active slide centered, its neighbors at 0.92 scale, each product on its own light tint. Native scroll with snap, so swipe, trackpad and keyboard all work; round previous and next buttons disable at either end.</p>
+				<p class="guide-note">Built from the old CardRail: the active slide centered, its neighbors at 0.92 scale, each product on its own color. Native scroll with snap, so swipe, trackpad and keyboard all work; round previous and next buttons disable at either end.</p>
 				<div class="demo demo--bleed">
 					<ProductGrid templates={templates} layout="rail" ctaPrefix="style_guide" label="example spreadsheets" railCta="style_guide" />
 				</div>

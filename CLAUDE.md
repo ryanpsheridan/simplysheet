@@ -274,7 +274,7 @@ The article's `tags` field determines which two Etsy products appear at the bott
   - `"interstitial"` (default choice for in-article use) — the standard style for a single product mention inside an article body. Uncropped product image in a padded box, optional badge, title, description, and a "View template" CTA button — the same visual treatment as the automatic end-of-article row. Takes an optional `label` prop for a short eyebrow line above the badge/title (e.g. `label="Built for two incomes"`).
   - `"card"`: renders the shared `ProductCard`, meant to sit inside a `<div class="product-cards">` wrapper alongside one sibling card for a 2-up grid. Use only when you specifically want two products side by side; otherwise prefer `"interstitial"`.
   - `"row"` — used internally by `ArticleLayout.astro` for the automatic end-of-article recommendations; don't use this variant directly in article bodies (it relies on being part of a list of recommended products for its spacing/border logic).
-- The `interstitial` and `row` thumbnails (`.article-promo-thumb`, `.product-thumb`) use the same media treatment as `ProductCard`: `--radius-card`, the product's showcase tint as the field, a gentle zoom on hover.
+- The `interstitial` and `row` thumbnails (`.article-promo-thumb`, `.product-thumb`) use the same media treatment as `ProductCard`: `--radius-card`, the product's showcase color as the field, a gentle zoom on hover.
 - If you need a new variant/layout for a promo, add it to this component (with matching CSS in `src/styles/molecules.css`) rather than writing one-off HTML in an article.
 
 ## Reader Polls
@@ -334,14 +334,14 @@ Hub pages gather every tool, article, and spreadsheet on one subject behind a sh
 
 ### Layout
 
-An Acuity-inspired product page set in Geist: navy ink on white, light showcase tints only in big rounded panels that frame product imagery, and quick, calm motion. It replaced the Granola-inspired editorial layout (charcoal bands, print texture, pill buttons) in the atomic redesign of December 2026. Most of it is shared components (see "Design System"); the proof band, the steps, the quiz band, the about note and the closing card are homepage markup in `src/pages/index.astro`.
+An Acuity-inspired product page set in Geist: navy ink on white, soft showcase colors only in big rounded panels that frame product imagery, and quick, calm motion. It replaced the Granola-inspired editorial layout (charcoal bands, print texture, pill buttons) in the atomic redesign of December 2026. Most of it is shared components (see "Design System"); the proof band, the steps, the quiz band, the about note and the closing card are homepage markup in `src/pages/index.astro`.
 
 Section order, top to bottom (the redesign kept the order, the DOM order and every heading level):
 
 1. **Hero**: `PageHero size="hero"` on the white page, with no image: the pill above (`index_hero_pill:tools`), the H1 in `--text-hero` (56px max), a standfirst, and two CTAs that hug their labels and wrap on a phone (a primary button with the internal arrow to `/spreadsheets/`, a secondary outline button to `/tools/`). The owner asked for the hero centered and alone; an earlier two-column version with a laptop stage read as unprofessional. The page's own CSS drops the hero's bottom padding, because the articles band follows directly and brings its own top padding.
 2. **Articles**: straight under the hero, at the owner's request. `SectionHead` + an even `.card-grid` of six `ArticleCard`s, the pinned article first, then the five newest (keep the total a multiple of 3): rounded photo tiles that lift on hover.
 3. **Proof**: one `band--forest` band. Top, two halves of the content column: the `--text-section` statement ("Budget spreadsheets that actually get used.") on the left, three `FactRow`s with line icons on the right between hairline rules (stacks below 960px). Beneath, a quiet "From buyers on Etsy" label over three real Etsy reviews as white `ReviewCard`s on the green. The owner chose forest for this band; the about note further down stays navy. The reviews are picked from the templates collection by their opening words (`REVIEW_PICKS`), never hand-typed; a pick that stops matching drops out (and if none match, the band is just the statement and facts). Each links its product page (`index_review_product:<slug>`).
-4. **Spreadsheets**: `SectionHead` + `ProductGrid layout="rail"`, which renders the `ShowcaseCarousel`, the page's signature moment: each product on its own light showcase tint (24px radius) with its mockup centered and the name and description under it, the active slide centered at full size, its neighbors peeking in from both edges a step smaller and a little lower. Round previous/next buttons sit under the row (`index_spreadsheets_rail:prev` / `:next`). No autoplay.
+4. **Spreadsheets**: `SectionHead` + `ProductGrid layout="rail"`, which renders the `ShowcaseCarousel`, the page's signature moment: each product on its own showcase color (24px radius) with its mockup centered and the name and description under it, the active slide centered at full size, its neighbors peeking in from both edges a step smaller and a little lower. Round previous/next buttons sit under the row (`index_spreadsheets_rail:prev` / `:next`). No autoplay.
 5. **How it works**: a centered `SectionHead` and three `StepItem` cards on a sunken band, each with a tinted label chip (sky, indigo and honey tints).
 6. **Free tools**: a plain `SectionHead`, then an even `.card-grid` of six `ToolCard variant="card"` (the tool's white line art on the navy stage, name, two-line description), the pinned tool first (`featuredToolUrl`, currently the 50/30/20 calculator, tagged `index_tools_featured:<toolId>`), then the next five (`index_tools_item:<toolId>`). Keep the total a multiple of 3.
 7. **Quiz band**: a contained light sky panel (`--field-sky-tint`, 24px radius) with a `kicker`, a display heading, the quiz CTA (`index_quiz_banner_cta`), and a static, `aria-hidden` card previewing question one.
@@ -378,28 +378,28 @@ Every page is assembled from an atomic system: tokens (three tiers, see "Design 
 
 ### Card anatomy (`molecules.css`)
 
-One anatomy for every card: `.card` > `.card-media` (+ `--contain` for product mockups on the product's showcase tint, `--art` for tool line art on the navy stage) + `.card-body` > `.card-title` / `.card-desc` / `.card-meta` / `.card-link`. The card is a contained tile: white surface (`--card-bg`), 16px radius (`--card-radius`), hairline border, rest shadow. On hover, behind `@media (hover: hover)`, it lifts 4px (`--card-lift`), takes the hover shadow, and its media scales to 1.03 (`--card-media-scale`) inside `overflow: hidden`, over `--duration-base` with `--ease-out`. The whole card stays one link. Media keep one aspect ratio per card type. Modifier: `.card--row` (media beside the body; stacks at 600px). `--card-lines` sets the description clamp.
+One anatomy for every card: `.card` > `.card-media` (+ `--contain` for product mockups on the product's showcase color, `--art` for tool line art on the navy stage) + `.card-body` > `.card-title` / `.card-desc` / `.card-meta` / `.card-link`. The card is a contained tile: white surface (`--card-bg`), 16px radius (`--card-radius`), hairline border, rest shadow. On hover, behind `@media (hover: hover)`, it lifts 4px (`--card-lift`), takes the hover shadow, and its media scales to 1.03 (`--card-media-scale`) inside `overflow: hidden`, over `--duration-base` with `--ease-out`. The whole card stays one link. Media keep one aspect ratio per card type. Modifier: `.card--row` (media beside the body; stacks at 600px). `--card-lines` sets the description clamp.
 
 - This reverses the Granola rule of "no container around a card" (the brief asked for contained cards). Don't strip the border and shadow off one card type; if the look needs to move, change the `--card-*` tokens so every card moves together.
 - These rules are global, not scoped, on purpose: `ArticleGrid` clones cards on the client, and cards render inside `.prose` (the two-up product promos). Card text rules are written as `.card .card-x` (0,2,0) so they beat `.prose p` / `.prose h3` (0,1,1).
 
 ### Showcase fields
 
-Each product owns one identity color, a light tint, mapped in one place: `PRODUCT_FIELDS` in `src/consts.ts`. An element opts in with `data-showcase="<field>"`, which sets `--showcase-bg` and `--showcase-on` (its paired text color) for everything inside it (`tokens/components.css`). The same tint appears everywhere that product is shown: the homepage carousel, the product page hero, product cards, bundles, and in-article promos.
+Each product owns one identity color, a soft mid tone, mapped in one place: `PRODUCT_FIELDS` in `src/consts.ts`. An element opts in with `data-showcase="<field>"`, which sets `--showcase-bg` and `--showcase-on` (its paired text color) for everything inside it (`tokens/components.css`). The same color appears everywhere that product is shown: the homepage carousel, the product page hero, product cards, bundles, and in-article promos.
 
 | Template | Field |
 |---|---|
-| `budget-spreadsheet` | honey-tint |
-| `couples-budget-spreadsheet` | indigo-tint |
-| `debt-payoff-tracker` | oxblood-tint |
-| `savings-goals-tracker` | chartreuse-tint |
-| `net-worth-tracker` | sky-tint |
-| `credit-card-tracker` | forest-tint |
-| `biweekly-paycheck-planner` | peach-tint |
-| `wedding-budget-tracker` | rose-tint |
-| `travel-budget-tracker` | aqua-tint |
+| `budget-spreadsheet` | sage |
+| `couples-budget-spreadsheet` | lilac |
+| `debt-payoff-tracker` | clay |
+| `savings-goals-tracker` (and the `sinking-funds-tracker` page) | ochre |
+| `net-worth-tracker` | blue |
+| `credit-card-tracker` | slate |
+| `biweekly-paycheck-planner` | apricot |
+| `wedding-budget-tracker` | rose |
+| `travel-budget-tracker` | lagoon |
 
-- **Light tints only.** The redesign shipped a second, saturated panel color per product (honey, indigo, clay, chartreuse, sky, forest) for the carousel slides and product heroes. The owner didn't like the darker, saturated colors next to the light ones, so they and their tokens were removed. Don't bring them back. The homepage step chips and the quiz band use tints too.
+- **These match Etsy.** The owner picked this set in December 2026 for the Etsy images, videos and PDFs, and asked for the site to match. The values are the `--product-*` primitives here and `brand/palette.js` in the etsy repo: change both together. The first pastel tints (too pale) and two deeper sets (too heavy) were turned down, so stay at this depth. `--field-sky-tint`, `--field-indigo-tint` and `--field-honey-tint` remain only for the homepage step chips and the quiz band.
 - A showcase color is a field, never text color or small decoration.
 - A new template adds one line to `PRODUCT_FIELDS`; nothing else needs wiring.
 
@@ -412,7 +412,7 @@ Each product owns one identity color, a light tint, mapped in one place: `PRODUC
 - **`PageHero`**: the centered opener on every top-level page. `size="hero"` (homepage, `--text-hero`) or `"page"` (`--text-display`), always on the white page. Takes `crumbs` (rendered centered via `Breadcrumbs centered`). A hero with crumbs left-aligns all of its content below 600px, trail included, since a breadcrumb reads as a path from the left edge; heroes without crumbs (homepage, 404) stay centered at every width. Slots: `before` (badge, glyph), default (buttons, `TopicFilterTabs centered`), `after`. Used by the homepage, `/articles/` and tag archives, `/spreadsheets/`, `/tools/`, About, and the 404.
 - **`SectionHead`**: the `h2` that opens a band: the title, the description under it, then the `.text-link`. `align="center"` is the default (the Acuity rhythm), `"start"` where a band reads from the left; `size="section"` (`--text-section`, default) or `"display"` (`--text-display`); optional `kicker`; `reveal` marks it for the scroll reveal.
 - **`ArticleCard`**: `variant="grid"` (listings, and the homepage, where the pinned article is simply the first card) or `"compact"` (small thumbnail row for "Related articles"; stays a row on phones). Build its data with `toArticleCard()` from `src/utils/articles.ts`, which is also where `getSortedArticles()` and `getRelatedArticles()` live.
-- **`ProductCard`** / **`ProductGrid`**: every product card is the uncropped `midImage` centered on the product's showcase tint, an optional `.badge-overlay`, then the name and description. Pass `template` and it reads everything from the collection; any field can be overridden, and extra attributes pass through to the `<a>` (the template page's bundle cards use this for their Etsy links and the theme toggle's `data-dark-url`/`data-light-url`). `ProductGrid` lays out a list of templates as `layout="grid"` in equal columns (`columns` 2/3/4, default 3) or `layout="rail"`, which renders a `ShowcaseCarousel` of `ProductCard variant="showcase"` slides (`label` names it, `railCta` tags its buttons).
+- **`ProductCard`** / **`ProductGrid`**: every product card is the uncropped `midImage` centered on the product's showcase color, an optional `.badge-overlay`, then the name and description. Pass `template` and it reads everything from the collection; any field can be overridden, and extra attributes pass through to the `<a>` (the template page's bundle cards use this for their Etsy links and the theme toggle's `data-dark-url`/`data-light-url`). `ProductGrid` lays out a list of templates as `layout="grid"` in equal columns (`columns` 2/3/4, default 3) or `layout="rail"`, which renders a `ShowcaseCarousel` of `ProductCard variant="showcase"` slides (`label` names it, `railCta` tags its buttons).
 - **`ShowcaseCarousel`**: native horizontal scrolling with snap points (swipe, trackpad, shift-wheel, and the keyboard once the track has focus), the active panel centered, its neighbors at `--showcase-peek-scale` (0.92) and a little lower, transforms over `--duration-slow`. Previous/next `IconButton`s under the row disable at either end. No autoplay: a row the visitor didn't move should stay where they left it. Its layout lives in the component's own `<style is:global>` (`.showcase`): global because the slides are child components that scoped styles can't reach, and in the component so it ships only with it.
 - **`ToolCard`**: `variant="card"` (the tool's white line `illustration` on the navy stage; tools index, About, the 404, and the homepage) or `"row"` (list row with a Calculator/Assessment badge; calculator "More free tools").
 - **`ReviewCard`**, **`StepItem`**, **`FactRow`**, **`StatTile`**: the proof and steps pieces. `StatTile` sets its figure in Geist Mono.
@@ -482,7 +482,7 @@ The overline label above a heading on a card or promo is the shared `.eyebrow` c
 
 - There were seven near-identical definitions of this before they were consolidated, drifting apart on radius, fill, weight, and text tone. Don't add an eighth. A new badge is warranted only when it is genuinely a different *thing*, not when it appears on a different page.
 - **A chip sits on white.** The sand fill only reads against the white page or a white card; on a sunken or emphasis surface it nearly vanishes (1.09:1 on `--color-bg-sunken`). So never put a `.badge` or `.eyebrow-badge` straight onto `.band--sunken`, the tool frame, or any sand panel: give the thing it labels a white surface instead. The sidebar mini promo was a sunken panel holding a chip, and read as one smudge; it is now a white panel with the card hairline. The style guide's demos of rows that carry a badge sit on `demo--white` for the same reason.
-- `.badge-overlay` is the one variant: for a chip floating on a product thumbnail. The thumbnail field is a showcase tint, so the standard sand fill could vanish against it: the overlay uses a surface fill plus a real border, and carries its own absolute positioning.
+- `.badge-overlay` is the one variant: for a chip floating on a product thumbnail. The thumbnail field is a showcase color, so the standard sand fill could vanish against it: the overlay uses a surface fill plus a real border, and carries its own absolute positioning.
 - **Local rules may set layout only** (margins, `align-self`). Anything visual belongs in `.badge`. Astro's scoped styles outrank it, so a component that restates `background`, `font-size`, or `border-radius` silently wins and re-forks the badge, which is exactly how the seven came about.
 - Both render paths for article tags emit `.badge`: `TagPills.astro` and the client-rendered search results in `ArticleGrid.astro`. If you change one, the other already matches by construction; don't reintroduce a mirrored copy of the chip styles.
 - `.compare-badge` in `DebtCalculator.astro` is deliberately *not* a `.badge`. It's an inline qualifier inside a dense comparison row ("Highest rate first"), not a label chip on a card, and a full chip would bloat that row, so it keeps a square chip and tighter padding. It does match `.badge`'s 13px: at 11px it read as unreadable fine print under an 18px paragraph on mobile. Its row (`.compare-meta`) wraps, because the method name plus two variable-width chips does not fit one line at 320px.
@@ -639,6 +639,6 @@ Text: `--color-text` (`#222222`) for body copy, `--color-text-heading` (`#283849
 
 Borders come in four weights: `--color-border-hairline` (cards, subtle dividers), `--color-border` (default), `--color-border-strong` (emphasized and hover edges), and `--color-border-control` (`#858F9D`, 3.27:1 on white) for input edges, which need 3:1 as the boundary of a field.
 
-Every text role has to clear WCAG AA (4.5:1) against white, the sunken and emphasis sands, *and* any showcase tint it can sit on: secondary is 5.45:1 at worst, muted 4.73:1. The style guide prints these ratios for every swatch; check any new text color against all of them before shipping it.
+Every text role has to clear WCAG AA (4.5:1) against white, the sunken and emphasis sands, *and* any showcase field it can sit on. On the product fields only heading ink passes (5.65:1 at worst), so put secondary and muted text on the page or the card body, never on the field. The style guide prints these ratios for every swatch; check any new text color against all of them before shipping it.
 
 Every interactive element shows a visible `:focus-visible` ring: `--focus-ring-width` (2px) of `--focus-ring-color` (navy; components on navy fields re-point it to white) at a 2px offset.
