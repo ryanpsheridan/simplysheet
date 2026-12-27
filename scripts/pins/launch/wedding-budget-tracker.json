@@ -1,7 +1,7 @@
 {
- "note": "Pins for a new product. Do not schedule until ready is true. It is set to true only after Ryan says the Etsy listing is live. The dark listing link is added then.",
+ "note": "Pins for a new product. Do not schedule until ready is true. It is set to true only after Ryan says the Etsy listing is live.",
  "product": "wedding-budget-tracker",
- "ready": false,
+ "ready": true,
  "pins": [
   {
    "slug": "pin-wedding-budget-tracker-sand",
@@ -12,7 +12,7 @@
    "description": "List each wedding cost with its price and what you have paid. The top of the page shows what is left in your budget, what you still have to pay, and the next payment. Works in Google Sheets and Excel.",
    "alt": "Wedding budget spreadsheet on a laptop showing $2,040 left in the budget, $9,060 paid so far, $16,900 still to pay, and a list of wedding costs.",
    "source": "wedding-budget-tracker",
-   "link": "",
+   "link": "https://simplysheetdesign.etsy.com/listing/4649719957?utm_source=pinterest&utm_medium=social&utm_campaign=pin-wedding-budget-tracker-sand&utm_content=pin-1",
    "status": "waiting-for-listing"
   },
   {
@@ -24,7 +24,7 @@
    "description": "Put each deposit in the paid column and add the date of your next payment. The tracker shows which payment is due next and how much you still owe on each cost. Works in Google Sheets and Excel.",
    "alt": "Wedding budget spreadsheet on a laptop with the next payment shown at the top and a due date beside each wedding cost.",
    "source": "wedding-budget-tracker",
-   "link": "",
+   "link": "https://simplysheetdesign.etsy.com/listing/4649719957?utm_source=pinterest&utm_medium=social&utm_campaign=pin-wedding-next-payment-forest&utm_content=pin-1",
    "status": "waiting-for-listing"
   },
   {
@@ -36,7 +36,7 @@
    "description": "In this example the budget is $28,000 and $9,060 is paid, so it looks like $18,940 is left. Another $16,900 is still owed to vendors, which leaves $2,040. The tracker counts both for you, in Google Sheets or Excel.",
    "alt": "Two ways to count a $28,000 wedding budget. Counting payments only suggests $18,940 is left. Counting the $16,900 still owed shows $2,040 is left.",
    "source": "wedding-budget-tracker",
-   "link": "",
+   "link": "https://simplysheetdesign.etsy.com/listing/4649719957?utm_source=pinterest&utm_medium=social&utm_campaign=pin-wedding-left-to-spend-lavender&utm_content=pin-1",
    "status": "waiting-for-listing"
   }
  ]
