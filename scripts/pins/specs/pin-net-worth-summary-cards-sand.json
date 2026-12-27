@@ -1,0 +1,9 @@
+{
+ "slug": "pin-net-worth-summary-cards-sand",
+ "layout": "product",
+ "theme": "sand",
+ "image": "scripts/pins/assets/mockups/networth-dark.png",
+ "headline": "Your net worth, summed up at the top",
+ "lede": "Summary cards show total assets, total liabilities, net worth and the change since last month.",
+ "caption": "Know your worth. Track your wealth."
+}

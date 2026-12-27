@@ -1,0 +1,33 @@
+{
+ "slug": "pin-tracking-readiness-charcoal",
+ "layout": "calc",
+ "theme": "charcoal",
+ "headline": "Is your tracking ready for a budget?",
+ "lede": "Six quick questions check whether your numbers are real yet.",
+ "card_title": "Expense tracking readiness",
+ "fields": [
+  {
+   "label": "Questions",
+   "value": "6"
+  },
+  {
+   "label": "Typical tracking period",
+   "value": "30 days"
+  }
+ ],
+ "result": {
+  "label": "Your result is one of",
+  "value": "Ready",
+  "rows": [
+   {
+    "label": "Or",
+    "value": "Almost there"
+   },
+   {
+    "label": "Or",
+    "value": "Start observing"
+   }
+  ]
+ },
+ "caption": "Take the free assessment to find your gap."
+}
