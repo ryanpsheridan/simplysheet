@@ -414,6 +414,33 @@
    "status": "scheduled",
    "board": "Monthly budget templates",
    "theme": "sky"
+  },
+  {
+   "date": "2027-01-02",
+   "slug": "pin-net-worth-summary-cards-sand",
+   "type": "product",
+   "source": "net-worth-tracker",
+   "status": "scheduled",
+   "board": "Net worth tracking",
+   "theme": "sand"
+  },
+  {
+   "date": "2027-01-05",
+   "slug": "pin-split-bills-fair-forest",
+   "type": "article",
+   "source": "how-to-split-bills-with-different-incomes",
+   "status": "scheduled",
+   "board": "Couples budgeting and shared finances",
+   "theme": "forest"
+  },
+  {
+   "date": "2027-01-08",
+   "slug": "pin-tracking-readiness-charcoal",
+   "type": "calculator",
+   "source": "expense-tracking-readiness",
+   "status": "scheduled",
+   "board": "Budgeting tips and habits",
+   "theme": "charcoal"
   }
  ]
 }
