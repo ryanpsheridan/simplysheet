@@ -1,0 +1,43 @@
+{
+ "note": "Pins for a new product. Do not schedule until ready is true. It is set to true only after Ryan says the Etsy listing is live. The dark listing link is added then.",
+ "product": "wedding-budget-tracker",
+ "ready": false,
+ "pins": [
+  {
+   "slug": "pin-wedding-budget-tracker-sand",
+   "theme": "sand",
+   "board": "Monthly budget templates",
+   "type": "product",
+   "title": "Wedding Budget Tracker Spreadsheet for Google Sheets and Excel",
+   "description": "List each wedding cost with its price and what you have paid. The top of the page shows what is left in your budget, what you still have to pay, and the next payment. Works in Google Sheets and Excel.",
+   "alt": "Wedding budget spreadsheet on a laptop showing $2,040 left in the budget, $9,060 paid so far, $16,900 still to pay, and a list of wedding costs.",
+   "source": "wedding-budget-tracker",
+   "link": "",
+   "status": "waiting-for-listing"
+  },
+  {
+   "slug": "pin-wedding-next-payment-forest",
+   "theme": "forest",
+   "board": "Budgeting tips and habits",
+   "type": "product",
+   "title": "How to Keep Track of Wedding Deposits and Vendor Payment Due Dates",
+   "description": "Put each deposit in the paid column and add the date of your next payment. The tracker shows which payment is due next and how much you still owe on each cost. Works in Google Sheets and Excel.",
+   "alt": "Wedding budget spreadsheet on a laptop with the next payment shown at the top and a due date beside each wedding cost.",
+   "source": "wedding-budget-tracker",
+   "link": "",
+   "status": "waiting-for-listing"
+  },
+  {
+   "slug": "pin-wedding-left-to-spend-lavender",
+   "theme": "lavender",
+   "board": "Monthly budget templates",
+   "type": "product",
+   "title": "Wedding Budget Example: What Is Really Left After Deposits",
+   "description": "In this example the budget is $28,000 and $9,060 is paid, so it looks like $18,940 is left. Another $16,900 is still owed to vendors, which leaves $2,040. The tracker counts both for you, in Google Sheets or Excel.",
+   "alt": "Two ways to count a $28,000 wedding budget. Counting payments only suggests $18,940 is left. Counting the $16,900 still owed shows $2,040 is left.",
+   "source": "wedding-budget-tracker",
+   "link": "",
+   "status": "waiting-for-listing"
+  }
+ ]
+}

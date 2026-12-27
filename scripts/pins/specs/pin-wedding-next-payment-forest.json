@@ -1,0 +1,9 @@
+{
+ "slug": "pin-wedding-next-payment-forest",
+ "layout": "product",
+ "theme": "forest",
+ "image": "scripts/pins/assets/mockups/wedding-dark.png",
+ "headline": "Know which wedding payment is due next",
+ "lede": "Add what you have paid and the next due date. The next payment shows at the top of the page.",
+ "caption": "Deposits, balances and due dates in one place."
+}

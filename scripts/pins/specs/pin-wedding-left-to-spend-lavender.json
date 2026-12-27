@@ -1,0 +1,53 @@
+{
+ "slug": "pin-wedding-left-to-spend-lavender",
+ "layout": "compare",
+ "theme": "lavender",
+ "headline": "What is really left in a wedding budget",
+ "lede": "An example with a $28,000 budget. Count the balances you still owe, not only what you have paid.",
+ "columns": [
+  {
+   "name": "Payments only",
+   "tint": "sand",
+   "rows": [
+    {
+     "k": "Total budget",
+     "v": "$28,000"
+    },
+    {
+     "k": "Paid so far",
+     "v": "$9,060"
+    },
+    {
+     "k": "Still to pay",
+     "v": "Not counted"
+    },
+    {
+     "k": "Looks like you have left",
+     "v": "$18,940"
+    }
+   ]
+  },
+  {
+   "name": "With balances",
+   "tint": "sky",
+   "rows": [
+    {
+     "k": "Total budget",
+     "v": "$28,000"
+    },
+    {
+     "k": "Paid so far",
+     "v": "$9,060"
+    },
+    {
+     "k": "Still to pay",
+     "v": "$16,900"
+    },
+    {
+     "k": "Really left",
+     "v": "$2,040"
+    }
+   ]
+  }
+ ]
+}
