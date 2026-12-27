@@ -1,0 +1,43 @@
+{
+ "note": "Pins for a new product. Do not schedule until ready is true. It is set to true only after Ryan says the Etsy listing is live.",
+ "product": "paycheck-planner",
+ "ready": false,
+ "pins": [
+  {
+   "slug": "pin-paycheck-planner-lavender",
+   "theme": "lavender",
+   "board": "Monthly budget templates",
+   "type": "product",
+   "title": "Biweekly Paycheck Planner Spreadsheet for Google Sheets and Excel",
+   "description": "Add one recent payday, your take-home pay and your bills. The planner matches each bill to the paycheck that covers it and shows what is left after bills. It is made for the same pay every two weeks, and works in Google Sheets and Excel.",
+   "alt": "Biweekly paycheck planner spreadsheet on a laptop showing $310 left after bills, a chart of the next six paychecks, and tables of bills and upcoming paydays.",
+   "source": "paycheck-planner",
+   "link": "https://simplysheetdesign.etsy.com/listing/4649549464?utm_source=pinterest&utm_medium=social&utm_campaign=pin-paycheck-planner-lavender&utm_content=pin-1",
+   "status": "waiting-for-listing"
+  },
+  {
+   "slug": "pin-paycheck-tight-weeks-forest",
+   "theme": "forest",
+   "board": "Budgeting tips and habits",
+   "type": "product",
+   "title": "See Which Paychecks Will Be Tight With a Biweekly Budget Planner",
+   "description": "The planner lists your next 26 paychecks, about a year ahead, with the bills and what is left for each. It names the paycheck with the least left, so you can plan for it early. Works in Google Sheets and Excel.",
+   "alt": "Biweekly paycheck planner on a laptop with a chart of bills and what is left for six paychecks, above a list of upcoming paydays.",
+   "source": "paycheck-planner",
+   "link": "https://simplysheetdesign.etsy.com/listing/4649549464?utm_source=pinterest&utm_medium=social&utm_campaign=pin-paycheck-tight-weeks-forest&utm_content=pin-1",
+   "status": "waiting-for-listing"
+  },
+  {
+   "slug": "pin-paycheck-rent-check-sky",
+   "theme": "sky",
+   "board": "Monthly budget templates",
+   "type": "product",
+   "title": "Biweekly Budget Example: Which Paycheck Pays Rent and Which Pays the Rest",
+   "description": "In this example, both paychecks are $2,150. The one that covers rent has $1,840 of bills and $310 left. The next has $760 of bills and $1,390 left. The planner works this out for your own bills, in Google Sheets or Excel.",
+   "alt": "Two example paychecks of $2,150 side by side. The January 1 paycheck covers $1,840 of bills and leaves $310. The January 15 paycheck covers $760 and leaves $1,390.",
+   "source": "paycheck-planner",
+   "link": "https://simplysheetdesign.etsy.com/listing/4649549464?utm_source=pinterest&utm_medium=social&utm_campaign=pin-paycheck-rent-check-sky&utm_content=pin-1",
+   "status": "waiting-for-listing"
+  }
+ ]
+}

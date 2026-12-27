@@ -1,0 +1,53 @@
+{
+ "slug": "pin-paycheck-rent-check-sky",
+ "layout": "compare",
+ "theme": "sky",
+ "headline": "Same pay, very different paychecks",
+ "lede": "An example with $2,150 every two weeks. Rent lands on the first one.",
+ "columns": [
+  {
+   "name": "Jan 1 paycheck",
+   "tint": "sand",
+   "rows": [
+    {
+     "k": "Take-home pay",
+     "v": "$2,150"
+    },
+    {
+     "k": "Bills it covers",
+     "v": "Rent, groceries, savings, phone, car payment, internet"
+    },
+    {
+     "k": "Total bills",
+     "v": "$1,840"
+    },
+    {
+     "k": "Left after bills",
+     "v": "$310"
+    }
+   ]
+  },
+  {
+   "name": "Jan 15 paycheck",
+   "tint": "lavender",
+   "rows": [
+    {
+     "k": "Take-home pay",
+     "v": "$2,150"
+    },
+    {
+     "k": "Bills it covers",
+     "v": "Groceries, savings, gym, electric, car insurance, student loan"
+    },
+    {
+     "k": "Total bills",
+     "v": "$760"
+    },
+    {
+     "k": "Left after bills",
+     "v": "$1,390"
+    }
+   ]
+  }
+ ]
+}

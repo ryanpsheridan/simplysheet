@@ -1,0 +1,9 @@
+{
+ "slug": "pin-paycheck-planner-lavender",
+ "layout": "product",
+ "theme": "lavender",
+ "image": "scripts/pins/assets/mockups/paycheck-dark.png",
+ "headline": "Know which paycheck pays which bill",
+ "lede": "Add one payday, your take-home pay and your bills. Each bill is matched to the paycheck that covers it.",
+ "caption": "For the same pay every two weeks."
+}
