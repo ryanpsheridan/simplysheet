@@ -74,6 +74,9 @@
   --field-sky-tint:    var(--sky-100);
   --field-forest-tint: var(--forest-100);
   --field-oxblood-tint: var(--oxblood-100);
+  --field-peach-tint:  var(--peach-100);
+  --field-rose-tint:   var(--rose-100);
+  --field-aqua-tint:   var(--aqua-100);
 
   /* --- Signal colours ---
 

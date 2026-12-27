@@ -122,6 +122,9 @@
 [data-showcase="indigo-tint"] { --showcase-bg: var(--field-indigo-tint); }
 [data-showcase="forest-tint"] { --showcase-bg: var(--field-forest-tint); }
 [data-showcase="oxblood-tint"] { --showcase-bg: var(--field-oxblood-tint); }
+[data-showcase="peach-tint"] { --showcase-bg: var(--field-peach-tint); }
+[data-showcase="rose-tint"] { --showcase-bg: var(--field-rose-tint); }
+[data-showcase="aqua-tint"] { --showcase-bg: var(--field-aqua-tint); }
 
 @media (max-width: 600px) {
   :root {

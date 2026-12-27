@@ -14,6 +14,12 @@ const id = `bwcalc-${Math.random().toString(36).slice(2, 8)}`;
 // than hardcoded biweekly values that the script corrects on load. Crawlers and
 // the pre-hydration paint both see the figures the page's copy actually claims.
 const initial = PAY_FREQUENCIES[defaultFrequency];
+
+// The paycheck planner only counts every two weeks, so it is offered only where
+// the calculator is fixed to biweekly pay. Everywhere else, the budget fits all.
+const product = defaultFrequency === 'biweekly' && !showFrequencyToggle
+	? { slug: 'biweekly-paycheck-planner', label: 'Match your bills to each check' }
+	: { slug: 'budget-spreadsheet', label: 'Track it in a budget spreadsheet' };
 ---
 
 <div class="calc tool-frame" id={id} data-freq={defaultFrequency}>
@@ -103,7 +109,7 @@ const initial = PAY_FREQUENCIES[defaultFrequency];
 	</table>
 </div>
 <div class="calc-cta-divider"></div>
-<a href="/spreadsheets/budget-spreadsheet/" class="calc-product-link" data-cta="calc_product_link:budget-spreadsheet">Track it in a budget spreadsheet</a>
+<a href={`/spreadsheets/${product.slug}/`} class="calc-product-link" data-cta={`calc_product_link:${product.slug}`}>{product.label}</a>
 
 <style>
 	/* No card, border, or fill — the calculator sits directly in the page column.

@@ -56,6 +56,29 @@ All products are Google Sheets + Excel spreadsheets sold on Etsy (shop **SimplyS
 
 **When articles should recommend it:** shares the `debt-payoff` tag with the Debt Payoff Tracker, so `tagProductMap` currently surfaces Debt Payoff Tracker + Budget Spreadsheet for that tag by default — consider recommending the Credit Card Tracker specifically (via an in-body `ProductPromo`) in any article that's about credit utilization, credit score, or managing multiple cards rather than payoff strategy generally.
 
+## Biweekly Paycheck Planner
+`src/content/templates/biweekly-paycheck-planner.md` · `$9.99` · SKU `2026BPP` (site only) · tag: `expense-tracking`
+
+**Features:** matches each bill to the paycheck that covers it, next 26 paydays, chart of the next 6 paychecks, up to 60 bills (monthly, yearly, one-time, every paycheck), Google Sheets + Excel.
+
+**Who it's for:** people paid the same amount every two weeks. Not weekly, twice a month, or changing pay, and it does not track daily spending. Never recommend it to those readers: the weekly and semi-monthly calculators keep the Budget Spreadsheet.
+
+**When articles should recommend it:** biweekly pay, three-paycheck months, bill timing. It leads the biweekly hub's products and is the product on the biweekly and three-paycheck calculators.
+
+## Wedding Budget Tracker
+`src/content/templates/wedding-budget-tracker.md` · `$9.99` · SKU `2026WBT` (site only) · tag: `couples-budgeting`
+
+**Features:** one budget page with what's left, paid, still to pay, and the next payment; up to 100 costs with planned and final prices; progress bars; 12 categories plus 10 of your own; Google Sheets + Excel. No guest list, seating chart, or checklist.
+
+**When articles should recommend it:** content about weddings, deposits, or a couple saving for their own wedding.
+
+## Travel Budget Tracker
+`src/content/templates/travel-budget-tracker.md` · `$9.99` · SKU `2026TBT` (site only) · tag: `expense-tracking`
+
+**Features:** what's left to spend per day, up to 200 purchases, planned/spent/left per category (7 plus 10 of your own), one currency with no conversion, Google Sheets + Excel. No itinerary or packing list.
+
+**When articles should recommend it:** content about trips, vacations, or sinking funds for travel.
+
 ## Tag → product recommendation map
 
 Defined in `tagProductMap` (`src/layouts/ArticleLayout.astro`) — this determines the two automatic end-of-article product cards for a given article tag:

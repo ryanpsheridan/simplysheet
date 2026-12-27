@@ -269,7 +269,7 @@ The article's `tags` field determines which two Etsy products appear at the bott
 
 - Requires the article to be `.mdx` (component imports don't work in plain `.md`).
 - Import: `import ProductPromo from '../../components/ProductPromo.astro';`
-- `slug` — the template's collection id, e.g. `budget-spreadsheet`, `couples-budget-spreadsheet`, `debt-payoff-tracker`, `savings-goals-tracker`, `net-worth-tracker`, `credit-card-tracker`.
+- `slug` — the template's collection id, e.g. `budget-spreadsheet`, `couples-budget-spreadsheet`, `debt-payoff-tracker`, `savings-goals-tracker`, `net-worth-tracker`, `credit-card-tracker`, `biweekly-paycheck-planner`, `wedding-budget-tracker`, `travel-budget-tracker`.
 - `variant`:
   - `"interstitial"` (default choice for in-article use) — the standard style for a single product mention inside an article body. Uncropped product image in a padded box, optional badge, title, description, and a "View template" CTA button — the same visual treatment as the automatic end-of-article row. Takes an optional `label` prop for a short eyebrow line above the badge/title (e.g. `label="Built for two incomes"`).
   - `"card"`: renders the shared `ProductCard`, meant to sit inside a `<div class="product-cards">` wrapper alongside one sibling card for a 2-up grid. Use only when you specifically want two products side by side; otherwise prefer `"interstitial"`.
@@ -395,6 +395,9 @@ Each product owns one identity color, a light tint, mapped in one place: `PRODUC
 | `savings-goals-tracker` | chartreuse-tint |
 | `net-worth-tracker` | sky-tint |
 | `credit-card-tracker` | forest-tint |
+| `biweekly-paycheck-planner` | peach-tint |
+| `wedding-budget-tracker` | rose-tint |
+| `travel-budget-tracker` | aqua-tint |
 
 - **Light tints only.** The redesign shipped a second, saturated panel color per product (honey, indigo, clay, chartreuse, sky, forest) for the carousel slides and product heroes. The owner didn't like the darker, saturated colors next to the light ones, so they and their tokens were removed. Don't bring them back. The homepage step chips and the quiz band use tints too.
 - A showcase color is a field, never text color or small decoration.

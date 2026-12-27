@@ -7,7 +7,7 @@ import { getCollection } from 'astro:content';
 import { ETSY_SHOP_URL, withEtsyTracking, pageTitle } from '../../consts';
 
 const title = 'Budget Templates for Google Sheets & Excel';
-const description = 'Ready-made spreadsheet templates to track your budget, pay off debt, and hit savings goals. Available for Google Sheets and Microsoft Excel.';
+const description = 'Ready-made spreadsheet templates to track your budget, plan paychecks, pay off debt, hit savings goals, and budget a wedding or trip. Available for Google Sheets and Microsoft Excel.';
 
 const templates = (await getCollection('templates'))
 	.sort((a, b) => a.data.order - b.data.order);
@@ -40,7 +40,7 @@ const itemListSchema = {
 	<main id="main-content" class="band-main">
 		<PageHero
 			title={title}
-			desc="Six spreadsheets for budgeting, debt, savings, and net worth, with totals and charts that update as you type. Pay once and the spreadsheet is yours to keep."
+			desc="Spreadsheets for budgeting, paychecks, debt, savings, net worth, weddings, and travel, with totals and charts that update as you type. Pay once and the spreadsheet is yours to keep."
 			crumbs={[{ label: 'Spreadsheets' }]}
 		/>
 

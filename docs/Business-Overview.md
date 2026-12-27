@@ -14,6 +14,9 @@ All products are sold through the Etsy shop **SimplySheetDesign**, each as a Goo
 | Savings Goals Tracker | $9.99 | `2026SFT` | `savings-goals` |
 | Net Worth Tracker | $9.99 | `2026NWT` | `net-worth` |
 | Credit Card Tracker | $9.99 | `CCTDARK` | `debt-payoff` |
+| Biweekly Paycheck Planner | $9.99 | `2026BPP` | `expense-tracking` |
+| Wedding Budget Tracker | $9.99 | `2026WBT` | `couples-budgeting` |
+| Travel Budget Tracker | $9.99 | `2026TBT` | `expense-tracking` |
 
 Two Etsy bundles also exist (Budget + Debt Payoff, Budget + Savings Goals) at a discount versus buying separately.
 
@@ -28,7 +31,7 @@ Two Etsy bundles also exist (Budget + Debt Payoff, Budget + Savings Goals) at a 
 ## Long-term goals
 
 - Organic Google/AI-answer-engine discovery is the explicitly stated top priority (see `CLAUDE.md`) — every content and layout decision is expected to serve SEO/AEO.
-- Grow the product line by identifying budgeting sub-problems the current line doesn't cover well (the line has already expanded from one budget spreadsheet to six templates covering couples, debt, savings, net worth, and credit cards).
+- Grow the product line by identifying budgeting sub-problems the current line doesn't cover well (the line has already expanded from one budget spreadsheet to nine templates covering couples, debt, savings, net worth, credit cards, biweekly paychecks, weddings, and travel).
 - Build durable trust and authority as a personal-finance resource through direct, practical, non-salesy content — the founder narrative ("About") is used deliberately to differentiate from anonymous budgeting-app companies.
 - Deepen internal linking and cross-promotion between articles, tools, and templates so the site compounds in SEO value over time rather than each article existing in isolation.
 

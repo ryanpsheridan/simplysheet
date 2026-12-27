@@ -84,4 +84,7 @@ export const PRODUCT_FIELDS: Record<string, string> = {
 	'savings-goals-tracker': 'chartreuse-tint',
 	'net-worth-tracker': 'sky-tint',
 	'credit-card-tracker': 'forest-tint',
+	'biweekly-paycheck-planner': 'peach-tint',
+	'wedding-budget-tracker': 'rose-tint',
+	'travel-budget-tracker': 'aqua-tint',
 };
