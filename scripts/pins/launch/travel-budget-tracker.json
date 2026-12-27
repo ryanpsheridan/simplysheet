@@ -1,7 +1,7 @@
 {
  "note": "Pins for a new product. Do not schedule until ready is true. It is set to true only after Ryan says the Etsy listing is live. Links go to the dark listing.",
  "product": "travel-budget-tracker",
- "ready": false,
+ "ready": true,
  "pins": [
   {
    "slug": "pin-travel-budget-tracker-forest",
