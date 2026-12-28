@@ -1,5 +1,5 @@
 {
- "note": "Pins for a new product. Do not schedule until ready is true. It is set to true only after Ryan says the Etsy listing is live. Replace LISTING_ID with the dark listing's ID first.",
+ "note": "Pins for a new product. Do not schedule until ready is true. It is set to true only after Ryan says the Etsy listing is live. Links go to the dark listing.",
  "product": "yearly-budget-planner",
  "ready": false,
  "pins": [
@@ -12,7 +12,7 @@
    "description": "Plan your whole year in one sitting. Type what you usually get and pay in a month, and it fills all 12 months. See what is left after each one. Works in Google Sheets and Excel.",
    "alt": "Yearly budget spreadsheet on a laptop showing $55,500 coming in, $51,020 going out, $4,480 left at the end of the year, and all 12 months in one table.",
    "source": "yearly-budget-planner",
-   "link": "https://simplysheetdesign.etsy.com/listing/LISTING_ID?utm_source=pinterest&utm_medium=social&utm_campaign=pin-yearly-budget-planner-lime&utm_content=pin-1",
+   "link": "https://simplysheetdesign.etsy.com/listing/4649928547?utm_source=pinterest&utm_medium=social&utm_campaign=pin-yearly-budget-planner-lime&utm_content=pin-1",
    "status": "waiting-for-listing"
   },
   {
@@ -24,7 +24,7 @@
    "description": "Car insurance, registration, a vacation, holiday gifts. Put each cost in its own month and see which months are tight before they happen. This is a plan for the year, not a daily spending log. Google Sheets and Excel.",
    "alt": "12 month budget spreadsheet on a laptop with a bar for each month and July shown as the tightest month.",
    "source": "yearly-budget-planner",
-   "link": "https://simplysheetdesign.etsy.com/listing/LISTING_ID?utm_source=pinterest&utm_medium=social&utm_campaign=pin-yearly-tight-months-paper&utm_content=pin-1",
+   "link": "https://simplysheetdesign.etsy.com/listing/4649928547?utm_source=pinterest&utm_medium=social&utm_campaign=pin-yearly-tight-months-paper&utm_content=pin-1",
    "status": "waiting-for-listing"
   },
   {
@@ -36,7 +36,7 @@
    "description": "In this example $4,550 comes in both months. June has $775 left. In July, car insurance and a vacation make it $1,445 short. A yearly plan shows you that in January. Google Sheets and Excel.",
    "alt": "June and July side by side with the same $4,550 coming in. June has $775 left over. July is $1,445 short after $640 for car insurance and $1,500 for a vacation.",
    "source": "yearly-budget-planner",
-   "link": "https://simplysheetdesign.etsy.com/listing/LISTING_ID?utm_source=pinterest&utm_medium=social&utm_campaign=pin-yearly-irregular-costs-lime&utm_content=pin-1",
+   "link": "https://simplysheetdesign.etsy.com/listing/4649928547?utm_source=pinterest&utm_medium=social&utm_campaign=pin-yearly-irregular-costs-lime&utm_content=pin-1",
    "status": "waiting-for-listing"
   }
  ]
