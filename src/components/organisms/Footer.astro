@@ -1,6 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
-import { ETSY_SHOP_URL, withEtsyTracking } from '../../consts';
+import { ETSY_SHOP_URL, YOUTUBE_URL, withEtsyTracking } from '../../consts';
 import CookieConsent from './CookieConsent.astro';
 
 const year = new Date().getFullYear();
@@ -46,9 +46,10 @@ import Logo from '../atoms/Logo.astro';
 					</ul>
 				</div>
 				<div class="footer-col">
-					<p class="footer-heading">Shop</p>
+					<p class="footer-heading">Find us</p>
 					<ul>
 						<li><a href={withEtsyTracking(ETSY_SHOP_URL)} data-cta="footer_etsy_link">Etsy Store</a></li>
+						<li><a href={YOUTUBE_URL} data-cta="footer_youtube_link">YouTube</a></li>
 					</ul>
 				</div>
 			</nav>

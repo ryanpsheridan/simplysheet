@@ -32,6 +32,7 @@ export function readTime(body: string | undefined): number {
 }
 
 export const ETSY_SHOP_URL = 'https://simplysheetdesign.etsy.com';
+export const YOUTUBE_URL = 'https://www.youtube.com/@SimplySheetDesign';
 
 // Every user-clickable Etsy link must use the simplysheetdesign.etsy.com
 // domain (that's what earns the Share & Save fee credit — www.etsy.com links

@@ -56,7 +56,7 @@ Etsy links are explicitly skipped by the second handler so one click can't be co
 - **Every distinct surface gets its own `cta_id`, down to the individual item where one exists.** Nav links, footer links, pagination arrows, article/template/tool cards, and product promo CTAs are each tagged per-instance (with a `:<id>` suffix) rather than sharing one generic tag for the whole group — that's what makes "which button" answerable from GA4 instead of just "was any button in this area clicked."
 - Convention in use, grouped by surface:
   - **Header nav**: `nav_link:<id>` (desktop bar), `nav_menu_link:<id>` (mobile panel, kept separate so the two surfaces can be compared), `nav_cta` (header button).
-  - **Footer**: `footer_link:<id>` (per nav item), `footer_promo_banner`, `footer_etsy_link`. The two hub links are `footer_link:guide_couples` and `footer_link:guide_biweekly`.
+  - **Footer**: `footer_link:<id>` (per nav item), `footer_promo_banner`, `footer_etsy_link`, `footer_youtube_link`. The two hub links are `footer_link:guide_couples` and `footer_link:guide_biweekly`.
   - **Topic hubs** (`HubLayout.astro`, every `/guides/` page; `<hub>` is the page's `hub` prop, `couples` or `biweekly`): `hub_hero_cta:<hub>:tool`, `hub_hero_cta:<hub>:template`, `hub_tool_card:<hub>:<toolId>`, `hub_article_card:<hub>:<articleId>`, `hub_product_card:<hub>:<slug>`, `hub_all_tools:<hub>`, `hub_all_articles:<hub>`, `hub_all_spreadsheets:<hub>`.
   - **Pagination** (`Pagination.astro`): `pagination_prev`, `pagination_page:<n>`, `pagination_next`.
   - **Topic/tag filters** (`TopicFilterTabs.astro`): `topic_filter_tab:<slug>` (`all` for the unfiltered tab).

@@ -7,7 +7,7 @@ import ProductGrid from '../components/organisms/ProductGrid.astro';
 import ToolCard from '../components/molecules/ToolCard.astro';
 import Faq from '../components/organisms/Faq.astro';
 import { getCollection } from 'astro:content';
-import { SITE_DESCRIPTION, SITE_TITLE, templateName } from '../consts';
+import { SITE_DESCRIPTION, SITE_TITLE, YOUTUBE_URL, templateName } from '../consts';
 import { TOOLS, toolId } from '../data/tools';
 import { getSortedArticles, toArticleCard } from '../utils/articles';
 
@@ -99,7 +99,7 @@ const organizationSchema = {
 		'@type': 'Person',
 		name: 'Ryan Sheridan',
 	},
-	sameAs: ['https://simplysheetdesign.etsy.com'],
+	sameAs: ['https://simplysheetdesign.etsy.com', YOUTUBE_URL],
 };
 
 const websiteSchema = {
