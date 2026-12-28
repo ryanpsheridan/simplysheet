@@ -441,6 +441,33 @@
    "status": "scheduled",
    "board": "Budgeting tips and habits",
    "theme": "charcoal"
+  },
+  {
+   "date": "2026-12-29",
+   "slug": "three-paycheck-months-2027.mp4",
+   "type": "product",
+   "source": "biweekly-paycheck-planner",
+   "status": "scheduled",
+   "board": "Budgeting tips and habits",
+   "theme": "video"
+  },
+  {
+   "date": "2026-12-31",
+   "slug": "plan-your-year-one-page.mp4",
+   "type": "product",
+   "source": "yearly-budget-planner",
+   "status": "scheduled",
+   "board": "Monthly budget templates",
+   "theme": "video"
+  },
+  {
+   "date": "2027-01-07",
+   "slug": "split-bills-by-income.mp4",
+   "type": "product",
+   "source": "couples-budget-spreadsheet",
+   "status": "scheduled",
+   "board": "Couples budgeting and shared finances",
+   "theme": "video"
   }
  ]
 }
