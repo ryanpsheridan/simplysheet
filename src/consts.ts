@@ -87,4 +87,5 @@ export const PRODUCT_FIELDS: Record<string, string> = {
 	'biweekly-paycheck-planner': 'apricot',
 	'wedding-budget-tracker': 'rose',
 	'travel-budget-tracker': 'lagoon',
+	'yearly-budget-planner': 'lime',
 };

@@ -79,6 +79,15 @@ All products are Google Sheets + Excel spreadsheets sold on Etsy (shop **SimplyS
 
 **When articles should recommend it:** content about trips, vacations, or sinking funds for travel.
 
+## Yearly Budget Planner
+`src/content/templates/yearly-budget-planner.md` · `$9.99` · SKU `2026YBP` (site only) · tag: `expense-tracking`
+
+**Features:** 12 months on one page, a usual month that fills in the year, a section for costs that only come in some months, the tightest month, bars of the money left so far, 19 example lines plus 11 empty rows, Google Sheets + Excel.
+
+**Who it's for:** people who want to plan the year once and check it when something changes. It is a plan, not a daily tracker: send anyone who wants to log purchases to the Budget Spreadsheet.
+
+**When articles should recommend it:** yearly planning, new year budgets, and bills that come once or twice a year.
+
 ## Tag → product recommendation map
 
 Defined in `tagProductMap` (`src/layouts/ArticleLayout.astro`) — this determines the two automatic end-of-article product cards for a given article tag:

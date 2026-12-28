@@ -269,7 +269,7 @@ The article's `tags` field determines which two Etsy products appear at the bott
 
 - Requires the article to be `.mdx` (component imports don't work in plain `.md`).
 - Import: `import ProductPromo from '../../components/ProductPromo.astro';`
-- `slug` — the template's collection id, e.g. `budget-spreadsheet`, `couples-budget-spreadsheet`, `debt-payoff-tracker`, `savings-goals-tracker`, `net-worth-tracker`, `credit-card-tracker`, `biweekly-paycheck-planner`, `wedding-budget-tracker`, `travel-budget-tracker`.
+- `slug` — the template's collection id, e.g. `budget-spreadsheet`, `couples-budget-spreadsheet`, `debt-payoff-tracker`, `savings-goals-tracker`, `net-worth-tracker`, `credit-card-tracker`, `biweekly-paycheck-planner`, `wedding-budget-tracker`, `travel-budget-tracker`, `yearly-budget-planner`.
 - `variant`:
   - `"interstitial"` (default choice for in-article use) — the standard style for a single product mention inside an article body. Uncropped product image in a padded box, optional badge, title, description, and a "View template" CTA button — the same visual treatment as the automatic end-of-article row. Takes an optional `label` prop for a short eyebrow line above the badge/title (e.g. `label="Built for two incomes"`).
   - `"card"`: renders the shared `ProductCard`, meant to sit inside a `<div class="product-cards">` wrapper alongside one sibling card for a 2-up grid. Use only when you specifically want two products side by side; otherwise prefer `"interstitial"`.
@@ -398,6 +398,7 @@ Each product owns one identity color, a soft mid tone, mapped in one place: `PRO
 | `biweekly-paycheck-planner` | apricot |
 | `wedding-budget-tracker` | rose |
 | `travel-budget-tracker` | lagoon |
+| `yearly-budget-planner` | lime |
 
 - **These match Etsy.** The owner picked this set in December 2026 for the Etsy images, videos and PDFs, and asked for the site to match. The values are the `--product-*` primitives here and `brand/palette.js` in the etsy repo: change both together. The first pastel tints (too pale) and two deeper sets (too heavy) were turned down, so stay at this depth. `--field-sky-tint`, `--field-indigo-tint` and `--field-honey-tint` remain only for the homepage step chips and the quiz band.
 - A showcase color is a field, never text color or small decoration.
