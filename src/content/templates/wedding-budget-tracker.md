@@ -44,6 +44,10 @@ howItWorks:
   - heading: "Available in dark and light themes"
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them.
+relatedTemplates:
+  - "couples-budget-spreadsheet"
+  - "savings-goals-tracker"
+  - "travel-budget-tracker"
 relatedArticles:
   - "sinking-funds-explained"
   - "couples-budgeting"

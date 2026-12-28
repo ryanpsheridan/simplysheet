@@ -46,6 +46,10 @@ howItWorks:
   - heading: "Available in dark and light themes"
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them.
+relatedTemplates:
+  - "budget-spreadsheet"
+  - "yearly-budget-planner"
+  - "travel-budget-tracker"
 relatedArticles:
   - "emergency-fund-sizing"
   - "50-30-20-budget-rule"
@@ -85,6 +89,8 @@ The target amount is where most of the thinking goes, and vagueness there is wha
 For the emergency fund specifically, the target is not a matter of taste. It depends on how stable your income is and what your actual monthly costs are, and the common three-to-six-months advice hides a wide range. The [emergency fund calculator](/tools/emergency-fund-calculator/) works out the number for your situation, and [how big an emergency fund should be](/articles/emergency-fund-sizing/) covers why the answer differs so much between a salaried job and freelance income.
 
 For the irregular costs, the [sinking fund calculator](/tools/sinking-fund-calculator/) converts an annual amount into what you need to set aside monthly, which is usually smaller and less alarming than people expect. If you are unsure which costs even warrant their own fund, the [sinking fund assessment](/tools/sinking-fund-assessment/) will suggest a starting set.
+
+Two common goals have a sheet for the spending side too. Once the money is saved, the [travel budget tracker](/spreadsheets/travel-budget-tracker/) shows what is left per day on a trip, and the [wedding budget tracker](/spreadsheets/wedding-budget-tracker/) shows what is paid and what is due next.
 
 ## Using it in Google Sheets or Excel
 

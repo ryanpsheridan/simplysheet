@@ -263,6 +263,8 @@ The article's `tags` field determines which two Etsy products appear at the bott
 
 `ALL_TAGS`/`TAG_MAP` are defined once in `src/consts.ts` and imported everywhere they're needed (homepage, articles listing, tag archive pages, `ArticleLayout.astro`). When adding a new tag, add it there and update the `tagProductMap` in `ArticleLayout.astro`.
 
+**When a specific product fits an article better than its tag's pair, set `products` in the article's frontmatter** (exactly two template ids; the first also fills the sidebar mini promo). The tag table only knows the four oldest products, so articles about pay schedules or once-a-year costs name theirs. In the same way, each template's `relatedTemplates` (exactly three ids) picks its "More spreadsheets" cards. A new product should be added to both wherever it fits, or neither surface will ever show it.
+
 ## Product Promo Component
 
 `src/components/ProductPromo.astro` is the **only** way to render a product promo anywhere in an article — including the end-of-article row (used automatically by `ArticleLayout.astro`) and any promo you add inside an article body. It looks up the product by slug from the `templates` collection (`src/content/templates/`), so name, description, badge, and image always match the template page — never hand-type this data or its HTML.
@@ -602,6 +604,7 @@ Defined in `src/content.config.ts`. Key optional fields:
 - `image`: article photo path, `/images/article-{slug}.jpg` (see "Article Card Images"; same file as `cardImage`)
 - `cardImage`: same file as `image`
 - `tags` — array of tag slugs
+- `products`: two template ids for the end-of-article cards, overriding the tag mapping
 - `faq` — array of `{ question, answer }` objects
 - `relatedProduct` — `{ name, url }` (currently unused in layout)
 

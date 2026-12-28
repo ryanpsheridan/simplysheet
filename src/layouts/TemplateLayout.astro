@@ -17,7 +17,7 @@ type Props = CollectionEntry<'templates'>['data'] & {
 	id?: string;
 };
 
-const { title, description, metaTitle, metaDescription, intro, badge, platforms, darkListing, lightListing, heroImage, lightImage, features, howItWorks, relatedArticles, bundles, faq, reviews, id, price, sku } = Astro.props;
+const { title, description, metaTitle, metaDescription, intro, badge, platforms, darkListing, lightListing, heroImage, lightImage, features, howItWorks, relatedArticles, relatedTemplates, bundles, faq, reviews, id, price, sku } = Astro.props;
 const pageTitle = metaTitle ?? title;
 const pageDescription = metaDescription ?? description;
 
@@ -49,10 +49,16 @@ const linkedArticles = relatedArticles
 	.map(toArticleCard);
 
 const allTemplates = await getCollection('templates');
-const otherTemplates = allTemplates
-	.filter((t) => t.id !== id)
-	.sort((a, b) => a.data.order - b.data.order)
-	.slice(0, 3);
+const otherTemplates = relatedTemplates
+	? relatedTemplates.map(({ id: relatedId }) => {
+		const match = allTemplates.find((t) => t.id === relatedId);
+		if (!match) throw new Error(`relatedTemplates: no template "${relatedId}"`);
+		return match;
+	})
+	: allTemplates
+		.filter((t) => t.id !== id)
+		.sort((a, b) => a.data.order - b.data.order)
+		.slice(0, 3);
 
 const platformLabels: Record<string, string> = {
 	'google-sheets': 'Google Sheets',

@@ -48,6 +48,10 @@ howItWorks:
   - heading: "Available in dark and light themes"
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them.
+relatedTemplates:
+  - "budget-spreadsheet"
+  - "credit-card-tracker"
+  - "biweekly-paycheck-planner"
 relatedArticles:
   - "how-to-pay-off-debt"
   - "debt-snowball-vs-avalanche"

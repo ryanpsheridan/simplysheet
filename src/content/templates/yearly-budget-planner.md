@@ -43,6 +43,10 @@ howItWorks:
   - heading: "Available in dark and light themes"
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them.
+relatedTemplates:
+  - "budget-spreadsheet"
+  - "biweekly-paycheck-planner"
+  - "savings-goals-tracker"
 relatedArticles:
   - "how-to-calculate-monthly-income"
   - "sinking-funds-explained"

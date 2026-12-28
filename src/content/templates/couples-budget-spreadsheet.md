@@ -45,6 +45,10 @@ howItWorks:
   - heading: "Available in dark and light themes"
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them.
+relatedTemplates:
+  - "budget-spreadsheet"
+  - "wedding-budget-tracker"
+  - "savings-goals-tracker"
 relatedArticles:
   - "couples-budgeting"
   - "50-30-20-budget-rule"
@@ -120,4 +124,4 @@ Look at three things: whether the expected amounts matched reality, whether the 
 
 Expect the first two months to be wrong. Estimates are wrong for one person and wronger for two, since you are each guessing about spending you do not fully see. Adjust the expected amounts instead of concluding the budget failed.
 
-For the pieces this deliberately does not cover: joint savings targets with their own deadlines belong in the [savings goals tracker](/spreadsheets/savings-goals-tracker/), where the house deposit and the holiday fund stop sharing one row. Shared debt with a real payoff order belongs in the [debt payoff tracker](/spreadsheets/debt-payoff-tracker/). And if the two of you approach money differently enough that the budget itself keeps causing friction, the [budgeting style quiz](/quiz/budgeting-style/) taken separately is a surprisingly useful thing to compare.
+For the pieces this deliberately does not cover: joint savings targets with their own deadlines belong in the [savings goals tracker](/spreadsheets/savings-goals-tracker/), where the house deposit and the holiday fund stop sharing one row. Wedding costs, with their deposits and due dates, are easier to follow in the [wedding budget tracker](/spreadsheets/wedding-budget-tracker/). Shared debt with a real payoff order belongs in the [debt payoff tracker](/spreadsheets/debt-payoff-tracker/). And if the two of you approach money differently enough that the budget itself keeps causing friction, the [budgeting style quiz](/quiz/budgeting-style/) taken separately is a surprisingly useful thing to compare.

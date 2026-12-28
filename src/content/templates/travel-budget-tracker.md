@@ -43,6 +43,10 @@ howItWorks:
   - heading: "Available in dark and light themes"
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them.
+relatedTemplates:
+  - "savings-goals-tracker"
+  - "budget-spreadsheet"
+  - "wedding-budget-tracker"
 relatedArticles:
   - "sinking-funds-explained"
   - "sinking-fund-vs-emergency-fund"

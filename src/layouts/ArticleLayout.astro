@@ -27,7 +27,7 @@ type Props = CollectionEntry<'articles'>['data'] & {
 	readTime?: number;
 };
 
-const { title, description, pubDate, updatedDate, image, cardImage, id, headings = [], readTime, faq, tags = [] } = Astro.props;
+const { title, description, pubDate, updatedDate, image, cardImage, id, headings = [], readTime, faq, tags = [], products } = Astro.props;
 const heroImage = cardImage || image;
 
 // Human-readable publish (or last-updated) date shown in the article header,
@@ -125,8 +125,10 @@ const uniqueProductIds = productIds.filter((pid: string) => {
 	seen.add(pid);
 	return true;
 }).slice(0, 2);
-const recommendedSlugs = (uniqueProductIds.length >= 2 ? uniqueProductIds : ['budget', 'savings'])
-	.map((pid: string) => productSlugs[pid]);
+// An article can name its own two products when the tag's pair isn't the best fit.
+const recommendedSlugs = products?.map((p) => p.id)
+	?? (uniqueProductIds.length >= 2 ? uniqueProductIds : ['budget', 'savings'])
+		.map((pid: string) => productSlugs[pid]);
 ---
 
 <html lang="en">

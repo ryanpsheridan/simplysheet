@@ -44,6 +44,10 @@ howItWorks:
   - heading: "Available in dark and light themes"
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them.
+relatedTemplates:
+  - "debt-payoff-tracker"
+  - "budget-spreadsheet"
+  - "biweekly-paycheck-planner"
 relatedArticles:
   - "how-to-pay-off-debt"
 tags: ["debt-payoff"]

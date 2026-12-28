@@ -47,6 +47,10 @@ howItWorks:
   - heading: "Available in dark and light themes"
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them.
+relatedTemplates:
+  - "budget-spreadsheet"
+  - "savings-goals-tracker"
+  - "debt-payoff-tracker"
 relatedArticles:
   - "50-30-20-budget-rule"
 tags: ["net-worth"]

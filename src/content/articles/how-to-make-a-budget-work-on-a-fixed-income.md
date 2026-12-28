@@ -5,6 +5,9 @@ pubDate: 'Jun 28 2026'
 image: '/images/article-how-to-make-a-budget-work-on-a-fixed-income.jpg'
 cardImage: '/images/article-how-to-make-a-budget-work-on-a-fixed-income.jpg'
 tags: ["expense-tracking"]
+products:
+  - budget-spreadsheet
+  - yearly-budget-planner
 faq:
   - question: "How is budgeting on a fixed income different from typical budgeting advice?"
     answer: "Most budgeting advice assumes you can earn more if you need to. On a fixed income that option isn't there, so the focus shifts from increasing income to seeing clearly where your money already goes and which expenses have flexibility."
@@ -55,6 +58,8 @@ Instead of trying to optimize every category at once, it helps to sort expenses 
 | Irregular | Easy to forget until it shows up | Annual subscriptions, holiday spending, car maintenance, medical bills |
 
 Separating these three groups often makes a fixed income feel a lot more manageable, because you can finally see which parts of your spending are locked in and which parts have some give.
+
+The irregular group is the one worth looking at a full year at a time. Your income is the same every month, so the tight months are the ones where those costs land. A [yearly budget planner](/spreadsheets/yearly-budget-planner/) puts all 12 months on one page so you can see which ones to save up for.
 
 ## Why do small changes matter more here than big ones?
 

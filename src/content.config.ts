@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -13,6 +13,9 @@ const articles = defineCollection({
 		cardImage: z.string().optional(),
 		featuredImage: z.string().optional(),
 		tags: z.array(z.string()).default([]),
+		// Template ids for the two product cards at the end of the article (the
+		// first also fills the sidebar). Omit to use the tag mapping.
+		products: z.array(reference('templates')).length(2).optional(),
 		faq: z.array(z.object({
 			question: z.string(),
 			answer: z.string(),
@@ -50,6 +53,8 @@ const templates = defineCollection({
 			imageAlt: z.string().optional(),
 		})).default([]),
 		relatedArticles: z.array(z.string()).default([]),
+		// Template ids for "More spreadsheets". Omit for the first three by order.
+		relatedTemplates: z.array(reference('templates')).length(3).optional(),
 		tags: z.array(z.string()).default([]),
 		order: z.number().default(99),
 		bundles: z.array(z.object({

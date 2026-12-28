@@ -54,6 +54,10 @@ howItWorks:
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them and
       pick the one you prefer.
+relatedTemplates:
+  - "couples-budget-spreadsheet"
+  - "yearly-budget-planner"
+  - "biweekly-paycheck-planner"
 relatedArticles:
   - "50-30-20-budget-rule"
   - "budgeting-styles"
@@ -160,4 +164,4 @@ A budget shows you the gap. It does not close it, and it is worth being clear ab
 
 If you overspend the same category every month by roughly the same amount, the expected amount is set wrong. Change the number. If the total is short no matter how you distribute it, no arrangement of categories fixes that, and the work is upstream of the sheet: [where the money is going](/articles/where-is-my-money-going/) is the first place to look, and [why most budgets fail](/articles/why-most-budgets-fail/) covers the more common reasons a sheet like this gets abandoned in month two.
 
-A few things pair naturally with this one. If you're paid every two weeks and due dates are the hard part, the [biweekly paycheck planner](/spreadsheets/biweekly-paycheck-planner/) shows which check covers which bill. If a chunk of your income goes to balances, the [debt payoff tracker](/spreadsheets/debt-payoff-tracker/) handles the payoff order and projected dates that a budget's Debt section deliberately does not. If your savings line is really several goals stacked together, the [savings goals tracker](/spreadsheets/savings-goals-tracker/) splits them apart so the holiday fund and the emergency fund stop competing for one number. And if you are not sure a detailed monthly sheet suits how you think about money at all, the [budgeting style quiz](/quiz/budgeting-style/) is five minutes and may point you somewhere simpler.
+A few things pair naturally with this one. If you're paid every two weeks and due dates are the hard part, the [biweekly paycheck planner](/spreadsheets/biweekly-paycheck-planner/) shows which check covers which bill. If a chunk of your income goes to balances, the [debt payoff tracker](/spreadsheets/debt-payoff-tracker/) handles the payoff order and projected dates that a budget's Debt section deliberately does not. If your savings line is really several goals stacked together, the [savings goals tracker](/spreadsheets/savings-goals-tracker/) splits them apart so the holiday fund and the emergency fund stop competing for one number. If single months are fine and the once-a-year bills are what catch you out, the [yearly budget planner](/spreadsheets/yearly-budget-planner/) shows all 12 months together. And if you are not sure a detailed monthly sheet suits how you think about money at all, the [budgeting style quiz](/quiz/budgeting-style/) is five minutes and may point you somewhere simpler.
