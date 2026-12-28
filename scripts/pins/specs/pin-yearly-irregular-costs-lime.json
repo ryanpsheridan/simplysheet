@@ -1,0 +1,61 @@
+{
+ "slug": "pin-yearly-irregular-costs-lime",
+ "layout": "compare",
+ "theme": "lime",
+ "headline": "Same paycheck, very different month",
+ "lede": "An example of why a yearly budget helps. Two bigger costs land in July, so it needs a plan.",
+ "columns": [
+  {
+   "name": "June",
+   "tint": "lime",
+   "rows": [
+    {
+     "k": "Money in",
+     "v": "$4,550"
+    },
+    {
+     "k": "Regular costs",
+     "v": "$3,775"
+    },
+    {
+     "k": "Car insurance",
+     "v": "$0"
+    },
+    {
+     "k": "Vacation",
+     "v": "$0"
+    },
+    {
+     "k": "Left over",
+     "v": "$775"
+    }
+   ]
+  },
+  {
+   "name": "July",
+   "tint": "lime",
+   "rows": [
+    {
+     "k": "Money in",
+     "v": "$4,550"
+    },
+    {
+     "k": "Regular costs",
+     "v": "$3,855"
+    },
+    {
+     "k": "Car insurance",
+     "v": "$640"
+    },
+    {
+     "k": "Vacation",
+     "v": "$1,500"
+    },
+    {
+     "k": "Short by",
+     "v": "$1,445"
+    }
+   ]
+  }
+ ]
+}
