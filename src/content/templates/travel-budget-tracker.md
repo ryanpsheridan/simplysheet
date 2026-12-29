@@ -21,26 +21,42 @@ features:
   - "Works with Google Sheets and Microsoft Excel"
 howItWorks:
   - heading: "How it works"
+    media: "how-it-works"
+    imageAlt: "Trip page with the amount left per day, totals and categories, and the list of purchases"
     body: >-
       Everything is on one page, the <strong>Trip</strong> tab. What you have left is on the left,
       and your list of purchases is on the right.
   - heading: "Setting up your trip"
+    media: "trip"
+    mediaLoop: true
+    imageAlt: "Typing the trip budget and the first and last day, which works out the amount left per day"
     body: >-
       Type the most you want to spend on the whole trip, flights and hotel included. Then add your
       first and last day, and choose a currency symbol.
   - heading: "Planning your categories"
+    media: "categories"
+    mediaLoop: true
+    imageAlt: "Giving categories a planned amount and adding one for souvenirs, with what is left of each"
     body: >-
       This part is optional. Seven travel categories are ready to use, and you can rename them or add
       up to 10 more. Give each one a planned amount and the table shows what is left of it.
   - heading: "Adding what you spend"
+    media: "spending"
+    mediaLoop: true
+    imageAlt: "Adding a dinner with its date, category and amount, then a coffee with only the amount, while the amount left per day updates"
     body: >-
       Each purchase is one row: the date, what it was, a category, and the amount. In a hurry, the
       amount alone is enough. It counts right away and you can fill in the rest later.
   - heading: "Reading your trip"
+    media: "reading"
+    imageAlt: "Left per day in large numbers, with left in total, spent, the budget bar and the category table"
     body: >-
       The large number is what you have left per day. Before you go, it splits your money over every
       day of the trip. While you are away, it counts today and each day after it.
   - heading: "Available in dark and light themes"
+    media: "themes"
+    mediaSingle: true
+    imageAlt: "The trip budget shown half in the dark theme and half in the light theme"
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them.
 relatedTemplates:

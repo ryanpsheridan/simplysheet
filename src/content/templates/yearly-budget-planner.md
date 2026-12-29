@@ -21,26 +21,42 @@ features:
   - "Works with Google Sheets and Microsoft Excel"
 howItWorks:
   - heading: "How it works"
+    media: "how-it-works"
+    imageAlt: "Year page with the totals for the year on top and income and monthly costs by month below"
     body: >-
       Everything is on one page, the <strong>Year</strong> tab. Your totals are at the top, and all
       12 months are in the table below.
   - heading: "Filling in your usual month"
+    media: "usual-month"
+    mediaLoop: true
+    imageAlt: "Typing the usual amount for gas, eating out, fun and debt payments, and each one filling in the months"
     body: >-
       Type what you normally get and pay in a month. Each amount fills in all 12 months. Rename any
       of the 19 example lines, or use the 11 empty rows for your own.
   - heading: "Changing the months that are different"
+    media: "different-months"
+    mediaLoop: true
+    imageAlt: "Typing over single months, which turn bold, with the higher utility bills in orange"
     body: >-
       Type over any month and only that month changes. It turns bold so you can spot it, and a cost
       that is higher than usual turns orange.
   - heading: "Adding costs that come now and then"
+    media: "now-and-then"
+    mediaLoop: true
+    imageAlt: "Adding car insurance, a vacation and back to school costs only in the months they are paid"
     body: >-
       Car insurance, a vacation, or holiday gifts go in a section of their own. Type the amount only
       in the months you pay it.
   - heading: "Reading your year"
+    media: "reading"
+    imageAlt: "Totals for the year, the tightest month, and bars for the money left so far, month by month"
     body: >-
       The top of the page shows what comes in, what goes out, what is left at the end of the year,
       and your tightest month. The bars show the money left so far, added up month by month.
   - heading: "Available in dark and light themes"
+    media: "themes"
+    mediaSingle: true
+    imageAlt: "The year plan shown half in the dark theme and half in the light theme"
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them.
 relatedTemplates:

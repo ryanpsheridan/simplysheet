@@ -17,33 +17,45 @@ features:
   - "Track multiple savings goals simultaneously"
   - "Visual progress bars for each goal"
   - "Contribution logging with running totals"
-  - "Target amount and deadline tracking"
+  - "Target amount and optional target date for each goal"
   - "Overview dashboard for all goals"
   - "Works with Google Sheets and Microsoft Excel"
 howItWorks:
   - heading: "How it works"
+    media: "how-it-works"
+    mediaLoop: true
+    imageAlt: "Adding a holiday gifts fund with its goal, current savings, target date and color, while the total saved and still needed update"
     body: >-
       The spreadsheet has two tabs: <strong>Dashboard</strong> and
       <strong>Transaction Log</strong>. On the Dashboard, each row is one savings goal. Enter a
       fund name, target amount, any starting balance you already have saved, an optional target
       date, and pick a color.
   - heading: "Logging transactions"
+    media: "transactions"
+    mediaLoop: true
+    imageAlt: "Logging a deposit that finishes the holiday gifts fund and a withdrawal from the car repairs fund, with each balance and progress bar updating"
     body: >-
       Every deposit or withdrawal goes in the <strong>Transaction Log</strong> tab: date, which
       fund, amount, type (deposit or withdrawal), and an optional note. The Dashboard updates
       automatically: your total saved, remaining amount, percentage, and progress bar all
       recalculate.
   - heading: "What the Dashboard shows"
+    media: "dashboard"
+    imageAlt: "Dashboard with total saved, still needed, overall progress, a chart of each fund, and the remaining amount, progress and status of five funds"
     body: >-
       Each fund gets a visual progress bar, a percentage toward your goal, and a status that
       switches from "In progress" to "Funded" once you reach 100%. The remaining column shows
       exactly how much more you need, and it will never display a negative number.
   - heading: "What you can track"
+    media: "funds"
+    imageAlt: "Nine savings funds, from an emergency fund to pet care, each with its own goal, target date and progress bar"
     body: >-
       Emergency funds, vacation savings, car repairs, holiday shopping, down payments: any goal
-      with a dollar amount. Each fund operates independently with its own balance, progress, and
-      transaction history.
+      with a dollar amount. Each fund operates independently with its own balance and progress.
   - heading: "Available in dark and light themes"
+    media: "themes"
+    mediaSingle: true
+    imageAlt: "The savings dashboard shown half in the dark theme and half in the light theme"
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them.
 relatedTemplates:
@@ -62,11 +74,11 @@ bundles:
     image: "/images/featured bundle thumbnail-budget-spreadsheet-and-savings-goals-tracker.png"
 faq:
   - question: "What kind of savings goals can I track?"
-    answer: "Anything: emergency fund, vacation, car down payment, holiday gifts, home repairs. Each goal gets its own progress bar and contribution log."
+    answer: "Anything: emergency fund, vacation, car down payment, holiday gifts, home repairs. Each goal gets its own progress bar, and every deposit goes in one shared log."
   - question: "Can I use this as a sinking funds tracker?"
     answer: "Yes. A sinking fund is just a savings goal with a specific purpose and target date, and that's exactly what this tracks. Set up a fund for car repairs, holidays, annual insurance, or anything else, and log deposits toward each one separately."
   - question: "Can I set up automatic contribution amounts?"
-    answer: "You set a target contribution for each goal, and the tracker shows whether you're on pace. Actual deposits are logged manually so you always have an accurate picture."
+    answer: "No. You log each deposit yourself in the Transaction Log, so the totals always match what you really saved."
 reviews:
   - name: "Brianna"
     text: "This product is a great way to see where your savings are going. The progress bar is a nice touch and will motivate me. I'm glad I found this shop and this resource!"

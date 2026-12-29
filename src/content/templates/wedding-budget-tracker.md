@@ -21,27 +21,43 @@ features:
   - "Works with Google Sheets and Microsoft Excel"
 howItWorks:
   - heading: "How it works"
+    media: "how-it-works"
+    imageAlt: "Budget page with what is left, paid and still to pay, the next payment, and the list of wedding costs with progress bars"
     body: >-
       Almost everything happens on one page, the <strong>Budget</strong> tab. Your totals sit at the
       top and your list of costs sits right below. A second tab, <strong>Categories</strong>, shows
       what each part of the wedding adds up to.
   - heading: "Setting your budget"
+    media: "budget"
+    mediaLoop: true
+    imageAlt: "Typing the total wedding budget, choosing a currency, and adding two categories to the list"
     body: >-
       Type the most you want to spend on the whole wedding and choose a currency symbol: $, £, €, ¥,
       or ₹. You can rename any of the 12 categories or add up to 10 more.
   - heading: "Adding your costs"
+    media: "costs"
+    mediaLoop: true
+    imageAlt: "Adding a cake with a planned price, then typing final prices for the catering and the cake while the totals update"
     body: >-
       Use one row for each thing you pay for. A name and a planned price are enough to start. When a
       vendor confirms the real price, type it in Final cost and your totals switch to it.
   - heading: "Tracking deposits and payments"
+    media: "payments"
+    mediaLoop: true
+    imageAlt: "Updating what has been paid for the venue and the flowers, with the progress bars, amounts still to pay and countdowns changing"
     body: >-
       Paid so far holds everything you have paid for a cost, deposits included. The tracker works out
       what is still to pay, fills in the progress bar, and counts down the days to the next due date.
   - heading: "Knowing what needs attention"
+    media: "attention"
+    imageAlt: "A line under the budget bar says one payment is overdue, and the list marks that cost and another that needs a date"
     body: >-
       A line under the main bar tells you when a payment is overdue, when your costs have gone over
       budget, or when something on the list is missing.
   - heading: "Available in dark and light themes"
+    media: "themes"
+    mediaSingle: true
+    imageAlt: "The wedding budget shown half in the dark theme and half in the light theme"
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them.
 relatedTemplates:

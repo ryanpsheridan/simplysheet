@@ -15,33 +15,46 @@ features:
   - "Track multiple credit cards in one view"
   - "Balance and credit limit tracking"
   - "Utilization percentage for each card"
-  - "Payment due date reminders"
+  - "Days until each payment is due"
   - "Monthly payment logging"
   - "Works with Google Sheets and Microsoft Excel"
 howItWorks:
   - heading: "How it works"
+    media: "how-it-works"
+    mediaLoop: true
+    imageAlt: "Adding a card with its credit limit, balance, APR, minimum payment, due date and color, while the totals update"
     body: >-
       The spreadsheet has three tabs: <strong>Dashboard</strong>, <strong>Payment Log</strong>,
       and a hidden Data tab for color settings. On the Dashboard, each row represents one credit
       card. Enter the card name, credit limit, current balance, APR, minimum payment, due date
       (as MM/DD), and pick a color.
   - heading: "Utilization tracking"
+    media: "utilization"
+    mediaLoop: true
+    imageAlt: "Changing the utilization threshold from 30% to 50% and back, which changes which cards are marked Good, Fair or High"
     body: >-
       A utilization threshold dropdown at the top sets when a card gets flagged. The default is
       30%, the standard benchmark for maintaining a healthy credit score. Each card shows its
       individual utilization percentage, and the Dashboard shows your overall utilization across
       all cards.
   - heading: "Tracking payments"
+    media: "payments"
+    mediaLoop: true
+    imageAlt: "Logging a payment, then typing the new balance on the Dashboard, which moves the card from High to Good"
     body: >-
       Every payment goes in the <strong>Payment Log</strong> tab: date, which card, amount, and
-      an optional note. The Dashboard updates automatically: available credit, utilization
-      percentage, and status all recalculate.
+      an optional note. The log is your record. When a card's balance changes, type the new one on the Dashboard, and its available credit, utilization, and status recalculate.
   - heading: "What the Dashboard shows"
+    media: "dashboard"
+    imageAlt: "Dashboard with total balance, total available, overall utilization, a chart of each card, and days until due and status for five cards"
     body: >-
       Each card gets its own utilization bar, available credit amount, days until due date, and
-      a status indicator (healthy, warning, or high based on your threshold). Summary cards at
-      the top show total credit limit, total balance, and overall utilization at a glance.
+      a status indicator (Good, Fair, or High, based on your threshold). Summary cards at
+      the top show total balance, total available credit, and overall utilization at a glance.
   - heading: "Available in dark and light themes"
+    media: "themes"
+    mediaSingle: true
+    imageAlt: "The credit card dashboard shown half in the dark theme and half in the light theme"
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them.
 relatedTemplates:
@@ -54,7 +67,7 @@ tags: ["debt-payoff"]
 order: 6
 faq:
   - question: "How many cards can I track?"
-    answer: "As many as you have. The tracker is designed to handle multiple cards with individual balances, limits, and due dates."
+    answer: "Up to 50, each with its own balance, limit, and due date."
   - question: "Does it calculate credit utilization?"
     answer: "Yes. It shows utilization per card and your overall utilization across all cards, which is one of the biggest factors in your credit score."
   - question: "What goes in a spreadsheet for keeping track of credit cards?"
@@ -97,7 +110,7 @@ Set the threshold to whatever you are working toward. If you are preparing for a
 
 Each card shows days until its due date, which is the part of this tracker that earns its place fastest. Multiple cards means multiple dates, and a missed payment costs a late fee plus a mark that outlasts the fee by years.
 
-Every payment goes in the Payment Log tab: date, card, amount, optional note. The Dashboard recalculates available credit, utilization, and status from there, so the numbers are exactly as current as the log behind them.
+Every payment goes in the Payment Log tab: date, card, amount, optional note. The log is your record of what you paid and when. The Dashboard works from the balance you type for each card, so update that balance when a new statement arrives, and available credit, utilization, and status recalculate.
 
 Log the payment when you make it. A tracker updated once a month cannot warn you about a due date four days out.
 

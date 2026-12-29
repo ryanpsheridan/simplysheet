@@ -21,28 +21,44 @@ features:
   - "Works with Google Sheets and Microsoft Excel"
 howItWorks:
   - heading: "How it works"
+    media: "how-it-works"
+    imageAlt: "The bill list above, and the bills to pay from the January 1 paycheck below, with what is left after each one"
     body: >-
       There are two tabs to use: <strong>Dashboard</strong> and <strong>Bills</strong>. You tell the
       planner when you get paid and what you owe, and it works out which paycheck covers which bill.
   - heading: "Setting up your paycheck"
+    media: "paycheck"
+    mediaLoop: true
+    imageAlt: "Typing the take-home pay and a recent payday, which fills in the dates and amounts of the next paychecks"
     body: >-
       Enter the date of any recent payday and your take-home pay. The planner counts every two weeks
       from that date, so you only enter it once. It moves forward on its own when a new payday arrives.
   - heading: "Adding your bills"
+    media: "bills"
+    mediaLoop: true
+    imageAlt: "Adding a car payment and an internet bill with amount, due date and how often they repeat, and the planner naming the paycheck that covers each"
     body: >-
       List each bill once with its amount, its next due date, and how often it repeats. For money you
       set aside each payday, like groceries or savings, choose Every paycheck and leave the date blank.
   - heading: "Reading the Dashboard"
+    media: "dashboard"
+    imageAlt: "Dashboard with what is left after bills, the next payday, a chart of the next 6 paychecks and the bills to pay from this one"
     body: >-
       The numbers at the top show what is left after bills, your next payday, and the total this
       paycheck has to cover. Below them, one table lists the bills to pay from this paycheck and
       another lays out the next 26.
   - heading: "Looking ahead"
+    media: "looking-ahead"
+    mediaLoop: true
+    imageAlt: "Choosing the next paycheck and then the February 26 paycheck from the dropdown, with the totals and bill list switching to each"
     body: >-
       Pick any of the next 26 paychecks from the dropdown, and the numbers at the top and the bills
       table switch to it. The title
       of the 26 paycheck table names the one with the least left, so a tight payday is no surprise.
   - heading: "Available in dark and light themes"
+    media: "themes"
+    mediaSingle: true
+    imageAlt: "The paycheck dashboard shown half in the dark theme and half in the light theme"
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them.
 relatedTemplates:

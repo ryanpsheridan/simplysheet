@@ -1,6 +1,6 @@
 ---
 title: "Net Worth Tracker for Google Sheets & Excel"
-description: "Track your assets, liabilities, and overall net worth over time, with a monthly snapshot log and a chart of the trend. Works with Google Sheets and Microsoft Excel."
+description: "Track your assets, liabilities, and overall net worth over time, with a monthly snapshot log and a chart of what you own and owe. Works with Google Sheets and Microsoft Excel."
 sku: "2026NWT"
 price: 9.99
 platforms: ["google-sheets", "excel"]
@@ -13,38 +13,53 @@ midImageLight: "/images/featured budget thumbnail-net worth tracker-light-theme-
 features:
   - "Track all assets and liabilities in one place"
   - "Monthly net worth snapshots"
-  - "Visual trend chart showing growth over time"
+  - "Chart of every asset and liability side by side"
   - "Categories for bank accounts, investments, property, and debt"
   - "Automatic net worth calculation"
   - "Works with Google Sheets and Microsoft Excel"
 howItWorks:
   - heading: "How it works"
+    media: "how-it-works"
+    imageAlt: "Assets on the left and liabilities on the right, each with its value and share of the total"
     body: >-
       The spreadsheet has three tabs: <strong>Dashboard</strong>, <strong>History Log</strong>,
       and a hidden Data tab for color settings. The Dashboard is split into two sides: assets
       on the left, liabilities on the right.
   - heading: "Setting up assets"
+    media: "assets"
+    mediaLoop: true
+    imageAlt: "Adding a brokerage account with its value, category and color, while the percentages and group totals update"
     body: >-
       Each row is one asset. Enter a name (e.g. Checking Account, Brokerage, Primary Home), the
       current value, a category (Cash & Savings, Investments, Retirement, Real Estate, Vehicles),
       and pick a color. The sheet auto-calculates what percentage each asset represents of your
       total and groups them by category.
   - heading: "Setting up liabilities"
+    media: "liabilities"
+    imageAlt: "Liabilities table with a mortgage, car loan, student loan and two cards, each with its category, percentage and group total"
     body: >-
       Same structure on the right side. Enter each liability (mortgage, car loan, student loan,
       credit card balance) with its current outstanding amount and category. Percentage of
       total and group totals calculate automatically.
   - heading: "Tracking over time"
+    media: "history"
+    mediaLoop: true
+    imageAlt: "Adding two months to the History Log, with the net worth and monthly change filled in by the sheet"
     body: >-
       The <strong>History Log</strong> tab is where you record monthly snapshots. At the end of
-      each month, log your total assets, total liabilities, and net worth. The Dashboard shows
+      each month, log your total assets and total liabilities, and the sheet works out your net worth and the change since the last entry. The Dashboard shows
       your current month-over-month change, and the History Log builds a long-term view of your
       trajectory.
   - heading: "Summary cards"
+    media: "summary"
+    imageAlt: "Summary cards for total assets, total liabilities, net worth and monthly change, beside a chart of every asset and liability"
     body: >-
       At the top of the Dashboard, summary cards show total assets, total liabilities, net
       worth, and the change since last month, all updated automatically as you adjust values.
   - heading: "Available in dark and light themes"
+    media: "themes"
+    mediaSingle: true
+    imageAlt: "The net worth dashboard shown half in the dark theme and half in the light theme"
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them.
 relatedTemplates:
@@ -78,7 +93,7 @@ Every account, both sides. Assets are current accounts, savings, brokerage, reti
 
 Collecting them the first time takes an hour or so, and it is the hardest part. After that it is a quarterly update of numbers you already know where to find. Write down where each figure comes from as you go, because the annoying part of the second snapshot is remembering which of three retirement accounts you pulled which number from.
 
-Two valuations need a rule of your own. Property is worth setting once from a recent estimate and revisiting yearly, not monthly, since a home value that jumps around on estimates makes your net worth chart mostly noise. Vehicles depreciate steadily, so either update them yearly or leave them out entirely. Leaving them out is defensible and produces a more stable number.
+Two valuations need a rule of your own. Property is worth setting once from a recent estimate and revisiting yearly, not monthly, since a home value that jumps around on estimates makes your net worth mostly noise. Vehicles depreciate steadily, so either update them yearly or leave them out entirely. Leaving them out is defensible and produces a more stable number.
 
 ## Using it in Google Sheets or Excel
 
@@ -98,7 +113,7 @@ Be consistent rather than precise. If you value the house optimistically, do it 
 
 The History Log is where the value accumulates. Each entry records total assets, total liabilities, and net worth at a point in time, and the Dashboard shows the change since last month.
 
-Monthly is the documented cadence and quarterly is the one most people sustain. Either works. What does not work is skipping a year and then trying to reconstruct where you stood, because the past values are gone and the chart has a hole in it. Put a recurring reminder in your calendar the day you buy this, and log the number even in the months it went down.
+Monthly is the documented cadence and quarterly is the one most people sustain. Either works. What does not work is skipping a year and then trying to reconstruct where you stood, because the past values are gone and the log has a hole in it. Put a recurring reminder in your calendar the day you buy this, and log the number even in the months it went down.
 
 It will go down sometimes. Markets fall, cars depreciate, and a month with a large planned purchase shows up as a decline. A log with only the good months in it is worse than no log, because it will tell you a trend that is not true.
 
