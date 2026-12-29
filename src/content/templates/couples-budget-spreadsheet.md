@@ -14,7 +14,7 @@ midImageLight: "/images/featured budget thumbnail-couples-light-theme-v2.png"
 features:
   - "Dual income tracking for both partners"
   - "Shared and personal expense categories"
-  - "Bill splitting with flexible ratios"
+  - "Split each bill however you like"
   - "Combined savings goal tracking"
   - "Visual dashboard for joint finances"
   - "Works with Google Sheets and Microsoft Excel"
@@ -33,14 +33,13 @@ howItWorks:
     body: >-
       The expense tracker at the bottom of the sheet works the same as the solo version, with
       one addition: a <strong>Partner</strong> field. For each expense, select which partner made
-      the purchase or mark it as "Joint" for shared costs. Names are color-coded for quick
-      scanning.
+      the purchase or mark it as "Joint" for shared costs.
     media: "expense-tracker"
     mediaLoop: true
     imageAlt: "Expense tracker with date, amount, category, partner and notes columns, each expense marked Joint, Alex or Sam"
   - heading: "What you'll see"
     body: >-
-      Progress bars track spending against your expected amounts in real time. The overview
+      Income, Bills and Expenses each have a bar comparing expected with actual. The overview
       shows combined income, total spending, and how much is left, broken down so both
       partners can see where the money is going.
     media: "overview"
@@ -124,7 +123,7 @@ Whatever you pick, write it down in the sheet and revisit it when either income 
 
 ## Logging who spent what
 
-The expense tracker adds a Partner field to the usual four. Each entry is tagged to one of you or marked Joint, and names are color coded so you can scan a month's spending at a glance.
+The expense tracker adds a Partner field to the usual four. Each entry is tagged to one of you or marked Joint.
 
 The purpose of that field is proportion, not surveillance. Seeing that one person covered most of the groceries in a month is useful, because it says the agreed split is not what happened. Using it to audit each other's personal spending is how a shared budget becomes a source of arguments, and personal categories exist precisely so that money does not need justifying.
 
