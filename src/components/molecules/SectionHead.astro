@@ -11,7 +11,10 @@
 //   align  center (default: stacked and centered, the link under the
 //          description) | start (title left, the link on the right edge)
 //   size   section (--text-section, default) | display (--text-display, for
-//          the one or two sections on a page that open big)
+//          the one or two sections on a page that open big) | compact
+//          (--text-h2 with a body-size description, for a head that opens a
+//          grid under a PageHero, where the section size competes with the h1.
+//          Pair it with align="start")
 //   kicker an optional plain label above the title ("Free tools")
 //   reveal fade up as it scrolls into view (src/scripts/motion.ts). Only for
 //          a head below the first viewport.
@@ -23,7 +26,7 @@ interface Props {
 	/** data-cta for the link. */
 	cta?: string;
 	align?: 'start' | 'center';
-	size?: 'section' | 'display';
+	size?: 'section' | 'display' | 'compact';
 	kicker?: string;
 	id?: string;
 	level?: 'h1' | 'h2';
@@ -70,6 +73,15 @@ const hasFoot = Boolean(desc || href);
 	.section-head--display {
 		margin-bottom: clamp(3rem, 6vw, 4.5rem);
 	}
+	.section-head--compact {
+		margin-bottom: var(--space-lg);
+	}
+	.section-head--compact .section-title {
+		font-size: var(--text-h2);
+	}
+	.section-head--compact .section-head-foot {
+		margin-top: var(--space-xs);
+	}
 	.section-head-foot {
 		display: flex;
 		flex-wrap: wrap;
@@ -85,6 +97,9 @@ const hasFoot = Boolean(desc || href);
 		margin: 0;
 		max-width: 36rem;
 		text-wrap: pretty;
+	}
+	.section-head--compact .section-desc {
+		font-size: var(--text-body);
 	}
 	/* The link sits on the right edge; when it wraps under the description on
 	   a phone it starts on the left like everything else. */
