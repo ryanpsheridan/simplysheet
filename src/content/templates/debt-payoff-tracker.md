@@ -15,7 +15,7 @@ features:
   - "Visual progress bars for each balance"
   - "Monthly payment logging with running totals"
   - "Total debt overview dashboard"
-  - "Interest tracking across all accounts"
+  - "Payoff order by highest interest or smallest balance"
   - "Works with Google Sheets and Microsoft Excel"
 howItWorks:
   - heading: "How it works"
@@ -80,9 +80,9 @@ faq:
   - question: "Can I track different types of debt?"
     answer: "Yes: credit cards, student loans, car payments, personal loans, medical debt. Any balance with a payment schedule works."
   - question: "Does it calculate interest?"
-    answer: "The tracker logs interest charges as part of your payment history so you can see exactly how much goes to principal vs. interest over time."
+    answer: "It uses each debt's APR to estimate how many payments are left. It doesn't split payments into principal and interest."
   - question: "How many debts can I track?"
-    answer: "The template supports 30+ individual debts, more than enough for most people to track every credit card, loan, and balance in one place."
+    answer: "The template has room for up to 30 debts, more than enough for most people to track every credit card, loan, and balance in one place."
 ---
 
 ## Who this debt payoff tracker is for
