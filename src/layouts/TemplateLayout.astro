@@ -806,9 +806,9 @@ function featureIcon(text: string): string {
 		margin: 0;
 	}
 
-	/* A section with a picture keeps the heading rail (heading left, copy
-	   starting on the same line as the feature grid above) and lets the picture
-	   run the full width under it. Text-only rows stay in the rail throughout.
+	/* A section with a picture puts its heading and copy in the left rail and
+	   the picture beside them, so the words and the thing they describe are on
+	   screen together. Full-width pictures were tried and pushed them apart.
 	   The colored panels do the dividing, so there are no rules between them. */
 	.howto-feature,
 	.howto-pair {
@@ -821,16 +821,29 @@ function featureIcon(text: string): string {
 		padding-bottom: 0;
 	}
 
-	.howto-feature .howto-head {
+	.howto-feature {
+		--sheet-inset: clamp(0.75rem, 1.5vw, 1rem);
+	}
+
+	.howto-feature .howto-block {
 		display: grid;
-		grid-template-columns: 1fr 2fr;
-		gap: var(--space-2xl);
-		align-items: start;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		gap: var(--space-xl);
+		align-items: center;
+	}
+
+	.howto-feature .howto-block :global(.sheet-media) {
+		margin-top: 0;
+	}
+
+	/* No Pause button on a still, so no strip kept free for one. */
+	.howto-feature :global(.sheet-media:not([data-loop])) {
+		padding-bottom: var(--sheet-inset);
 	}
 
 	.howto-head h2 {
 		font-size: var(--text-h2);
-		margin: 0;
+		margin: 0 0 var(--space-sm);
 	}
 
 	/* Heading and copy share one row across the pair, the pictures the next,
@@ -849,11 +862,7 @@ function featureIcon(text: string): string {
 
 	/* A slimmer frame at half width leaves more room for the sheet. */
 	.howto-pair {
-		--sheet-inset: clamp(0.75rem, 2vw, 1.5rem);
-	}
-
-	.howto-pair .howto-head h2 {
-		margin-bottom: var(--space-sm);
+		--sheet-inset: clamp(0.75rem, 1.5vw, 1.25rem);
 	}
 
 	.details-cta {
@@ -1279,10 +1288,13 @@ function featureIcon(text: string): string {
 			grid-template-columns: 1fr;
 			gap: var(--space-lg);
 		}
-		.detail-row,
-		.howto-feature .howto-head {
+		.detail-row {
 			grid-template-columns: 1fr;
 			gap: var(--space-sm);
+		}
+		.howto-feature .howto-block {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--space-md);
 		}
 		.howto-pair {
 			grid-template-columns: 1fr;
