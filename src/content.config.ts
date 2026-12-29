@@ -55,6 +55,8 @@ const templates = defineCollection({
 			// under /images/sheets/<template id>/, described by `imageAlt`.
 			media: z.string().optional(),
 			mediaLoop: z.boolean().default(false),
+			// Half width: two of these in a row sit side by side as cards.
+			mediaHalf: z.boolean().default(false),
 			mediaSingle: z.boolean().default(false),
 		})).default([]),
 		relatedArticles: z.array(z.string()).default([]),

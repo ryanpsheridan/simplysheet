@@ -31,6 +31,8 @@ The pictures beside the "how it works" rows (`SheetMedia.astro`) are drawn from 
 
 - **Never edit the files here.** They are made in the etsy repo: `cd brand/web && node render.mjs <template id>`, then copy `brand/out/web/{images,videos}/sheets` into `public/`. When a sheet changes, change the scene and render again.
 - In a template's `howItWorks` row: `media: "expense-tracker"` (file name under `/images/sheets/<template id>/`), `mediaLoop: true` if it has a loop, `mediaSingle: true` for one picture that serves both themes, plus `imageAlt`. The build fails if a file is missing.
+- **Layout** (owner approved the plan December 2026): a row with `media` is a full-width picture under its heading rail; two `mediaHalf: true` rows in a row become side-by-side cards (keep their copy to two or three sentences). Aim for two or three full-width ones, then one pair. Pictures sit on the product's color (`PRODUCT_FIELDS`), which replaces the divider lines. Rows without `media` keep the old text rail.
+- **Page order**: pictures, buy button (`template_details_cta`), reviews, bundles, buyer's guide, articles and FAQ, more spreadsheets. Every buy button carries `data-theme-cta` so it follows the Dark / Light toggle.
 - A loop opens on the same frame as its still. It loads near the screen, plays only while visible, has its own Pause button, and waits for a tap under reduced motion.
 - About two or three loops per page, on rows where something happens. The rest stay still.
 - Started with the Budget Spreadsheet (December 2026). The owner wants one in every middle section of every product page.

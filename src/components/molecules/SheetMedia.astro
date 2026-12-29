@@ -16,9 +16,11 @@ interface Props {
 	loop?: boolean;
 	/** One file for both themes, e.g. a dark and light side by side. */
 	single?: boolean;
+	/** The product's color (PRODUCT_FIELDS), painted behind the picture. */
+	field?: string;
 }
 
-const { product, name, alt, loop = false, single = false } = Astro.props;
+const { product, name, alt, loop = false, single = false, field } = Astro.props;
 const base = `/images/sheets/${product}/${name}`;
 
 const views = await Promise.all((single ? ['dark'] : ['dark', 'light']).map(async (theme) => {
@@ -29,7 +31,7 @@ const views = await Promise.all((single ? ['dark'] : ['dark', 'light']).map(asyn
 }));
 ---
 
-<figure class="sheet-media" data-sheet-media data-theme="dark" data-single={single ? '' : undefined} data-loop={loop ? `/videos/sheets/${product}/${name}` : undefined}>
+<figure class="sheet-media" data-sheet-media data-showcase={field} data-theme="dark" data-single={single ? '' : undefined} data-loop={loop ? `/videos/sheets/${product}/${name}` : undefined}>
 	<div class="sheet-frame">
 		{views.map(({ theme, stem, wide, small }) => (
 			<picture data-view={theme}>
@@ -48,28 +50,23 @@ const views = await Promise.all((single ? ['dark'] : ['dark', 'light']).map(asyn
 </figure>
 
 <style>
+	/* The hero's panel again: the product's color with the sheet on top. The
+	   bottom padding is where the Pause button sits, and it is the same on a
+	   still so two panels side by side end level. */
 	.sheet-media {
-		margin: var(--space-md) 0 0;
+		position: relative;
+		margin: var(--space-lg) 0 0;
+		--inset: var(--sheet-inset, clamp(0.75rem, 3vw, 2.5rem));
+		padding: var(--inset) var(--inset) 3rem;
+		border-radius: var(--radius-panel);
+		background: var(--showcase-bg, var(--color-bg-sunken));
+		color: var(--showcase-on, var(--color-text));
 	}
 
 	.sheet-frame {
 		position: relative;
 		overflow: hidden;
-		border-radius: var(--radius-button);
-	}
-
-	/* The light sheet is nearly the page color, so its edge needs drawing. */
-	.sheet-frame::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		border: 1px solid var(--color-border);
-		border-radius: inherit;
-		pointer-events: none;
-	}
-
-	.sheet-media:not([data-single]):not([data-theme='light']) .sheet-frame::after {
-		border-color: transparent;
+		border-radius: 0.5rem;
 	}
 
 	.sheet-frame img,
@@ -97,15 +94,17 @@ const views = await Promise.all((single ? ['dark'] : ['dark', 'light']).map(asyn
 	}
 
 	.sheet-toggle {
+		position: absolute;
+		right: calc(var(--inset) - 0.25rem);
+		bottom: 0.125rem;
 		display: flex;
 		align-items: center;
 		gap: 0.375rem;
 		min-height: 2.75rem;
-		margin-left: auto;
 		padding: 0 0.25rem;
 		border: 0;
 		background: none;
-		color: var(--color-text-secondary);
+		color: inherit;
 		font: inherit;
 		font-size: var(--text-small);
 		cursor: pointer;
@@ -115,8 +114,15 @@ const views = await Promise.all((single ? ['dark'] : ['dark', 'light']).map(asyn
 		display: none;
 	}
 
-	.sheet-toggle:hover {
-		color: var(--color-text);
+	.sheet-toggle:hover [data-sheet-label] {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	@media (max-width: 600px) {
+		.sheet-media:not([data-loop]) {
+			padding-bottom: 0.75rem;
+		}
 	}
 
 	.sheet-toggle:not([data-paused]) .icon-play,
