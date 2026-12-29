@@ -19,12 +19,18 @@ features:
   - "Works with Google Sheets and Microsoft Excel"
 howItWorks:
   - heading: "How it works"
+    media: "how-it-works"
+    mediaLoop: true
+    imageAlt: "Adding a medical bill to the list of debts with its balance, APR, minimum payment, frequency and color, and the total debt going up"
     body: >-
       The spreadsheet has three tabs: <strong>Dashboard</strong>, <strong>Payment Log</strong>,
       and a hidden Data tab for color settings. On the Dashboard, each row represents one debt.
       Enter the debt name, current balance, APR, minimum payment, payment frequency (monthly,
       biweekly, weekly, or annually), and pick a color.
   - heading: "Avalanche vs. snowball"
+    media: "avalanche-snowball"
+    mediaLoop: true
+    imageAlt: "Switching the payment method from Avalanche to Snowball, which changes the priority number of each debt"
     body: >-
       A dropdown at the top lets you switch between two payoff strategies.
       <strong>Avalanche</strong> ranks debts by highest interest rate first, which saves the most
@@ -36,16 +42,24 @@ howItWorks:
       <a href="/tools/debt-snowball-vs-avalanche-calculator/">debt snowball vs. avalanche calculator</a>
       to compare payoff timelines side by side.
   - heading: "Tracking payments"
+    media: "payments"
+    mediaLoop: true
+    imageAlt: "Logging two payments in the Payment Log while the paid amounts, progress bars and status update for each debt"
     body: >-
       Every payment goes in the <strong>Payment Log</strong> tab: date, which debt, amount, and
       an optional note. Once saved, the Dashboard updates automatically: paid total, remaining
       balance, percentage complete, progress bar, and status all recalculate.
   - heading: "What the Dashboard shows"
+    media: "dashboard"
+    imageAlt: "Dashboard with total debt, total remaining, a paid and remaining chart, and progress, priority, status and estimated payoff for five debts"
     body: >-
       Each debt gets a visual progress bar, a payoff percentage, a priority ranking, and a status
       (in progress or paid off). The estimated payoff column shows how many periods remain based
       on your current balance, APR, and payment amount.
   - heading: "Available in dark and light themes"
+    media: "themes"
+    mediaSingle: true
+    imageAlt: "The debt dashboard shown half in the dark theme and half in the light theme"
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them.
 relatedTemplates:

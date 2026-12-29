@@ -36,7 +36,7 @@ The pictures beside the "how it works" rows (`SheetMedia.astro`) are drawn from 
 - **Page order**: pictures, buy button (`template_details_cta`), reviews, bundles, buyer's guide, articles and FAQ, more spreadsheets. Every buy button carries `data-theme-cta` so it follows the Dark / Light toggle.
 - A loop opens on the same frame as its still. It loads near the screen, plays only while visible, has its own Pause button, and waits for a tap under reduced motion.
 - About two or three loops per page, on rows where something happens. The rest stay still.
-- Done so far: Budget Spreadsheet and Couples (December 2026). The owner wants one in every middle section of every product page.
+- Done so far: Budget Spreadsheet, Couples and Debt Payoff (December 2026). The owner wants one in every middle section of every product page.
 
 ## SEO — Always Top of Mind
 
