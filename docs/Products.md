@@ -88,6 +88,15 @@ All products are Google Sheets + Excel spreadsheets sold on Etsy (shop **SimplyS
 
 **When articles should recommend it:** yearly planning, new year budgets, and bills that come once or twice a year.
 
+## 50/30/20 Budget Spreadsheet
+`src/content/templates/50-30-20-budget-spreadsheet.md` · `$9.99` · SKU `2026FTT` (site only) · tag: `expense-tracking`
+
+**Features:** one page per month, goals for needs, wants and savings worked out from take-home pay, three rings with how far over or under, a split you can change, 10 income lines, 21 rows per group (19 example categories), Google Sheets + Excel.
+
+**Who it's for:** beginners and people who quit bigger budgets. One total per category, not a daily tracker: send anyone who wants to log purchases to the Budget Spreadsheet.
+
+**When articles should recommend it:** the 50/30/20 rule, needs vs. wants, and simple or first budgets.
+
 ## Tag → product recommendation map
 
 Defined in `tagProductMap` (`src/layouts/ArticleLayout.astro`) — this determines the two automatic end-of-article product cards for a given article tag:

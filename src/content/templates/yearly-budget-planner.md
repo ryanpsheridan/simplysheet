@@ -62,7 +62,7 @@ howItWorks:
 relatedTemplates:
   - "budget-spreadsheet"
   - "biweekly-paycheck-planner"
-  - "savings-goals-tracker"
+  - "50-30-20-budget-spreadsheet"
 relatedArticles:
   - "how-to-calculate-monthly-income"
   - "sinking-funds-explained"

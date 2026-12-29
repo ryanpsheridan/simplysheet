@@ -1,0 +1,61 @@
+{
+ "slug": "pin-50-30-20-real-month-orchid",
+ "layout": "compare",
+ "theme": "orchid",
+ "headline": "One group went over. The month still worked.",
+ "lede": "An example with $4,300 a month. Wants came in low enough to cover it.",
+ "columns": [
+  {
+   "name": "The goal",
+   "tint": "orchid",
+   "rows": [
+    {
+     "k": "Money in",
+     "v": "$4,300"
+    },
+    {
+     "k": "Needs",
+     "v": "$2,150"
+    },
+    {
+     "k": "Wants",
+     "v": "$1,290"
+    },
+    {
+     "k": "Savings",
+     "v": "$860"
+    },
+    {
+     "k": "Left over",
+     "v": "$0"
+    }
+   ]
+  },
+  {
+   "name": "The month",
+   "tint": "orchid",
+   "rows": [
+    {
+     "k": "Money in",
+     "v": "$4,300"
+    },
+    {
+     "k": "Needs",
+     "v": "$2,203"
+    },
+    {
+     "k": "Wants",
+     "v": "$1,104"
+    },
+    {
+     "k": "Savings",
+     "v": "$910"
+    },
+    {
+     "k": "Left over",
+     "v": "$83"
+    }
+   ]
+  }
+ ]
+}

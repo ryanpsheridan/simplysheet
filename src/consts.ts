@@ -89,4 +89,5 @@ export const PRODUCT_FIELDS: Record<string, string> = {
 	'wedding-budget-tracker': 'rose',
 	'travel-budget-tracker': 'lagoon',
 	'yearly-budget-planner': 'lime',
+	'50-30-20-budget-spreadsheet': 'orchid',
 };

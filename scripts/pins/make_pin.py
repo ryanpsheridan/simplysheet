@@ -63,6 +63,7 @@ THEMES = {
  "charcoal": ".plat{color:#B5B5B0}.pin{--fr:#353535;background:#292929;color:#fff}h1{color:#fff}.lede{color:#B5B5B0}.frame{background:#353535}.frame h2{color:#fff}.lab{color:#fff}.inp,.res{color:#26352C}.inp{border-color:#fff}.inp.on{border-color:#B0E0FF}.res{border-color:#fff}.cap{color:#fff}.cap span{color:#B5B5B0}.brand{color:#fff}",
  "lavender": ".pin{--fr:#C9C3F2;background:#DAD6FF}.frame{background:#C9C3F2}.lede{color:#46425F}.cap span{color:#46425F}.inp{border-color:#fff}.res{border-color:#fff}",
  "lime": ".brand img{filter:brightness(0)}.pin{--fr:#CBD6A9;background:#BAC791}.frame{background:#CBD6A9}.lede,.cap span,.plat{color:#3A4632}.lime{background:#CBD6A9}.inp{border-color:#fff}.res{border-color:#fff}",
+ "orchid": ".brand img{filter:brightness(0)}.pin{--fr:#DDC4DB;background:#CDAACB}.frame{background:#DDC4DB}.lede,.cap span,.plat{color:#46384A}.orchid{background:#DDC4DB}.inp{border-color:#fff}.res{border-color:#fff}",
  "sand": ".pin{--fr:#E6D9A6;background:#F1E7C0}.frame{background:#E6D9A6}.lede{color:#4E4A3A}.cap span{color:#4E4A3A}.inp{border-color:#fff}.res{border-color:#fff}",
 }
 
