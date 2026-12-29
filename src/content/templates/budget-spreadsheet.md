@@ -24,8 +24,8 @@ howItWorks:
       You set a budget period and date range, define your currency, and add categories for five
       sections: <strong>Income</strong>, <strong>Bills</strong>, <strong>Expenses</strong>,
       <strong>Debt</strong>, and <strong>Savings</strong>. For each category, you enter an
-      expected amount: what you plan to spend or receive. As the month progresses, actual
-      amounts update automatically based on your logged transactions.
+      expected amount: what you plan to spend or receive. Expenses update
+      automatically from your log, and you enter the actual amounts for the other sections.
     media: "how-it-works"
     mediaLoop: true
     imageAlt: "Income and Bills sections of the budget spreadsheet listing expected and actual amounts, each with a bar chart on top"
@@ -39,7 +39,7 @@ howItWorks:
     imageAlt: "Expense tracker with date, amount, category and notes columns next to a chart of actual and expected spending that grows as expenses are logged"
   - heading: "What you'll see"
     body: >-
-      Each budget section has progress bars that fill as you spend. At any point during the
+      Income, Bills and Expenses each have a bar comparing expected with actual. At any point during the
       month, you can see exactly how much of each category you've used and how much is left.
       The overview section shows time remaining in your budget period, total income vs. total
       spending, and the net difference.
