@@ -26,25 +26,39 @@ howItWorks:
       five sections: <strong>Income</strong>, <strong>Bills</strong>, <strong>Expenses</strong>,
       <strong>Debt</strong>, and <strong>Savings</strong>. Each category gets an expected amount
       for what you plan to spend or receive.
+    media: "how-it-works"
+    mediaLoop: true
+    imageAlt: "Partner names in the overview and an income table with an expected and an actual column for each partner"
   - heading: "The expense tracker"
     body: >-
       The expense tracker at the bottom of the sheet works the same as the solo version, with
       one addition: a <strong>Partner</strong> field. For each expense, select which partner made
       the purchase or mark it as "Joint" for shared costs. Names are color-coded for quick
       scanning.
+    media: "expense-tracker"
+    mediaLoop: true
+    imageAlt: "Expense tracker with date, amount, category, partner and notes columns, each expense marked Joint, Alex or Sam"
   - heading: "What you'll see"
     body: >-
       Progress bars track spending against your expected amounts in real time. The overview
       shows combined income, total spending, and how much is left, broken down so both
       partners can see where the money is going.
+    media: "overview"
+    imageAlt: "Joint financial summary of expected and actual totals with the amount left, next to donut charts of where the money goes"
   - heading: "Built-in categories"
     body: >-
       Pre-filled with common categories for couples (joint bills, shared expenses, individual
       spending), but fully customizable. Add or remove rows to match how you split
       things.
+    media: "categories"
+    mediaLoop: true
+    imageAlt: "Bills table where one bill has been renamed and one added, with a different share for each partner"
   - heading: "Available in dark and light themes"
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them.
+    media: "themes"
+    mediaSingle: true
+    imageAlt: "The same expense tracker shown half in the dark theme and half in the light theme"
 relatedTemplates:
   - "budget-spreadsheet"
   - "wedding-budget-tracker"
