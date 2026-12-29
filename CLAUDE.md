@@ -25,6 +25,19 @@ There are two product image assets per template, and they are **not interchangea
   ```
   Surfaces using this treatment: `.card-media--contain` in `styles/molecules.css`, which is every `ProductCard` on the site (the two-column grids on the homepage and `/spreadsheets/`, the template page's "More spreadsheets" and bundle cards, the articles index, About, the 404, and `ProductPromo`'s `card` variant); and `.article-promo-thumb` / `.product-thumb` in `styles/molecules.css` (`ProductPromo`'s `interstitial` and `row` variants). If a new surface needs a product thumbnail, use `ProductCard` (or `midImage` centered): reach for the right-positioned hero treatment only for that one product-page hero.
 
+## Sheet Pictures and Loops on Product Pages
+
+The pictures beside the "how it works" rows (`SheetMedia.astro`) are drawn from the live Google Sheets, not screenshots. Dark and light follow the page's theme toggle, phones get their own tighter crop, and some play a short silent loop.
+
+- **Never edit the files here.** They are made in the etsy repo: `cd brand/web && node render.mjs <template id>`, then copy `brand/out/web/{images,videos}/sheets` into `public/`. When a sheet changes, change the scene and render again.
+- In a template's `howItWorks` row: `media: "expense-tracker"` (file name under `/images/sheets/<template id>/`), `mediaLoop: true` if it has a loop, `mediaSingle: true` for one picture that serves both themes, plus `imageAlt`. The build fails if a file is missing.
+- **Layout** (owner's choice, December 2026): a river. Every row with `media` has its picture beside its heading and copy, an even 50/50 split on alternating sides (right first); below 960px they stack, words first. Never full width: the owner found that much too large. Pictures are crops drawn for this width, so the numbers stay readable. The panel has the same padding on all four sides, and the Pause button sits outside, under it. Pictures sit on the product's color (`PRODUCT_FIELDS`), which replaces the divider lines. Rows without `media` keep the old text rail.
+- **What's included** runs full width under its own heading, three across with each icon beside its label. Every product has exactly six.
+- **Page order**: pictures, buy button (`template_details_cta`), reviews, bundles, buyer's guide, articles and FAQ, more spreadsheets. Every buy button carries `data-theme-cta` so it follows the Dark / Light toggle.
+- A loop opens on the same frame as its still. It loads near the screen, plays only while visible, has its own Pause button, and waits for a tap under reduced motion.
+- About two or three loops per page, on rows where something happens. The rest stay still.
+- Started with the Budget Spreadsheet (December 2026). The owner wants one in every middle section of every product page.
+
 ## SEO — Always Top of Mind
 
 The primary goal of this site is organic Google discovery. Every change — new articles, layout updates, content edits — should support that. Specifically:

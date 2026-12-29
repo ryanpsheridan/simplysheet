@@ -7,6 +7,7 @@ import Header from '../components/organisms/Header.astro';
 import Breadcrumbs from '../components/molecules/Breadcrumbs.astro';
 import ArticleCard from '../components/molecules/ArticleCard.astro';
 import ProductCard from '../components/molecules/ProductCard.astro';
+import SheetMedia from '../components/molecules/SheetMedia.astro';
 import ProductGrid from '../components/organisms/ProductGrid.astro';
 import Faq from '../components/organisms/Faq.astro';
 import { toArticleCard } from '../utils/articles';
@@ -32,7 +33,7 @@ const guide = (await Astro.slots.render('default')).trim();
 // aspect-ratio container, so without dimensions the browser cannot reserve
 // space and everything below them shifts once they load. Probed at build time
 // from the file itself, so the ratio can never drift from the real asset.
-type HowToRow = { heading: string; body: string; image?: string; imageAlt?: string };
+type HowToRow = { heading: string; body: string; image?: string; imageAlt?: string; media?: string; mediaLoop?: boolean; mediaSingle?: boolean };
 const howToSizes = new Map(
 	await Promise.all(
 		(howItWorks as HowToRow[])
@@ -40,6 +41,11 @@ const howToSizes = new Map(
 			.map(async (image) => [image, await intrinsicSize(image)] as const),
 	),
 );
+
+// Pictures alternate sides down the page, starting on the right. Counted over
+// the rows that have one, so a text-only row can't break the rhythm.
+const mediaRows = (howItWorks as HowToRow[]).filter((row) => row.media);
+const field = id ? PRODUCT_FIELDS[id] : undefined;
 
 const allArticles = await getCollection('articles');
 const linkedArticles = relatedArticles
@@ -264,7 +270,7 @@ function featureIcon(text: string): string {
 				<section class="product-details">
 					<div class="details-list">
 						{features.length > 0 && (
-							<div class="detail-row">
+							<div class="detail-row detail-row--features">
 								<h2>What's included</h2>
 								<ul class="features-list" data-reveal-stagger>
 									{features.map((f: string) => (
@@ -279,7 +285,15 @@ function featureIcon(text: string): string {
 							</div>
 						)}
 
-						{howItWorks.map((row: { heading: string; body: string; image?: string; imageAlt?: string }) => (
+						{howItWorks.map((row: HowToRow) => row.media ? (
+							<div class:list={['howto-feature', { 'is-flipped': mediaRows.indexOf(row) % 2 === 1 }]}>
+								<div class="howto-head howto-content">
+									<h2>{row.heading}</h2>
+									<p set:html={row.body} />
+								</div>
+								<SheetMedia product={id!} name={row.media} field={field} alt={row.imageAlt ?? row.heading} loop={row.mediaLoop} single={row.mediaSingle} />
+							</div>
+						) : (
 							<div class="detail-row">
 								<h2>{row.heading}</h2>
 								<div class="howto-content">
@@ -289,52 +303,23 @@ function featureIcon(text: string): string {
 							</div>
 						))}
 					</div>
-				</section>
-			)}
 
-			{guide && (
-				<section class="product-guide">
-					<div class="prose" set:html={guide} />
-
-					{/* Sits at the end of the guide, where a reader who has just worked
-					    through ~900 words is as convinced as the page can make them.
-					    Tracked separately from the hero so the two positions can be
-					    compared in GA4 rather than blended into one number. */}
-					<div class="product-cta-footer">
-						<a
-							href={darkListingUrl}
-							class="btn btn-primary"
-							target="_blank"
-							rel="noopener noreferrer"
-							data-cta={`template_footer_cta:${id}`}
-						>
-							Get this template on Etsy
-							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
-						</a>
-					</div>
-				</section>
-			)}
-
-			{bundles && bundles.length > 0 && (
-				<section class="product-bundles">
-					<h2>Save with a bundle</h2>
-					<div class="card-grid card-grid--2" data-reveal-stagger>
-						{bundles.map((b: { name: string; darkUrl: string; lightUrl: string; image?: string }) => (
-							<ProductCard
-								href={withEtsyTracking(b.darkUrl)}
-								image={b.image}
-								name={b.name}
-								desc={false}
-								linkLabel="View on Etsy"
-								class="bundle-card"
-								data-dark-url={withEtsyTracking(b.darkUrl)}
-								data-light-url={withEtsyTracking(b.lightUrl)}
+					{mediaRows.length > 0 && (
+						<div class="details-cta">
+							<a
+								href={darkListingUrl}
+								class="btn btn-primary"
 								target="_blank"
 								rel="noopener noreferrer"
-								cta={`template_bundle_cta:${id}:${b.name}`}
-							/>
-						))}
-					</div>
+								data-theme-cta
+								data-cta={`template_details_cta:${id}`}
+							>
+								Get this template on Etsy
+								<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+							</a>
+							<p>${price.toFixed(2)}, {platforms.map((p: string) => platformLabels[p] ?? p).join(' and ')}</p>
+						</div>
+					)}
 				</section>
 			)}
 
@@ -401,6 +386,53 @@ function featureIcon(text: string): string {
 				</section>
 			)}
 
+			{bundles && bundles.length > 0 && (
+				<section class="product-bundles">
+					<h2>Save with a bundle</h2>
+					<div class="card-grid card-grid--2" data-reveal-stagger>
+						{bundles.map((b: { name: string; darkUrl: string; lightUrl: string; image?: string }) => (
+							<ProductCard
+								href={withEtsyTracking(b.darkUrl)}
+								image={b.image}
+								name={b.name}
+								desc={false}
+								linkLabel="View on Etsy"
+								class="bundle-card"
+								data-dark-url={withEtsyTracking(b.darkUrl)}
+								data-light-url={withEtsyTracking(b.lightUrl)}
+								target="_blank"
+								rel="noopener noreferrer"
+								cta={`template_bundle_cta:${id}:${b.name}`}
+							/>
+						))}
+					</div>
+				</section>
+			)}
+
+			{guide && (
+				<section class="product-guide">
+					<div class="prose" set:html={guide} />
+
+					{/* Sits at the end of the guide, where a reader who has just worked
+					    through ~900 words is as convinced as the page can make them.
+					    Tracked separately from the hero so the two positions can be
+					    compared in GA4 rather than blended into one number. */}
+					<div class="product-cta-footer">
+						<a
+							href={darkListingUrl}
+							class="btn btn-primary"
+							target="_blank"
+							rel="noopener noreferrer"
+							data-theme-cta
+							data-cta={`template_footer_cta:${id}`}
+						>
+							Get this template on Etsy
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+						</a>
+					</div>
+				</section>
+			)}
+
 			{(linkedArticles.length > 0 || (faq && faq.length > 0)) && (
 				<section class="product-extras">
 					<div class="product-extras-inner">
@@ -444,10 +476,18 @@ function featureIcon(text: string): string {
 
 					const theme = btn.dataset.theme;
 					cta.href = theme === 'light' ? lightListing : darkListing;
+					document.querySelectorAll('[data-theme-cta]').forEach((a) => {
+						a.href = cta.href;
+					});
 
 					if (heroImg && lightImage) {
 						heroImg.src = theme === 'light' ? lightImage : heroImage;
 					}
+
+					document.querySelectorAll('[data-sheet-media]').forEach((el) => {
+						el.dataset.theme = theme;
+						el.dispatchEvent(new CustomEvent('sheet-theme'));
+					});
 
 					document.querySelectorAll('.bundle-card').forEach((card) => {
 						card.href = theme === 'light' ? card.dataset.lightUrl : card.dataset.darkUrl;
@@ -753,12 +793,49 @@ function featureIcon(text: string): string {
 		margin: 0;
 	}
 
-	/* Every row keeps the side-heading grid. Stacking the text-only ones was
-	   tried and reverted: it fixed the emptiness beside a short paragraph but
-	   broke the scan. "What's included" stayed two-column while the how-it-
-	   works rows under it went full width, so the eye lost the heading rail
-	   exactly where the page starts explaining the product. Consistency down
-	   the column beat the per-row fit. */
+	/* The river: each section's words sit beside the picture they describe, on
+	   alternating sides. Full-width pictures were tried and pushed the two
+	   apart. The colored panels do the dividing, so there are no rules. */
+	.howto-feature {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-xl);
+		align-items: center;
+		margin-top: var(--space-3xl);
+	}
+
+	/* Words stay first in the markup, for phones and screen readers. */
+	.howto-feature.is-flipped .howto-head {
+		order: 1;
+	}
+
+	.detail-row:has(+ .howto-feature) {
+		border-bottom: 0;
+		padding-bottom: 0;
+	}
+
+	.howto-head h2 {
+		font-size: var(--text-h2);
+		margin: 0 0 var(--space-sm);
+	}
+
+	.details-cta {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-sm);
+		margin-top: var(--space-3xl);
+	}
+
+	.details-cta .btn {
+		gap: 0.5rem;
+	}
+
+	.details-cta p {
+		margin: 0;
+		font-size: var(--text-small);
+		color: var(--color-text-secondary);
+	}
 
 	/* Two rows of three rather than a six-item stack. Every template carries
 	   exactly six features, so the grid always fills; `auto-fit` would still
@@ -771,39 +848,39 @@ function featureIcon(text: string): string {
 	   unrelated items at once. Gestalt proximity does the grouping now: each
 	   icon sits tight to its own label, and the gaps between cells are wider
 	   than the gap inside one. */
+	/* Full width under its heading, not in the rail. In the rail the grid was
+	   squeezed into two thirds of the page with an empty third beside it, and
+	   it lined up with nothing in the 50/50 river below. */
+	.detail-row--features {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-lg);
+	}
+
 	.features-list {
 		list-style: none;
 		padding: 0;
 		margin: 0;
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		/* Row gap is --space-xl against a --space-md column gap. The two rows
-		   need to read as two, and a uniform gap let them run together into one
-		   six-cell field. Deliberately a step up the scale rather than a one-off
-		   60px: it lands close to the 1.5x this was aiming for and stays on the
-		   spacing ramp. */
-		gap: var(--space-xl) var(--space-md);
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-lg) var(--space-xl);
 	}
 
-	/* Icon above the label, both flush left, rather than the icon inline beside
-	   it. The stack gives every cell the same left edge for the eye to run
-	   down, and it lets the label wrap to three lines without the second and
-	   third lines hanging under the icon. */
+	/* Icon beside its label. A cell is about 350px wide here, so a label runs
+	   two lines at most and stays centered on the disc. */
 	.features-list li {
 		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
+		align-items: center;
 		gap: var(--space-sm);
 		font-size: var(--text-body);
 		line-height: var(--leading-normal);
 		color: var(--color-text);
+		text-wrap: balance;
 	}
 
 	/* The brand's warm chip fill (the same --color-bg-emphasis as badges and
 	   the soft secondary button) with the glyph in charcoal ink at a hairline
-	   weight, like the homepage's line icons. It was a sky-blue disc from the
-	   previous brand. Ink on emphasis is 12.5:1, far past the 3:1 WCAG 1.4.11
-	   asks of a meaningful graphic. */
+	   weight, like the homepage's line icons. Ink on emphasis is 12.5:1, far
+	   past the 3:1 WCAG 1.4.11 asks of a meaningful graphic. */
 	.feature-icon {
 		display: flex;
 		align-items: center;
@@ -816,9 +893,6 @@ function featureIcon(text: string): string {
 		color: var(--color-text);
 	}
 
-	/* Colour and the optical nudge that used to align it to the first line of
-	   an inline label both belong to `.feature-icon` now: the glyph is centred
-	   in the disc, and the disc sits above the text rather than beside it. */
 	.check-icon {
 		flex-shrink: 0;
 	}
@@ -1169,15 +1243,27 @@ function featureIcon(text: string): string {
 			grid-template-columns: 1fr;
 			gap: var(--space-sm);
 		}
+		.detail-row--features {
+			gap: var(--space-md);
+		}
+		.features-list {
+			column-gap: var(--space-lg);
+		}
+		.howto-feature {
+			grid-template-columns: minmax(0, 40rem);
+			margin-top: var(--space-2xl);
+			gap: var(--space-md);
+		}
+		.howto-feature.is-flipped .howto-head {
+			order: 0;
+		}
 	}
 
 	/* Three across only while the cells stay wide enough to read. The longest
-	   feature string on the site runs 61 characters, so below roughly 700px
-	   of grid width a third column starts breaking short labels over four
-	   lines. */
-	@media (max-width: 700px) {
+	   feature string on the site runs 73 characters. */
+	@media (max-width: 860px) {
 		.features-list {
-			grid-template-columns: repeat(2, 1fr);
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 
@@ -1186,11 +1272,7 @@ function featureIcon(text: string): string {
 			grid-template-columns: 1fr;
 			gap: var(--space-md);
 		}
-		/* The disc is sized for a three-across grid, where it anchors a cell
-		   roughly a third of the page wide. In one column it sits above a single
-		   line of label with the whole width to itself, and at 40px it outweighs
-		   the text it introduces. The glyph comes down with it so the disc keeps
-		   its ~45% fill ratio rather than tightening as the disc shrinks. */
+		/* A lighter disc for a plain stacked list. The glyph comes down with it. */
 		.feature-icon {
 			width: 2rem;
 			height: 2rem;

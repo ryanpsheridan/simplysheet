@@ -51,6 +51,11 @@ const templates = defineCollection({
 			body: z.string(),
 			image: z.string().optional(),
 			imageAlt: z.string().optional(),
+			// A drawn picture of the sheet (SheetMedia): `media` is its file name
+			// under /images/sheets/<template id>/, described by `imageAlt`.
+			media: z.string().optional(),
+			mediaLoop: z.boolean().default(false),
+			mediaSingle: z.boolean().default(false),
 		})).default([]),
 		relatedArticles: z.array(z.string()).default([]),
 		// Template ids for "More spreadsheets". Omit for the first three by order.

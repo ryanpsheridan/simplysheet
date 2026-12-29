@@ -1,0 +1,191 @@
+---
+// A picture of the real spreadsheet beside a "how it works" row, in the theme
+// chosen on the page's Dark / Light toggle, with a tighter crop for phones.
+// Files come from the etsy repo (`brand/web/render.mjs`) and follow one naming
+// rule, so a row only names the picture:
+//   /images/sheets/<product>/<name>[-dark|-light][-sm].webp
+//   /videos/sheets/<product>/<name>-<dark|light>[-sm].mp4   (loop: true)
+// A loop opens on the same frame as its still, so the video fades in unseen.
+import { intrinsicSize } from '../../../scripts/image-size.mjs';
+
+interface Props {
+	product: string;
+	name: string;
+	alt: string;
+	/** Plays a short silent loop over the still. */
+	loop?: boolean;
+	/** One file for both themes, e.g. a dark and light side by side. */
+	single?: boolean;
+	/** The product's color (PRODUCT_FIELDS), painted behind the picture. */
+	field?: string;
+}
+
+const { product, name, alt, loop = false, single = false, field } = Astro.props;
+const base = `/images/sheets/${product}/${name}`;
+
+const views = await Promise.all((single ? ['dark'] : ['dark', 'light']).map(async (theme) => {
+	const stem = single ? base : `${base}-${theme}`;
+	const [wide, small] = await Promise.all([intrinsicSize(`${stem}.webp`), intrinsicSize(`${stem}-sm.webp`)]);
+	if (!wide || !small) throw new Error(`SheetMedia: missing ${stem}.webp or ${stem}-sm.webp`);
+	return { theme, stem, wide, small };
+}));
+---
+
+<figure class="sheet-media" data-sheet-media data-showcase={field} data-theme="dark" data-single={single ? '' : undefined} data-loop={loop ? `/videos/sheets/${product}/${name}` : undefined}>
+	<div class="sheet-frame">
+		{views.map(({ theme, stem, wide, small }) => (
+			<picture data-view={theme}>
+				<source media="(max-width: 600px)" srcset={`${stem}-sm.webp`} width={small.width} height={small.height} />
+				<img src={`${stem}.webp`} alt={alt} width={wide.width} height={wide.height} loading="lazy" decoding="async" />
+			</picture>
+		))}
+	</div>
+	{loop && (
+		<button type="button" class="sheet-toggle" data-sheet-toggle data-paused hidden>
+			<svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14" /></svg>
+			<svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" /></svg>
+			<span data-sheet-label>Play</span><span class="sr-only">&nbsp;animation</span>
+		</button>
+	)}
+</figure>
+
+<style>
+	/* The hero's panel again: the product's color with the sheet on top. Even
+	   padding all round, so the Pause button hangs below the panel: inside, it
+	   made a loop's bottom edge deeper than a still's. It takes no room of its
+	   own, so what holds this must leave about 3rem under it. */
+	.sheet-media {
+		position: relative;
+		margin: 0;
+		padding: clamp(0.75rem, 1.5vw, 1rem);
+		border-radius: var(--radius-panel);
+		background: var(--showcase-bg, var(--color-bg-sunken));
+	}
+
+	.sheet-frame {
+		position: relative;
+		overflow: hidden;
+		border-radius: 0.5rem;
+	}
+
+	.sheet-frame img,
+	.sheet-frame :global(video) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.sheet-media[data-theme='light']:not([data-single]) [data-view='dark'],
+	.sheet-media:not([data-theme='light']) [data-view='light'] {
+		display: none;
+	}
+
+	.sheet-frame :global(video) {
+		position: absolute;
+		inset: 0;
+		height: 100%;
+		opacity: 0;
+		transition: opacity var(--duration-fast) var(--ease-out);
+	}
+
+	.sheet-frame :global(video.is-ready) {
+		opacity: 1;
+	}
+
+	.sheet-toggle {
+		position: absolute;
+		right: 0;
+		top: 100%;
+		display: flex;
+		align-items: center;
+		gap: 0.375rem;
+		min-height: 2.75rem;
+		padding: 0 0.25rem;
+		border: 0;
+		background: none;
+		color: var(--color-text-secondary);
+		font: inherit;
+		font-size: var(--text-small);
+		cursor: pointer;
+	}
+
+	.sheet-toggle[hidden] {
+		display: none;
+	}
+
+	.sheet-toggle:hover [data-sheet-label] {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.sheet-toggle:not([data-paused]) .icon-play,
+	.sheet-toggle[data-paused] .icon-pause {
+		display: none;
+	}
+</style>
+
+<script>
+	// Loads a loop only as it nears the screen, plays it only while it is on
+	// screen, and never starts one by itself under reduced motion.
+	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const small = window.matchMedia('(max-width: 600px)');
+
+	document.querySelectorAll<HTMLElement>('[data-sheet-media][data-loop]').forEach((el) => {
+		const frame = el.querySelector<HTMLElement>('.sheet-frame')!;
+		const btn = el.querySelector<HTMLButtonElement>('[data-sheet-toggle]')!;
+		const label = btn.querySelector<HTMLElement>('[data-sheet-label]')!;
+		let video: HTMLVideoElement | null = null;
+		let wanted = !reduce;
+		let onScreen = false;
+
+		const paint = () => {
+			btn.toggleAttribute('data-paused', !wanted);
+			label.textContent = wanted ? 'Pause' : 'Play';
+		};
+		const source = () => `${el.dataset.loop}-${el.dataset.theme}${small.matches ? '-sm' : ''}.mp4`;
+
+		const sync = () => {
+			if (!video) {
+				if (!wanted) return;
+				video = document.createElement('video');
+				video.muted = true;
+				video.loop = true;
+				video.playsInline = true;
+				video.setAttribute('aria-hidden', 'true');
+				video.addEventListener('playing', () => video!.classList.add('is-ready'));
+				frame.append(video);
+			}
+			const src = source();
+			if (video.getAttribute('src') !== src) {
+				video.classList.remove('is-ready');
+				video.src = src;
+			}
+			if (wanted && onScreen) {
+				// A browser that refuses to autoplay (low power mode) keeps the still.
+				video.play().catch((err) => {
+					if (err.name !== 'NotAllowedError') return;
+					wanted = false;
+					paint();
+				});
+			} else video.pause();
+		};
+
+		btn.hidden = false;
+		paint();
+		btn.addEventListener('click', () => {
+			wanted = !wanted;
+			paint();
+			sync();
+		});
+		el.addEventListener('sheet-theme', sync);
+		small.addEventListener('change', () => video && sync());
+
+		new IntersectionObserver((entries) => {
+			if (entries.some((entry) => entry.isIntersecting)) sync();
+		}, { rootMargin: '300px 0px' }).observe(el);
+		new IntersectionObserver((entries) => {
+			onScreen = entries[entries.length - 1].isIntersecting;
+			if (video) sync();
+		}, { threshold: 0.35 }).observe(frame);
+	});
+</script>

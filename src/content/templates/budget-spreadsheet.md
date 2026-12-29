@@ -24,36 +24,42 @@ howItWorks:
       You set a budget period and date range, define your currency, and add categories for five
       sections: <strong>Income</strong>, <strong>Bills</strong>, <strong>Expenses</strong>,
       <strong>Debt</strong>, and <strong>Savings</strong>. For each category, you enter an
-      expected amount: what you plan to spend or receive. As the month progresses, actual
-      amounts update automatically based on your logged transactions.
-    image: "/images/inline-article-image-how-it-works.jpg"
-    imageAlt: "Budget spreadsheet Income, Bills, Expenses, Debt, and Savings sections with expected and actual amounts"
+      expected amount: what you plan to spend or receive. Expenses update
+      automatically from your log, and you enter the actual amounts for the other sections.
+    media: "how-it-works"
+    mediaLoop: true
+    imageAlt: "Income and Bills sections of the budget spreadsheet listing expected and actual amounts, each with a bar chart on top"
   - heading: "The expense tracker"
     body: >-
       At the bottom of the sheet is a daily expense log. Each entry takes four fields: amount,
       category (auto-populated from your setup), date, and an optional note. As you log expenses,
       the actual column in your budget updates in real time, with no manual totaling required.
-    image: "/images/expense-tracking-preview-video-budget-spreadsheet.gif"
-    imageAlt: "Budget spreadsheet expense tracker updating in real time as a new expense is logged"
+    media: "expense-tracker"
+    mediaLoop: true
+    imageAlt: "Expense tracker with date, amount, category and notes columns next to a chart of actual and expected spending that grows as expenses are logged"
   - heading: "What you'll see"
     body: >-
-      Each budget section has progress bars that fill as you spend. At any point during the
+      Income, Bills and Expenses each have a bar comparing expected with actual. At any point during the
       month, you can see exactly how much of each category you've used and how much is left.
       The overview section shows time remaining in your budget period, total income vs. total
       spending, and the net difference.
-    image: "/images/inline-article-image-overview-section.jpg"
-    imageAlt: "Budget spreadsheet overview panel with financial summary and expected versus actual breakdown charts"
+    media: "overview"
+    imageAlt: "Budget overview with 19 days remaining, a financial summary of expected and actual totals with the amount left, and donut charts of where the money goes"
   - heading: "Built-in categories"
     body: >-
       The template comes pre-filled with common categories (salary, rent, utilities, groceries,
       dining out, credit cards, emergency fund), but every category is fully editable. Add,
       rename, or remove any row to match your actual spending.
-    image: "/images/inline-article-image-expenses-categories-graph.jpg"
-    imageAlt: "Budget spreadsheet bar chart comparing actual versus expected spending across categories"
+    media: "categories"
+    mediaLoop: true
+    imageAlt: "Expenses table where one category has been renamed and two new ones added, with the expense chart showing the same categories"
   - heading: "Available in dark and light themes"
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them and
       pick the one you prefer.
+    media: "themes"
+    mediaSingle: true
+    imageAlt: "The same expense tracker and breakdown chart shown half in the dark theme and half in the light theme"
 relatedTemplates:
   - "couples-budget-spreadsheet"
   - "yearly-budget-planner"
