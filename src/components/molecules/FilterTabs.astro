@@ -1,0 +1,95 @@
+---
+// The row of filter tabs under a listing page's hero. TopicFilterTabs passes
+// it links to the tag archives; the tools index passes section anchors that
+// its script turns into an in-place filter. The active tab is styled from
+// aria-current, so a script only has that one attribute to move.
+interface Props {
+	/** Accessible name of the nav. */
+	label: string;
+	items: { label: string; href: string; cta: string; current?: 'page' | 'true' }[];
+	/** Center the row (inside PageHero). Still scrolls when it overflows. */
+	centered?: boolean;
+}
+
+const { label, items, centered = false } = Astro.props;
+---
+
+<nav class:list={['filter-tabs', { 'filter-tabs--centered': centered }]} aria-label={label}>
+	{items.map((item) => (
+		<a href={item.href} class="filter-tab" aria-current={item.current} data-cta={item.cta}>{item.label}</a>
+	))}
+</nav>
+
+<style>
+	.filter-tabs {
+		display: flex;
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		gap: var(--space-xs);
+		margin-bottom: var(--space-lg);
+		scrollbar-width: none;
+	}
+	.filter-tabs::-webkit-scrollbar {
+		display: none;
+	}
+	/* Centered (inside PageHero): wraps onto centered lines wherever there is
+	   room, so no tab is ever clipped. On a phone it becomes one left-aligned
+	   scrolling row (see the 600px block). */
+	.filter-tabs--centered {
+		align-self: stretch;
+		flex-wrap: wrap;
+		justify-content: center;
+		margin-top: var(--space-md);
+		margin-bottom: 0;
+	}
+
+	/* Same fill and text tone as .badge — these are the same kind of chip, just
+	   at a larger tap-target size, so they should not read as washed out next
+	   to the tag pills on the cards below them. Size stays as it was. */
+	.filter-tab {
+		flex-shrink: 0;
+		font-family: var(--font-sans);
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--btn-height-sm);
+		font-size: var(--text-small);
+		font-weight: var(--weight-medium);
+		color: var(--color-text-heading);
+		background: var(--color-bg-surface);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-chip);
+		padding: 0 0.875rem;
+		text-decoration: none;
+		transition: var(--btn-transition);
+	}
+	.filter-tab:hover {
+		color: var(--color-text-heading);
+		border-color: var(--color-border-strong);
+	}
+	.filter-tab[aria-current] {
+		color: var(--color-on-action);
+		background: var(--color-action);
+		border-color: var(--color-action);
+	}
+
+	@media (max-width: 600px) {
+		.filter-tab {
+			min-height: 2.75rem;
+		}
+		/* One scrolling row, starting at the left edge like the rest of the
+		   hero, which left-aligns on a phone whenever it has breadcrumbs (and
+		   the tabs only ever appear under a breadcrumbed hero). Never
+		   justify-content: center here: a centered row that overflows clips its
+		   first tabs off the left edge, out of scroll reach. */
+		.filter-tabs--centered {
+			flex-wrap: nowrap;
+			justify-content: flex-start;
+		}
+		.filter-tabs {
+			margin-left: calc(-1 * var(--gutter-page));
+			margin-right: calc(-1 * var(--gutter-page));
+			padding-left: var(--gutter-page);
+			padding-right: var(--gutter-page);
+		}
+	}
+</style>

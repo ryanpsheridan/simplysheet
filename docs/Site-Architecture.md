@@ -24,7 +24,7 @@ src/
     atoms/           # Button, IconButton, Icon, TextLink, Badge, Tag, Label, Input, Select,
                      # PillToggle, Divider, Logo, FormattedDate
     molecules/       # ArticleCard, ProductCard, ToolCard, ReviewCard, StepItem, FactRow, StatTile,
-                     # SectionHead, Breadcrumbs, TagPills, TopicFilterTabs, Pagination,
+                     # SectionHead, Breadcrumbs, TagPills, FilterTabs, TopicFilterTabs, Pagination,
                      # PaycheckFrequencyNav, PinterestSave
     organisms/       # Header, Footer, PageHero, ShowcaseCarousel, ProductGrid, ArticleGrid, Faq,
                      # CtaBanner, Toc, ReadingProgress, TableScroll, CookieConsent
