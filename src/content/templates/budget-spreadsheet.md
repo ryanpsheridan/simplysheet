@@ -28,7 +28,7 @@ howItWorks:
       amounts update automatically based on your logged transactions.
     media: "how-it-works"
     mediaLoop: true
-    imageAlt: "Budget spreadsheet with Income, Bills, Expenses, Savings and Debt sections, each listing expected and actual amounts, and bar charts on top"
+    imageAlt: "Income and Bills sections of the budget spreadsheet listing expected and actual amounts, each with a bar chart on top"
   - heading: "The expense tracker"
     body: >-
       At the bottom of the sheet is a daily expense log. Each entry takes four fields: amount,
