@@ -18,6 +18,7 @@ All products are sold through the Etsy shop **SimplySheetDesign**, each as a Goo
 | Wedding Budget Tracker | $9.99 | `2026WBT` | `couples-budgeting` |
 | Travel Budget Tracker | $9.99 | `2026TBT` | `expense-tracking` |
 | Yearly Budget Planner | $9.99 | `2026YBP` | `expense-tracking` |
+| 50/30/20 Budget Spreadsheet | $9.99 | `2026FTT` | `expense-tracking` |
 
 Two Etsy bundles also exist (Budget + Debt Payoff, Budget + Savings Goals) at a discount versus buying separately.
 

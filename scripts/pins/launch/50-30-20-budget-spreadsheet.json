@@ -1,0 +1,43 @@
+{
+ "note": "Pins for a new product. Both Etsy listings went live Dec 29, 2026, so these can be scheduled. The paper pin shows the light theme and links to the light listing; the others go to the dark one.",
+ "product": "50-30-20-budget-spreadsheet",
+ "ready": true,
+ "pins": [
+  {
+   "slug": "pin-50-30-20-budget-orchid",
+   "theme": "orchid",
+   "board": "Monthly budget templates",
+   "type": "product",
+   "title": "50/30/20 Budget Spreadsheet for Google Sheets and Excel",
+   "description": "Type your income and see how much can go to needs, wants and savings. Then check if you are over or under. It is a monthly budget, so there are no purchases to log. Works in Google Sheets and Excel.",
+   "alt": "50/30/20 budget spreadsheet on a laptop with a ring for each goal: $2,150 for needs, $1,290 for wants and $860 for savings.",
+   "source": "50-30-20-budget-spreadsheet",
+   "link": "https://simplysheetdesign.etsy.com/listing/4651243722?utm_source=pinterest&utm_medium=social&utm_campaign=pin-50-30-20-budget-orchid&utm_content=pin-1",
+   "status": "listing-live"
+  },
+  {
+   "slug": "pin-50-30-20-over-under-paper",
+   "theme": "paper",
+   "board": "Budgeting tips and habits",
+   "type": "product",
+   "title": "How to Budget With the 50/30/20 Rule When 50% Is Not Enough",
+   "description": "If rent pushes your needs past 50%, change the split. Type 60/20/20 or any percentages that add up to 100, and all three goals update. Google Sheets and Excel.",
+   "alt": "50/30/20 budget spreadsheet on a laptop in the light theme, with rings showing needs over the goal, wants under it and savings ahead.",
+   "source": "50-30-20-budget-spreadsheet",
+   "link": "https://simplysheetdesign.etsy.com/listing/4651243494?utm_source=pinterest&utm_medium=social&utm_campaign=pin-50-30-20-over-under-paper&utm_content=pin-1",
+   "status": "listing-live"
+  },
+  {
+   "slug": "pin-50-30-20-real-month-orchid",
+   "theme": "orchid",
+   "board": "Budgeting tips and habits",
+   "type": "product",
+   "title": "50/30/20 Budget Example: What a Real Month Looks Like on $4,300",
+   "description": "Needs went $53 over the goal in this example. Wants came in $186 under, savings got $50 extra, and $83 was left. One group going over only matters if the others can't cover it. Google Sheets and Excel.",
+   "alt": "The goal and the month side by side on $4,300. Needs $2,150 against $2,203, wants $1,290 against $1,104, savings $860 against $910, with $83 left over.",
+   "source": "50-30-20-budget-spreadsheet",
+   "link": "https://simplysheetdesign.etsy.com/listing/4651243722?utm_source=pinterest&utm_medium=social&utm_campaign=pin-50-30-20-real-month-orchid&utm_content=pin-1",
+   "status": "listing-live"
+  }
+ ]
+}

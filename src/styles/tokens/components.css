@@ -126,6 +126,7 @@
 [data-showcase="rose"] { --showcase-bg: var(--field-rose); }
 [data-showcase="lagoon"] { --showcase-bg: var(--field-lagoon); }
 [data-showcase="lime"] { --showcase-bg: var(--field-lime); }
+[data-showcase="orchid"] { --showcase-bg: var(--field-orchid); }
 [data-showcase="honey-tint"]  { --showcase-bg: var(--field-honey-tint); }
 [data-showcase="sky-tint"]    { --showcase-bg: var(--field-sky-tint); }
 [data-showcase="indigo-tint"] { --showcase-bg: var(--field-indigo-tint); }
