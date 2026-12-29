@@ -21,30 +21,50 @@ features:
   - "Works with Google Sheets and Microsoft Excel"
 howItWorks:
   - heading: "How it works"
+    media: "how-it-works"
+    imageAlt: "Goals for needs, wants and savings on top, each with a ring and how far over or under it is, and the three category lists below"
     body: >-
       Everything is on one page, the <strong>Budget</strong> tab. Your three goals are at the top,
       and your needs, wants, and savings sit side by side below them.
   - heading: "Adding your income"
+    media: "income"
+    mediaLoop: true
+    imageAlt: "Typing a paycheck and side work, while the goals for needs, wants and savings fill in"
     body: >-
       Type what you take home this month, after taxes. There is room for 10 sources. Your goals for
       needs, wants, and savings fill in right away.
   - heading: "Planning your month"
+    media: "planning"
+    mediaLoop: true
+    imageAlt: "Planning three savings categories and renaming one of them, until the plan has 0.00 left"
     body: >-
       Type what you expect to spend or save in each category. Rename any of the 19 examples, or use
       the empty rows. When Left reads 0.00, every dollar has a place.
   - heading: "Checking in"
+    media: "checking-in"
+    mediaLoop: true
+    imageAlt: "Typing what was spent on groceries, eating out, gas and shopping, while the rings fill up and needs goes over its goal"
     body: >-
       Update one total per category when you have a minute. The rings fill up as you go, and a line
       next to each one says how far over or under your goal you are.
   - heading: "Changing the split"
+    media: "split"
+    mediaLoop: true
+    imageAlt: "Changing the split from 50/30/20 to 60/20/20, with the goals for needs and wants changing to match"
     body: >-
       50/30/20 is a starting point. Type your own percentages, such as 60/20/20, and all three goals
       change with them.
   - heading: "Starting a new month"
+    media: "new-month"
+    mediaLoop: true
+    imageAlt: "Duplicating the March tab, naming the copy April, and clearing last month's amounts"
     body: >-
       Duplicate the tab and name it after the month. Your categories and plan stay, so you only clear
       last month's amounts.
   - heading: "Available in dark and light themes"
+    media: "themes"
+    mediaSingle: true
+    imageAlt: "The 50/30/20 budget shown half in the dark theme and half in the light theme"
     body: >-
       Both themes are functionally identical. Use the toggle above to switch between them.
 relatedTemplates:
