@@ -7,6 +7,7 @@ import Header from '../components/organisms/Header.astro';
 import Breadcrumbs from '../components/molecules/Breadcrumbs.astro';
 import ArticleCard from '../components/molecules/ArticleCard.astro';
 import ProductCard from '../components/molecules/ProductCard.astro';
+import SheetMedia from '../components/molecules/SheetMedia.astro';
 import ProductGrid from '../components/organisms/ProductGrid.astro';
 import Faq from '../components/organisms/Faq.astro';
 import { toArticleCard } from '../utils/articles';
@@ -32,7 +33,7 @@ const guide = (await Astro.slots.render('default')).trim();
 // aspect-ratio container, so without dimensions the browser cannot reserve
 // space and everything below them shifts once they load. Probed at build time
 // from the file itself, so the ratio can never drift from the real asset.
-type HowToRow = { heading: string; body: string; image?: string; imageAlt?: string };
+type HowToRow = { heading: string; body: string; image?: string; imageAlt?: string; media?: string; mediaLoop?: boolean; mediaSingle?: boolean };
 const howToSizes = new Map(
 	await Promise.all(
 		(howItWorks as HowToRow[])
@@ -279,11 +280,12 @@ function featureIcon(text: string): string {
 							</div>
 						)}
 
-						{howItWorks.map((row: { heading: string; body: string; image?: string; imageAlt?: string }) => (
+						{howItWorks.map((row: HowToRow) => (
 							<div class="detail-row">
 								<h2>{row.heading}</h2>
 								<div class="howto-content">
 									<p set:html={row.body} />
+									{row.media && id && <SheetMedia product={id} name={row.media} alt={row.imageAlt ?? row.heading} loop={row.mediaLoop} single={row.mediaSingle} />}
 									{row.image && <img src={row.image} alt={row.imageAlt ?? row.heading} {...howToSizes.get(row.image) ?? {}} loading="lazy" decoding="async" />}
 								</div>
 							</div>
@@ -448,6 +450,11 @@ function featureIcon(text: string): string {
 					if (heroImg && lightImage) {
 						heroImg.src = theme === 'light' ? lightImage : heroImage;
 					}
+
+					document.querySelectorAll('[data-sheet-media]').forEach((el) => {
+						el.dataset.theme = theme;
+						el.dispatchEvent(new CustomEvent('sheet-theme'));
+					});
 
 					document.querySelectorAll('.bundle-card').forEach((card) => {
 						card.href = theme === 'light' ? card.dataset.lightUrl : card.dataset.darkUrl;
