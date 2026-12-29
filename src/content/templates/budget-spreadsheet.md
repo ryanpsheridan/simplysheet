@@ -51,7 +51,6 @@ howItWorks:
       dining out, credit cards, emergency fund), but every category is fully editable. Add,
       rename, or remove any row to match your actual spending.
     media: "categories"
-    mediaHalf: true
     mediaLoop: true
     imageAlt: "Expenses table where one category has been renamed and two new ones added, with the expense chart showing the same categories"
   - heading: "Available in dark and light themes"
@@ -59,9 +58,8 @@ howItWorks:
       Both themes are functionally identical. Use the toggle above to switch between them and
       pick the one you prefer.
     media: "themes"
-    mediaHalf: true
     mediaSingle: true
-    imageAlt: "The same income, bills, savings and debt sections shown half in the dark theme and half in the light theme"
+    imageAlt: "The same expense tracker and breakdown chart shown half in the dark theme and half in the light theme"
 relatedTemplates:
   - "couples-budget-spreadsheet"
   - "yearly-budget-planner"

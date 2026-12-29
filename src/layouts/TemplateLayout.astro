@@ -33,7 +33,7 @@ const guide = (await Astro.slots.render('default')).trim();
 // aspect-ratio container, so without dimensions the browser cannot reserve
 // space and everything below them shifts once they load. Probed at build time
 // from the file itself, so the ratio can never drift from the real asset.
-type HowToRow = { heading: string; body: string; image?: string; imageAlt?: string; media?: string; mediaLoop?: boolean; mediaSingle?: boolean; mediaHalf?: boolean };
+type HowToRow = { heading: string; body: string; image?: string; imageAlt?: string; media?: string; mediaLoop?: boolean; mediaSingle?: boolean };
 const howToSizes = new Map(
 	await Promise.all(
 		(howItWorks as HowToRow[])
@@ -42,18 +42,9 @@ const howToSizes = new Map(
 	),
 );
 
-// Three shapes, in the order the content file lists them: a full-width picture
-// under its heading, a pair of half-width cards, or (for a product whose
-// pictures aren't drawn yet) the plain heading-and-text row.
-type HowToBlock = { kind: 'feature' | 'row' | 'pair'; rows: HowToRow[] };
-const howToBlocks = (howItWorks as HowToRow[]).reduce<HowToBlock[]>((blocks, row) => {
-	const last = blocks.at(-1);
-	if (row.media && row.mediaHalf) {
-		if (last?.kind === 'pair' && last.rows.length < 2) last.rows.push(row);
-		else blocks.push({ kind: 'pair', rows: [row] });
-	} else blocks.push({ kind: row.media ? 'feature' : 'row', rows: [row] });
-	return blocks;
-}, []);
+// Pictures alternate sides down the page, starting on the right. Counted over
+// the rows that have one, so a text-only row can't break the rhythm.
+const mediaRows = (howItWorks as HowToRow[]).filter((row) => row.media);
 const field = id ? PRODUCT_FIELDS[id] : undefined;
 
 const allArticles = await getCollection('articles');
@@ -294,30 +285,26 @@ function featureIcon(text: string): string {
 							</div>
 						)}
 
-						{howToBlocks.map(({ kind, rows }) => kind === 'row' ? (
-							<div class="detail-row">
-								<h2>{rows[0].heading}</h2>
-								<div class="howto-content">
-									<p set:html={rows[0].body} />
-									{rows[0].image && <img src={rows[0].image} alt={rows[0].imageAlt ?? rows[0].heading} {...howToSizes.get(rows[0].image) ?? {}} loading="lazy" decoding="async" />}
+						{howItWorks.map((row: HowToRow) => row.media ? (
+							<div class:list={['howto-feature', { 'is-flipped': mediaRows.indexOf(row) % 2 === 1 }]}>
+								<div class="howto-head howto-content">
+									<h2>{row.heading}</h2>
+									<p set:html={row.body} />
 								</div>
+								<SheetMedia product={id!} name={row.media} field={field} alt={row.imageAlt ?? row.heading} loop={row.mediaLoop} single={row.mediaSingle} />
 							</div>
 						) : (
-							<div class={`howto-${kind}`}>
-								{rows.map((row) => (
-									<div class="howto-block">
-										<div class="howto-head howto-content">
-											<h2>{row.heading}</h2>
-											<p set:html={row.body} />
-										</div>
-										<SheetMedia product={id!} name={row.media!} field={field} alt={row.imageAlt ?? row.heading} loop={row.mediaLoop} single={row.mediaSingle} />
-									</div>
-								))}
+							<div class="detail-row">
+								<h2>{row.heading}</h2>
+								<div class="howto-content">
+									<p set:html={row.body} />
+									{row.image && <img src={row.image} alt={row.imageAlt ?? row.heading} {...howToSizes.get(row.image) ?? {}} loading="lazy" decoding="async" />}
+								</div>
 							</div>
 						))}
 					</div>
 
-					{howToBlocks.some((b) => b.kind !== 'row') && (
+					{mediaRows.length > 0 && (
 						<div class="details-cta">
 							<a
 								href={darkListingUrl}
@@ -806,63 +793,34 @@ function featureIcon(text: string): string {
 		margin: 0;
 	}
 
-	/* A section with a picture puts its heading and copy in the left rail and
-	   the picture beside them, so the words and the thing they describe are on
-	   screen together. Full-width pictures were tried and pushed them apart.
-	   The colored panels do the dividing, so there are no rules between them. */
-	.howto-feature,
-	.howto-pair {
-		margin-top: var(--space-2xl);
-	}
-
-	.detail-row:has(+ .howto-feature),
-	.detail-row:has(+ .howto-pair) {
-		border-bottom: 0;
-		padding-bottom: 0;
-	}
-
+	/* The river: each section's words sit beside the picture they describe, on
+	   alternating sides. Full-width pictures were tried and pushed the two
+	   apart. The colored panels do the dividing, so there are no rules. */
 	.howto-feature {
-		--sheet-inset: clamp(0.75rem, 1.5vw, 1rem);
-	}
-
-	.howto-feature .howto-block {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 		gap: var(--space-xl);
 		align-items: center;
+		margin-top: var(--space-2xl);
 	}
 
-	.howto-feature .howto-block :global(.sheet-media) {
-		margin-top: 0;
+	/* Words stay first in the markup, for phones and screen readers. */
+	.howto-feature.is-flipped {
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 	}
 
-	/* No Pause button on a still, so no strip kept free for one. */
-	.howto-feature :global(.sheet-media:not([data-loop])) {
-		padding-bottom: var(--sheet-inset);
+	.howto-feature.is-flipped .howto-head {
+		order: 1;
+	}
+
+	.detail-row:has(+ .howto-feature) {
+		border-bottom: 0;
+		padding-bottom: 0;
 	}
 
 	.howto-head h2 {
 		font-size: var(--text-h2);
 		margin: 0 0 var(--space-sm);
-	}
-
-	/* Heading and copy share one row across the pair, the pictures the next,
-	   so both panels start on the same line however long the copy runs. */
-	.howto-pair {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		column-gap: var(--space-lg);
-	}
-
-	.howto-pair .howto-block {
-		display: grid;
-		grid-template-rows: subgrid;
-		grid-row: span 2;
-	}
-
-	/* A slimmer frame at half width leaves more room for the sheet. */
-	.howto-pair {
-		--sheet-inset: clamp(0.75rem, 1.5vw, 1.25rem);
 	}
 
 	.details-cta {
@@ -1292,18 +1250,13 @@ function featureIcon(text: string): string {
 			grid-template-columns: 1fr;
 			gap: var(--space-sm);
 		}
-		.howto-feature .howto-block {
+		.howto-feature,
+		.howto-feature.is-flipped {
 			grid-template-columns: minmax(0, 1fr);
 			gap: var(--space-md);
 		}
-		.howto-pair {
-			grid-template-columns: 1fr;
-		}
-		.howto-pair .howto-block + .howto-block {
-			margin-top: var(--space-2xl);
-		}
-		.howto-pair .howto-block {
-			display: block;
+		.howto-feature.is-flipped .howto-head {
+			order: 0;
 		}
 	}
 
