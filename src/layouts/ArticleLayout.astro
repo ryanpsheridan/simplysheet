@@ -12,7 +12,7 @@ import Faq from '../components/organisms/Faq.astro';
 import Toc from '../components/organisms/Toc.astro';
 import ReadingProgress from '../components/organisms/ReadingProgress.astro';
 import TableScroll from '../components/organisms/TableScroll.astro';
-import { SITE_TITLE, TAG_MAP, pageTitle } from '../consts';
+import { SITE_TITLE, TAG_MAP } from '../consts';
 import { getRelatedArticles, toArticleCard } from '../utils/articles';
 
 interface Heading {
@@ -133,7 +133,7 @@ const recommendedSlugs = products?.map((p) => p.id)
 
 <html lang="en">
 	<head>
-		<BaseHead title={pageTitle(title)} description={description} image={cardImage || image} type="article" pubDate={pubDate} updatedDate={updatedDate} />
+		<BaseHead title={title} description={description} image={cardImage || image} type="article" pubDate={pubDate} updatedDate={updatedDate} />
 		<script type="application/ld+json" set:html={JSON.stringify(schema)} />
 		<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 	</head>
